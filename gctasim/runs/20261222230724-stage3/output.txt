@@ -1,0 +1,48 @@
+regime                No treatment  Usual care  Randomized trials  Adaptive trials  GCTA 1: open access  GCTA 2: + re-decide monthly  GCTA 3: + information gain  GCTA 4: + randomize close calls  Oracle
+mean36                       13.00       14.53              15.52            16.20                17.17                        17.77                       17.80                            17.80   20.67
+gap_closed                   -0.25        0.00               0.16             0.27                 0.43                         0.53                        0.53                             0.53    1.00
+early                        13.09       14.64              15.10            15.72                16.48                        16.95                       16.35                            16.51   19.50
+late                         12.93       14.42              15.95            16.70                17.87                        18.61                       19.27                            19.09   21.86
+harmful_months                0.00        0.00               0.27             0.25                 0.12                         0.23                        0.71                             0.61    0.64
+moves_off_soc                 0.00        0.00             562.70           410.30               241.80                       410.00                      503.10                           567.50  744.80
+move_was_right                 NaN         NaN               0.42             0.42                 0.55                         0.51                        0.35                             0.36    1.00
+switches_per_year             0.00        1.68               1.75             1.57                 0.73                         1.10                        2.23                             2.17    3.34
+short_courses                 0.00        0.19               0.20             0.21                 0.03                         0.11                        0.36                             0.31    0.72
+bounced_back                  0.00        0.00               0.01             0.01                 0.01                         0.06                        0.05                             0.04    0.62
+patients_per_dud              0.00        0.00              29.62            22.29                23.95                        31.18                       77.16                            73.38   28.48
+patients_per_harmful          0.00        0.00              11.01            10.09                 3.51                         8.27                       42.37                            36.97    9.58
+reach_first_half              0.00        0.00               0.23             0.40                 0.52                         0.53                        0.53                             0.52    0.72
+reach_second_half             0.00        0.00               0.31             0.45                 0.48                         0.49                        0.60                             0.56    0.68
+good_drugs                     NaN         NaN               3.80             3.80                 3.80                         3.80                        3.80                             3.80     NaN
+good_found                     NaN         NaN               2.60             2.30                 2.30                         2.70                        3.50                             3.70     NaN
+treated_to_find                NaN         NaN              24.06            30.82                39.07                        39.07                       56.73                            47.78     NaN
+diagnosed_to_find              NaN         NaN             307.85           269.14               220.81                       190.81                       76.24                            75.79     NaN
+found_per_1000                 NaN         NaN               2.70             2.40                 2.39                         2.79                        3.63                             3.84     NaN
+
+Months of life gained within 36, paired by history (95% interval)
+                         regime            versus  gain  plus_minus
+              Randomized trials        Usual care  0.99        0.69
+              Randomized trials   Adaptive trials -0.68        0.45
+                Adaptive trials        Usual care  1.68        0.83
+            GCTA 1: open access        Usual care  2.65        1.10
+            GCTA 1: open access Randomized trials  1.66        0.60
+            GCTA 1: open access   Adaptive trials  0.97        0.79
+    GCTA 2: + re-decide monthly        Usual care  3.25        1.43
+    GCTA 2: + re-decide monthly Randomized trials  2.25        0.90
+    GCTA 2: + re-decide monthly   Adaptive trials  1.57        1.03
+     GCTA 3: + information gain        Usual care  3.27        1.27
+     GCTA 3: + information gain Randomized trials  2.28        0.82
+     GCTA 3: + information gain   Adaptive trials  1.60        0.94
+GCTA 4: + randomize close calls        Usual care  3.27        1.31
+GCTA 4: + randomize close calls Randomized trials  2.28        0.82
+GCTA 4: + randomize close calls   Adaptive trials  1.60        0.98
+
+Phase 2/3 approval rate by true kind of drug (and number tested)
+                            mean  count
+regime            kind                 
+Adaptive trials   good      1.00     20
+                  harmful   0.00      1
+                  mediocre  0.01    107
+Randomized trials good      0.56     25
+                  harmful   0.00      1
+                  mediocre  0.01    114

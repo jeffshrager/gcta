@@ -1,0 +1,16 @@
+regime,versus,gain,plus_minus
+Randomized trials,Usual care,0.9906284001873171,0.6892339248374669
+Randomized trials,Adaptive trials,-0.6844481486957544,0.4489241348066137
+Adaptive trials,Usual care,1.6750765488830717,0.8274156033786457
+GCTA 1: open access,Usual care,2.646520927299693,1.1033977118433995
+GCTA 1: open access,Randomized trials,1.6558925271123754,0.6042140814372315
+GCTA 1: open access,Adaptive trials,0.971444378416621,0.7877204483993853
+GCTA 2: + re-decide monthly,Usual care,3.245315820575146,1.4258669287167565
+GCTA 2: + re-decide monthly,Randomized trials,2.2546874203878287,0.9016654224181149
+GCTA 2: + re-decide monthly,Adaptive trials,1.570239271692074,1.0281564036801385
+GCTA 3: + information gain,Usual care,3.2747740157145926,1.2747846813887396
+GCTA 3: + information gain,Randomized trials,2.284145615527275,0.822743424041891
+GCTA 3: + information gain,Adaptive trials,1.5996974668315207,0.9435316132589466
+GCTA 4: + randomize close calls,Usual care,3.2704996892998808,1.3101486961447424
+GCTA 4: + randomize close calls,Randomized trials,2.2798712891125636,0.822322607012293
+GCTA 4: + randomize close calls,Adaptive trials,1.595423140416809,0.9756886960280434
