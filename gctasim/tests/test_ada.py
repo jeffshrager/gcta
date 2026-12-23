@@ -186,3 +186,14 @@ def test_pair_predictions_add_up():
     none, a, b, ab = [r[0][:, 0] for r in got["r"]]
     assert np.allclose(ab - none, (a - none) + (b - none))
     assert np.allclose(got["r"][3][1][:, 0], got["sd"])
+
+
+def test_survives_everyone_dying():
+    """Late in follow-up nobody may be left; learning and ranking must cope."""
+    empty = []
+    def watch(ada, obs):
+        if not len(obs.ids):
+            empty.append(ada.rank(obs).order.shape[0])
+    p = Params(arrival_months=6, followup_months=40, hazard_a=-1.5)
+    run(Scenario(p, 0), RandomDrugs(watch=watch))
+    assert empty and set(empty) == {0}

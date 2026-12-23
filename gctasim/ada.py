@@ -179,11 +179,12 @@ class ADA:
                 self.exposure[rows[on], drugs[on, k]] += 1
             # correct, for survivors whose tumor is visible
             at = {pid: n for n, pid in enumerate(obs.ids)}
-            now = np.array([at.get(pid, -1) for pid in self.ids_last])
+            now = np.array([at.get(pid, -1) for pid in self.ids_last], int)
             alive = now >= 0
             took = alive & (drugs >= 0).any(1)
             self.toxm.add(XT[took] / self.tox_noise, obs.tox_event[now[took]] / self.tox_noise)
-            vis = alive & (obs.load[now] > self.pub.load_floor)
+            vis = alive.copy()
+            vis[alive] = obs.load[now[alive]] > self.pub.load_floor
             v = rows[vis]
             S = self.P[v, 0, 0] + r
             K = self.P[v][:, :, 0] / S[:, None]
