@@ -1,0 +1,913 @@
+regime,kind,seed,patients,never_tried,patient_months,by_override,no_good_match_yet
+Randomized trials,mediocre,100,58,False,238,0,36
+Randomized trials,mediocre,100,84,False,339,0,32
+Randomized trials,mediocre,100,56,False,198,0,48
+Randomized trials,harmful,100,15,False,44,0,15
+Randomized trials,mediocre,100,15,False,57,0,15
+Randomized trials,mediocre,100,51,False,156,0,18
+Randomized trials,mediocre,100,51,False,175,0,5
+Randomized trials,harmful,100,15,False,54,0,2
+Randomized trials,mediocre,100,54,False,183,0,8
+Randomized trials,mediocre,100,58,False,197,0,14
+Randomized trials,mediocre,100,30,False,111,0,3
+Randomized trials,mediocre,100,64,False,231,0,7
+Randomized trials,mediocre,100,21,False,78,0,2
+Randomized trials,harmful,100,15,False,59,0,0
+Randomized trials,mediocre,100,52,False,173,0,6
+Randomized trials,mediocre,100,46,False,185,0,7
+Randomized trials,mediocre,100,15,False,59,0,2
+Randomized trials,mediocre,100,6,False,24,0,0
+Randomized trials,mediocre,100,1,False,3,0,0
+Randomized trials,harmful,100,0,True,0,0,0
+Randomized trials,mediocre,100,0,True,0,0,0
+Randomized trials,mediocre,100,0,True,0,0,0
+Randomized trials,mediocre,100,0,True,0,0,0
+Randomized trials,mediocre,100,0,True,0,0,0
+Randomized trials,mediocre,101,37,False,122,0,16
+Randomized trials,mediocre,101,54,False,189,0,27
+Randomized trials,mediocre,101,52,False,210,0,21
+Randomized trials,mediocre,101,51,False,169,0,22
+Randomized trials,mediocre,101,51,False,186,0,26
+Randomized trials,mediocre,101,57,False,201,0,26
+Randomized trials,mediocre,101,49,False,166,0,20
+Randomized trials,mediocre,101,86,False,338,0,46
+Randomized trials,mediocre,101,81,False,336,0,30
+Randomized trials,mediocre,101,53,False,173,0,24
+Randomized trials,harmful,101,15,False,48,0,1
+Randomized trials,mediocre,101,38,False,151,0,18
+Randomized trials,mediocre,101,40,False,141,0,23
+Randomized trials,mediocre,101,36,False,127,0,4
+Randomized trials,mediocre,101,27,False,106,0,14
+Randomized trials,mediocre,101,7,False,19,0,4
+Randomized trials,harmful,102,15,False,47,0,13
+Randomized trials,mediocre,102,49,False,160,0,34
+Randomized trials,mediocre,102,31,False,107,0,19
+Randomized trials,mediocre,102,51,False,168,0,27
+Randomized trials,harmful,102,15,False,43,0,6
+Randomized trials,mediocre,102,78,False,335,0,6
+Randomized trials,mediocre,102,34,False,115,0,5
+Randomized trials,harmful,102,15,False,45,0,3
+Randomized trials,harmful,102,15,False,45,0,6
+Randomized trials,mediocre,102,45,False,160,0,2
+Randomized trials,mediocre,102,45,False,206,0,10
+Randomized trials,mediocre,102,36,False,114,0,1
+Randomized trials,mediocre,102,21,False,74,0,4
+Randomized trials,mediocre,102,13,False,57,0,3
+Randomized trials,harmful,102,4,False,19,0,1
+Randomized trials,mediocre,102,7,False,20,0,0
+Randomized trials,harmful,102,0,True,0,0,0
+Randomized trials,mediocre,102,0,True,0,0,0
+Randomized trials,mediocre,102,0,True,0,0,0
+Randomized trials,harmful,102,0,True,0,0,0
+Randomized trials,mediocre,102,0,True,0,0,0
+Randomized trials,mediocre,102,0,True,0,0,0
+Randomized trials,harmful,103,15,False,47,0,15
+Randomized trials,mediocre,103,54,False,189,0,40
+Randomized trials,mediocre,103,47,False,187,0,31
+Randomized trials,mediocre,103,58,False,192,0,51
+Randomized trials,mediocre,103,42,False,155,0,27
+Randomized trials,mediocre,103,39,False,149,0,22
+Randomized trials,mediocre,103,79,False,325,0,45
+Randomized trials,mediocre,103,51,False,171,0,29
+Randomized trials,mediocre,103,40,False,160,0,18
+Randomized trials,mediocre,103,52,False,162,0,24
+Randomized trials,harmful,103,15,False,50,0,3
+Randomized trials,mediocre,103,34,False,104,0,5
+Randomized trials,mediocre,103,30,False,115,0,3
+Randomized trials,mediocre,103,18,False,59,0,6
+Randomized trials,harmful,103,9,False,34,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,harmful,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,harmful,103,0,True,0,0,0
+Randomized trials,harmful,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,103,0,True,0,0,0
+Randomized trials,mediocre,104,48,False,161,0,25
+Randomized trials,mediocre,104,45,False,159,0,26
+Randomized trials,mediocre,104,39,False,148,0,6
+Randomized trials,harmful,104,15,False,40,0,6
+Randomized trials,harmful,104,15,False,47,0,3
+Randomized trials,mediocre,104,52,False,173,0,1
+Randomized trials,harmful,104,57,False,193,0,1
+Randomized trials,mediocre,104,48,False,159,0,3
+Randomized trials,mediocre,104,21,False,76,0,5
+Randomized trials,harmful,104,15,False,47,0,3
+Randomized trials,mediocre,104,25,False,86,0,6
+Randomized trials,mediocre,104,40,False,152,0,9
+Randomized trials,mediocre,104,1,False,3,0,1
+Randomized trials,mediocre,104,2,False,7,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,harmful,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,mediocre,104,0,True,0,0,0
+Randomized trials,harmful,104,0,True,0,0,0
+Randomized trials,mediocre,105,51,False,189,0,17
+Randomized trials,mediocre,105,63,False,298,0,27
+Randomized trials,mediocre,105,46,False,167,0,21
+Randomized trials,mediocre,105,49,False,155,0,9
+Randomized trials,mediocre,105,31,False,124,0,5
+Randomized trials,mediocre,105,29,False,107,0,1
+Randomized trials,mediocre,105,9,False,46,0,0
+Randomized trials,mediocre,105,6,False,22,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,105,0,True,0,0,0
+Randomized trials,mediocre,106,51,False,178,0,17
+Randomized trials,mediocre,106,64,False,219,0,19
+Randomized trials,mediocre,106,35,False,135,0,2
+Randomized trials,mediocre,106,30,False,111,0,6
+Randomized trials,harmful,106,15,False,49,0,2
+Randomized trials,harmful,106,15,False,47,0,2
+Randomized trials,harmful,106,15,False,53,0,2
+Randomized trials,mediocre,106,50,False,175,0,14
+Randomized trials,mediocre,106,49,False,162,0,2
+Randomized trials,mediocre,106,23,False,97,0,3
+Randomized trials,mediocre,106,26,False,71,0,4
+Randomized trials,harmful,106,15,False,48,0,4
+Randomized trials,mediocre,106,22,False,80,0,3
+Randomized trials,harmful,106,14,False,48,0,1
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,mediocre,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,harmful,106,0,True,0,0,0
+Randomized trials,mediocre,107,39,False,144,0,21
+Randomized trials,mediocre,107,47,False,152,0,22
+Randomized trials,mediocre,107,46,False,174,0,22
+Randomized trials,mediocre,107,64,False,208,0,32
+Randomized trials,mediocre,107,56,False,233,0,19
+Randomized trials,harmful,107,15,False,50,0,4
+Randomized trials,mediocre,107,55,False,193,0,21
+Randomized trials,mediocre,107,48,False,170,0,12
+Randomized trials,mediocre,107,30,False,112,0,2
+Randomized trials,mediocre,107,46,False,141,0,15
+Randomized trials,harmful,107,15,False,48,0,3
+Randomized trials,mediocre,107,35,False,113,0,11
+Randomized trials,mediocre,107,43,False,139,0,4
+Randomized trials,mediocre,107,28,False,106,0,9
+Randomized trials,harmful,107,15,False,51,0,2
+Randomized trials,harmful,107,10,False,30,0,0
+Randomized trials,mediocre,107,7,False,21,0,1
+Randomized trials,harmful,107,1,False,2,0,0
+Randomized trials,harmful,107,0,True,0,0,0
+Randomized trials,harmful,107,0,True,0,0,0
+Randomized trials,mediocre,107,0,True,0,0,0
+Randomized trials,harmful,107,0,True,0,0,0
+Randomized trials,mediocre,107,0,True,0,0,0
+Randomized trials,mediocre,107,0,True,0,0,0
+Randomized trials,mediocre,107,0,True,0,0,0
+Randomized trials,mediocre,107,0,True,0,0,0
+Randomized trials,harmful,108,15,False,57,0,8
+Randomized trials,mediocre,108,56,False,191,0,28
+Randomized trials,mediocre,108,47,False,180,0,27
+Randomized trials,mediocre,108,15,False,61,0,7
+Randomized trials,mediocre,108,63,False,232,0,32
+Randomized trials,harmful,108,15,False,52,0,6
+Randomized trials,mediocre,108,42,False,182,0,22
+Randomized trials,mediocre,108,40,False,135,0,16
+Randomized trials,mediocre,108,54,False,186,0,26
+Randomized trials,mediocre,108,44,False,147,0,5
+Randomized trials,harmful,108,15,False,44,0,3
+Randomized trials,mediocre,108,40,False,122,0,2
+Randomized trials,mediocre,108,30,False,110,0,0
+Randomized trials,mediocre,108,17,False,43,0,6
+Randomized trials,mediocre,108,11,False,52,0,0
+Randomized trials,mediocre,108,6,False,19,0,0
+Randomized trials,mediocre,108,0,True,0,0,0
+Randomized trials,mediocre,108,0,True,0,0,0
+Randomized trials,harmful,108,0,True,0,0,0
+Randomized trials,mediocre,108,0,True,0,0,0
+Randomized trials,harmful,108,0,True,0,0,0
+Randomized trials,mediocre,109,57,False,203,0,57
+Randomized trials,mediocre,109,66,False,306,0,62
+Randomized trials,mediocre,109,54,False,176,0,54
+Randomized trials,mediocre,109,37,False,162,0,36
+Randomized trials,harmful,109,15,False,48,0,15
+Randomized trials,mediocre,109,54,False,207,0,40
+Randomized trials,harmful,109,15,False,49,0,15
+Randomized trials,mediocre,109,50,False,169,0,35
+Randomized trials,harmful,109,15,False,47,0,5
+Randomized trials,harmful,109,15,False,46,0,3
+Randomized trials,harmful,109,15,False,45,0,2
+Randomized trials,mediocre,109,41,False,145,0,4
+Randomized trials,harmful,109,15,False,61,0,3
+Randomized trials,harmful,109,15,False,38,0,3
+Randomized trials,harmful,109,15,False,45,0,2
+Randomized trials,harmful,109,15,False,57,0,3
+Randomized trials,mediocre,109,44,False,192,0,7
+Randomized trials,harmful,109,15,False,57,0,2
+Randomized trials,harmful,109,15,False,53,0,1
+Randomized trials,mediocre,109,19,False,65,0,5
+Randomized trials,harmful,109,15,False,55,0,4
+Randomized trials,mediocre,109,5,False,15,0,0
+Randomized trials,mediocre,109,2,False,8,0,0
+Randomized trials,mediocre,109,0,True,0,0,0
+Randomized trials,mediocre,109,0,True,0,0,0
+Randomized trials,mediocre,109,0,True,0,0,0
+"GCTA, equal access",mediocre,100,52,False,440,0,25
+"GCTA, equal access",mediocre,100,6,False,12,0,3
+"GCTA, equal access",mediocre,100,16,False,34,0,14
+"GCTA, equal access",harmful,100,10,False,21,0,10
+"GCTA, equal access",mediocre,100,28,False,76,0,15
+"GCTA, equal access",mediocre,100,2,False,4,0,2
+"GCTA, equal access",mediocre,100,5,False,21,0,3
+"GCTA, equal access",harmful,100,9,False,16,0,7
+"GCTA, equal access",mediocre,100,1,False,3,0,1
+"GCTA, equal access",mediocre,100,27,False,110,0,9
+"GCTA, equal access",mediocre,100,2,False,11,0,2
+"GCTA, equal access",mediocre,100,24,False,106,0,10
+"GCTA, equal access",mediocre,100,1,False,3,0,1
+"GCTA, equal access",harmful,100,3,False,7,0,3
+"GCTA, equal access",mediocre,100,2,False,11,0,1
+"GCTA, equal access",mediocre,100,2,False,8,0,2
+"GCTA, equal access",mediocre,100,22,False,121,0,7
+"GCTA, equal access",mediocre,100,2,False,3,0,2
+"GCTA, equal access",mediocre,100,2,False,5,0,0
+"GCTA, equal access",harmful,100,5,False,13,0,3
+"GCTA, equal access",mediocre,100,0,True,0,0,0
+"GCTA, equal access",mediocre,100,0,True,0,0,0
+"GCTA, equal access",mediocre,100,1,False,3,0,0
+"GCTA, equal access",mediocre,100,3,False,5,0,2
+"GCTA, equal access",mediocre,101,6,False,26,0,3
+"GCTA, equal access",mediocre,101,98,False,508,0,27
+"GCTA, equal access",mediocre,101,60,False,275,0,34
+"GCTA, equal access",mediocre,101,3,False,6,0,1
+"GCTA, equal access",mediocre,101,1,False,3,0,0
+"GCTA, equal access",mediocre,101,2,False,4,0,2
+"GCTA, equal access",mediocre,101,36,False,175,0,19
+"GCTA, equal access",mediocre,101,70,False,318,0,42
+"GCTA, equal access",mediocre,101,65,False,343,0,31
+"GCTA, equal access",mediocre,101,20,False,87,0,16
+"GCTA, equal access",harmful,101,0,True,0,0,0
+"GCTA, equal access",mediocre,101,12,False,85,0,2
+"GCTA, equal access",mediocre,101,4,False,27,0,3
+"GCTA, equal access",mediocre,101,0,True,0,0,0
+"GCTA, equal access",mediocre,101,22,False,80,0,15
+"GCTA, equal access",mediocre,101,51,False,225,0,33
+"GCTA, equal access",harmful,102,2,False,5,0,2
+"GCTA, equal access",mediocre,102,13,False,33,0,8
+"GCTA, equal access",mediocre,102,18,False,63,0,14
+"GCTA, equal access",mediocre,102,4,False,7,0,4
+"GCTA, equal access",harmful,102,3,False,9,0,1
+"GCTA, equal access",mediocre,102,34,False,142,0,16
+"GCTA, equal access",mediocre,102,7,False,18,0,2
+"GCTA, equal access",harmful,102,4,False,11,0,0
+"GCTA, equal access",harmful,102,31,False,93,0,19
+"GCTA, equal access",mediocre,102,0,True,0,0,0
+"GCTA, equal access",mediocre,102,12,False,36,0,8
+"GCTA, equal access",mediocre,102,6,False,11,0,2
+"GCTA, equal access",mediocre,102,3,False,15,0,3
+"GCTA, equal access",mediocre,102,24,False,96,0,5
+"GCTA, equal access",harmful,102,1,False,1,0,1
+"GCTA, equal access",mediocre,102,7,False,17,0,3
+"GCTA, equal access",harmful,102,2,False,5,0,2
+"GCTA, equal access",mediocre,102,0,True,0,0,0
+"GCTA, equal access",mediocre,102,5,False,17,0,4
+"GCTA, equal access",harmful,102,5,False,14,0,4
+"GCTA, equal access",mediocre,102,43,False,135,0,21
+"GCTA, equal access",mediocre,102,23,False,75,0,9
+"GCTA, equal access",harmful,103,4,False,9,0,3
+"GCTA, equal access",mediocre,103,141,False,599,0,78
+"GCTA, equal access",mediocre,103,2,False,5,0,2
+"GCTA, equal access",mediocre,103,12,False,39,0,7
+"GCTA, equal access",mediocre,103,81,False,510,0,45
+"GCTA, equal access",mediocre,103,84,False,332,0,50
+"GCTA, equal access",mediocre,103,71,False,374,0,36
+"GCTA, equal access",mediocre,103,2,False,4,0,2
+"GCTA, equal access",mediocre,103,3,False,9,0,1
+"GCTA, equal access",mediocre,103,42,False,147,0,22
+"GCTA, equal access",harmful,103,4,False,10,0,3
+"GCTA, equal access",mediocre,103,10,False,21,0,7
+"GCTA, equal access",mediocre,103,1,False,2,0,0
+"GCTA, equal access",mediocre,103,2,False,10,0,1
+"GCTA, equal access",harmful,103,13,False,45,0,9
+"GCTA, equal access",mediocre,103,3,False,4,0,2
+"GCTA, equal access",mediocre,103,1,False,4,0,0
+"GCTA, equal access",harmful,103,4,False,12,0,3
+"GCTA, equal access",mediocre,103,2,False,3,0,0
+"GCTA, equal access",harmful,103,2,False,3,0,2
+"GCTA, equal access",harmful,103,21,False,59,0,9
+"GCTA, equal access",mediocre,103,1,False,4,0,0
+"GCTA, equal access",mediocre,103,10,False,26,0,7
+"GCTA, equal access",mediocre,103,27,False,131,0,5
+"GCTA, equal access",mediocre,103,58,False,498,0,24
+"GCTA, equal access",mediocre,103,0,True,0,0,0
+"GCTA, equal access",mediocre,104,1,False,2,0,1
+"GCTA, equal access",mediocre,104,15,False,48,0,6
+"GCTA, equal access",mediocre,104,54,False,212,0,6
+"GCTA, equal access",harmful,104,3,False,6,0,3
+"GCTA, equal access",harmful,104,1,False,3,0,0
+"GCTA, equal access",mediocre,104,61,False,185,0,8
+"GCTA, equal access",harmful,104,10,False,26,0,2
+"GCTA, equal access",mediocre,104,74,False,146,0,4
+"GCTA, equal access",mediocre,104,44,False,184,0,29
+"GCTA, equal access",harmful,104,5,False,15,0,3
+"GCTA, equal access",mediocre,104,26,False,109,0,15
+"GCTA, equal access",mediocre,104,1,False,4,0,1
+"GCTA, equal access",mediocre,104,1,False,3,0,1
+"GCTA, equal access",mediocre,104,1,False,3,0,0
+"GCTA, equal access",mediocre,104,7,False,23,0,6
+"GCTA, equal access",mediocre,104,9,False,37,0,6
+"GCTA, equal access",mediocre,104,3,False,9,0,0
+"GCTA, equal access",mediocre,104,10,False,34,0,3
+"GCTA, equal access",mediocre,104,11,False,30,0,3
+"GCTA, equal access",mediocre,104,50,False,185,0,19
+"GCTA, equal access",mediocre,104,0,True,0,0,0
+"GCTA, equal access",harmful,104,1,False,1,0,0
+"GCTA, equal access",mediocre,104,0,True,0,0,0
+"GCTA, equal access",mediocre,104,13,False,41,0,4
+"GCTA, equal access",mediocre,104,0,True,0,0,0
+"GCTA, equal access",harmful,104,16,False,53,0,7
+"GCTA, equal access",mediocre,105,47,False,221,0,23
+"GCTA, equal access",mediocre,105,122,False,622,0,36
+"GCTA, equal access",mediocre,105,7,False,21,0,5
+"GCTA, equal access",mediocre,105,15,False,40,0,9
+"GCTA, equal access",mediocre,105,25,False,66,0,8
+"GCTA, equal access",mediocre,105,27,False,95,0,2
+"GCTA, equal access",mediocre,105,0,True,0,0,0
+"GCTA, equal access",mediocre,105,8,False,24,0,4
+"GCTA, equal access",mediocre,105,1,False,2,0,1
+"GCTA, equal access",mediocre,105,4,False,11,0,1
+"GCTA, equal access",mediocre,105,1,False,6,0,0
+"GCTA, equal access",mediocre,105,19,False,120,0,6
+"GCTA, equal access",mediocre,105,1,False,4,0,1
+"GCTA, equal access",mediocre,105,2,False,3,0,0
+"GCTA, equal access",mediocre,105,1,False,3,0,1
+"GCTA, equal access",mediocre,106,100,False,253,0,40
+"GCTA, equal access",mediocre,106,43,False,202,0,13
+"GCTA, equal access",mediocre,106,10,False,41,0,0
+"GCTA, equal access",mediocre,106,1,False,1,0,0
+"GCTA, equal access",harmful,106,5,False,5,0,2
+"GCTA, equal access",harmful,106,0,True,0,0,0
+"GCTA, equal access",harmful,106,2,False,4,0,1
+"GCTA, equal access",mediocre,106,1,False,3,0,1
+"GCTA, equal access",mediocre,106,46,False,144,0,11
+"GCTA, equal access",mediocre,106,3,False,6,0,1
+"GCTA, equal access",mediocre,106,8,False,18,0,2
+"GCTA, equal access",harmful,106,1,False,3,0,0
+"GCTA, equal access",mediocre,106,41,False,295,0,10
+"GCTA, equal access",harmful,106,3,False,7,0,1
+"GCTA, equal access",mediocre,106,0,True,0,0,0
+"GCTA, equal access",mediocre,106,0,True,0,0,0
+"GCTA, equal access",mediocre,106,3,False,5,0,1
+"GCTA, equal access",mediocre,106,111,False,629,0,36
+"GCTA, equal access",harmful,106,1,False,1,0,0
+"GCTA, equal access",mediocre,106,22,False,68,0,5
+"GCTA, equal access",harmful,106,3,False,12,0,0
+"GCTA, equal access",harmful,106,8,False,22,0,4
+"GCTA, equal access",mediocre,106,2,False,6,0,2
+"GCTA, equal access",harmful,106,8,False,28,0,6
+"GCTA, equal access",harmful,106,0,True,0,0,0
+"GCTA, equal access",harmful,106,20,False,72,0,8
+"GCTA, equal access",mediocre,107,1,False,2,0,1
+"GCTA, equal access",mediocre,107,1,False,2,0,1
+"GCTA, equal access",mediocre,107,90,False,324,0,44
+"GCTA, equal access",mediocre,107,94,False,317,0,28
+"GCTA, equal access",mediocre,107,38,False,130,0,21
+"GCTA, equal access",harmful,107,10,False,25,0,3
+"GCTA, equal access",mediocre,107,53,False,172,0,35
+"GCTA, equal access",mediocre,107,27,False,91,0,10
+"GCTA, equal access",mediocre,107,0,True,0,0,0
+"GCTA, equal access",mediocre,107,102,False,281,0,36
+"GCTA, equal access",harmful,107,1,False,2,0,1
+"GCTA, equal access",mediocre,107,52,False,212,0,25
+"GCTA, equal access",mediocre,107,1,False,3,0,0
+"GCTA, equal access",mediocre,107,1,False,4,0,1
+"GCTA, equal access",harmful,107,10,False,13,0,8
+"GCTA, equal access",harmful,107,1,False,7,0,1
+"GCTA, equal access",mediocre,107,44,False,188,0,11
+"GCTA, equal access",harmful,107,3,False,15,0,3
+"GCTA, equal access",harmful,107,1,False,3,0,0
+"GCTA, equal access",harmful,107,0,True,0,0,0
+"GCTA, equal access",mediocre,107,23,False,96,0,7
+"GCTA, equal access",harmful,107,8,False,23,0,3
+"GCTA, equal access",mediocre,107,1,False,3,0,0
+"GCTA, equal access",mediocre,107,1,False,2,0,0
+"GCTA, equal access",mediocre,107,11,False,32,0,4
+"GCTA, equal access",mediocre,107,27,False,97,0,8
+"GCTA, equal access",harmful,108,1,False,1,0,0
+"GCTA, equal access",mediocre,108,3,False,13,0,1
+"GCTA, equal access",mediocre,108,83,False,408,0,41
+"GCTA, equal access",mediocre,108,48,False,173,0,25
+"GCTA, equal access",mediocre,108,2,False,7,0,2
+"GCTA, equal access",harmful,108,20,False,65,0,12
+"GCTA, equal access",mediocre,108,55,False,296,0,25
+"GCTA, equal access",mediocre,108,63,False,262,0,27
+"GCTA, equal access",mediocre,108,108,False,433,0,69
+"GCTA, equal access",mediocre,108,5,False,17,0,4
+"GCTA, equal access",harmful,108,10,False,40,0,6
+"GCTA, equal access",mediocre,108,4,False,13,0,2
+"GCTA, equal access",mediocre,108,0,True,0,0,0
+"GCTA, equal access",mediocre,108,3,False,9,0,3
+"GCTA, equal access",mediocre,108,19,False,60,0,8
+"GCTA, equal access",mediocre,108,27,False,93,0,20
+"GCTA, equal access",mediocre,108,2,False,4,0,2
+"GCTA, equal access",mediocre,108,4,False,14,0,0
+"GCTA, equal access",harmful,108,1,False,7,0,1
+"GCTA, equal access",mediocre,108,56,False,345,0,17
+"GCTA, equal access",harmful,108,3,False,7,0,3
+"GCTA, equal access",mediocre,109,33,False,95,0,33
+"GCTA, equal access",mediocre,109,1,False,2,0,1
+"GCTA, equal access",mediocre,109,8,False,27,0,7
+"GCTA, equal access",mediocre,109,3,False,7,0,3
+"GCTA, equal access",harmful,109,3,False,8,0,3
+"GCTA, equal access",mediocre,109,71,False,239,0,64
+"GCTA, equal access",harmful,109,14,False,40,0,12
+"GCTA, equal access",mediocre,109,49,False,199,0,36
+"GCTA, equal access",harmful,109,3,False,9,0,3
+"GCTA, equal access",harmful,109,10,False,23,0,10
+"GCTA, equal access",harmful,109,24,False,98,0,24
+"GCTA, equal access",mediocre,109,3,False,6,0,3
+"GCTA, equal access",harmful,109,2,False,5,0,2
+"GCTA, equal access",harmful,109,16,False,57,0,16
+"GCTA, equal access",harmful,109,1,False,6,0,1
+"GCTA, equal access",harmful,109,2,False,9,0,2
+"GCTA, equal access",mediocre,109,2,False,5,0,2
+"GCTA, equal access",harmful,109,3,False,5,0,3
+"GCTA, equal access",harmful,109,1,False,2,0,1
+"GCTA, equal access",mediocre,109,1,False,1,0,1
+"GCTA, equal access",harmful,109,17,False,50,0,9
+"GCTA, equal access",mediocre,109,8,False,18,0,8
+"GCTA, equal access",mediocre,109,20,False,84,0,13
+"GCTA, equal access",mediocre,109,0,True,0,0,0
+"GCTA, equal access",mediocre,109,2,False,6,0,2
+"GCTA, equal access",mediocre,109,1,False,3,0,0
+"GCTA, full, single drugs",mediocre,100,37,False,143,12,18
+"GCTA, full, single drugs",mediocre,100,53,False,166,15,40
+"GCTA, full, single drugs",mediocre,100,137,False,335,16,75
+"GCTA, full, single drugs",harmful,100,19,False,58,12,9
+"GCTA, full, single drugs",mediocre,100,39,False,120,19,18
+"GCTA, full, single drugs",mediocre,100,122,False,382,21,77
+"GCTA, full, single drugs",mediocre,100,56,False,261,17,39
+"GCTA, full, single drugs",harmful,100,14,False,43,14,6
+"GCTA, full, single drugs",mediocre,100,25,False,69,19,11
+"GCTA, full, single drugs",mediocre,100,37,False,118,16,15
+"GCTA, full, single drugs",mediocre,100,31,False,113,16,10
+"GCTA, full, single drugs",mediocre,100,29,False,101,15,12
+"GCTA, full, single drugs",mediocre,100,15,False,44,14,2
+"GCTA, full, single drugs",harmful,100,8,False,23,8,2
+"GCTA, full, single drugs",mediocre,100,8,False,24,5,1
+"GCTA, full, single drugs",mediocre,100,49,False,159,10,7
+"GCTA, full, single drugs",mediocre,100,21,False,55,7,4
+"GCTA, full, single drugs",mediocre,100,33,False,116,14,4
+"GCTA, full, single drugs",mediocre,100,10,False,32,7,2
+"GCTA, full, single drugs",harmful,100,11,False,29,11,1
+"GCTA, full, single drugs",mediocre,100,48,False,170,9,9
+"GCTA, full, single drugs",mediocre,100,26,False,100,17,5
+"GCTA, full, single drugs",mediocre,100,54,False,175,12,16
+"GCTA, full, single drugs",mediocre,100,27,False,76,17,7
+"GCTA, full, single drugs",mediocre,101,47,False,159,29,22
+"GCTA, full, single drugs",mediocre,101,69,False,279,20,34
+"GCTA, full, single drugs",mediocre,101,91,False,500,21,58
+"GCTA, full, single drugs",mediocre,101,83,False,350,37,37
+"GCTA, full, single drugs",mediocre,101,78,False,322,35,45
+"GCTA, full, single drugs",mediocre,101,65,False,360,26,46
+"GCTA, full, single drugs",mediocre,101,34,False,183,15,18
+"GCTA, full, single drugs",mediocre,101,71,False,317,21,37
+"GCTA, full, single drugs",mediocre,101,89,False,334,24,48
+"GCTA, full, single drugs",mediocre,101,40,False,134,17,19
+"GCTA, full, single drugs",harmful,101,27,False,94,24,10
+"GCTA, full, single drugs",mediocre,101,78,False,264,20,56
+"GCTA, full, single drugs",mediocre,101,64,False,314,16,37
+"GCTA, full, single drugs",mediocre,101,33,False,101,15,15
+"GCTA, full, single drugs",mediocre,101,64,False,366,19,34
+"GCTA, full, single drugs",mediocre,101,45,False,193,11,21
+"GCTA, full, single drugs",harmful,102,20,False,52,12,15
+"GCTA, full, single drugs",mediocre,102,90,False,269,12,47
+"GCTA, full, single drugs",mediocre,102,87,False,256,29,39
+"GCTA, full, single drugs",mediocre,102,29,False,86,27,12
+"GCTA, full, single drugs",harmful,102,30,False,86,15,16
+"GCTA, full, single drugs",mediocre,102,92,False,541,15,24
+"GCTA, full, single drugs",mediocre,102,16,False,48,14,3
+"GCTA, full, single drugs",harmful,102,15,False,43,15,3
+"GCTA, full, single drugs",harmful,102,43,False,268,17,25
+"GCTA, full, single drugs",mediocre,102,12,False,44,10,5
+"GCTA, full, single drugs",mediocre,102,63,False,360,14,22
+"GCTA, full, single drugs",mediocre,102,11,False,26,8,4
+"GCTA, full, single drugs",mediocre,102,23,False,80,9,8
+"GCTA, full, single drugs",mediocre,102,26,False,91,7,8
+"GCTA, full, single drugs",harmful,102,13,False,50,13,4
+"GCTA, full, single drugs",mediocre,102,52,False,325,16,15
+"GCTA, full, single drugs",harmful,102,18,False,59,13,11
+"GCTA, full, single drugs",mediocre,102,10,False,28,10,3
+"GCTA, full, single drugs",mediocre,102,7,False,22,6,4
+"GCTA, full, single drugs",harmful,102,15,False,43,15,6
+"GCTA, full, single drugs",mediocre,102,47,False,178,20,11
+"GCTA, full, single drugs",mediocre,102,12,False,39,10,3
+"GCTA, full, single drugs",harmful,103,14,False,43,12,9
+"GCTA, full, single drugs",mediocre,103,89,False,350,11,69
+"GCTA, full, single drugs",mediocre,103,143,False,885,16,99
+"GCTA, full, single drugs",mediocre,103,45,False,125,22,29
+"GCTA, full, single drugs",mediocre,103,86,False,349,14,41
+"GCTA, full, single drugs",mediocre,103,90,False,279,19,43
+"GCTA, full, single drugs",mediocre,103,65,False,301,12,48
+"GCTA, full, single drugs",mediocre,103,92,False,291,15,52
+"GCTA, full, single drugs",mediocre,103,70,False,382,21,48
+"GCTA, full, single drugs",mediocre,103,49,False,166,24,31
+"GCTA, full, single drugs",harmful,103,26,False,80,26,9
+"GCTA, full, single drugs",mediocre,103,36,False,129,13,21
+"GCTA, full, single drugs",mediocre,103,13,False,35,13,6
+"GCTA, full, single drugs",mediocre,103,22,False,83,16,12
+"GCTA, full, single drugs",harmful,103,20,False,60,19,6
+"GCTA, full, single drugs",mediocre,103,13,False,37,12,6
+"GCTA, full, single drugs",mediocre,103,37,False,122,18,25
+"GCTA, full, single drugs",harmful,103,10,False,29,9,4
+"GCTA, full, single drugs",mediocre,103,34,False,136,13,12
+"GCTA, full, single drugs",harmful,103,21,False,56,16,15
+"GCTA, full, single drugs",harmful,103,15,False,42,11,9
+"GCTA, full, single drugs",mediocre,103,23,False,73,12,15
+"GCTA, full, single drugs",mediocre,103,6,False,20,4,4
+"GCTA, full, single drugs",mediocre,103,14,False,48,14,4
+"GCTA, full, single drugs",mediocre,103,81,False,563,11,38
+"GCTA, full, single drugs",mediocre,103,8,False,25,6,5
+"GCTA, full, single drugs",mediocre,104,27,False,72,18,12
+"GCTA, full, single drugs",mediocre,104,111,False,353,10,55
+"GCTA, full, single drugs",mediocre,104,188,False,559,11,65
+"GCTA, full, single drugs",harmful,104,21,False,60,15,13
+"GCTA, full, single drugs",harmful,104,17,False,46,16,9
+"GCTA, full, single drugs",mediocre,104,65,False,187,13,24
+"GCTA, full, single drugs",harmful,104,16,False,45,15,8
+"GCTA, full, single drugs",mediocre,104,24,False,72,9,14
+"GCTA, full, single drugs",mediocre,104,38,False,113,13,11
+"GCTA, full, single drugs",harmful,104,14,False,37,11,8
+"GCTA, full, single drugs",mediocre,104,80,False,276,6,39
+"GCTA, full, single drugs",mediocre,104,13,False,38,8,7
+"GCTA, full, single drugs",mediocre,104,13,False,38,11,5
+"GCTA, full, single drugs",mediocre,104,53,False,204,12,8
+"GCTA, full, single drugs",mediocre,104,60,False,167,13,24
+"GCTA, full, single drugs",mediocre,104,55,False,204,22,20
+"GCTA, full, single drugs",mediocre,104,20,False,61,18,6
+"GCTA, full, single drugs",mediocre,104,16,False,64,12,9
+"GCTA, full, single drugs",mediocre,104,20,False,57,10,2
+"GCTA, full, single drugs",mediocre,104,38,False,117,11,12
+"GCTA, full, single drugs",mediocre,104,12,False,34,10,5
+"GCTA, full, single drugs",harmful,104,23,False,69,23,5
+"GCTA, full, single drugs",mediocre,104,28,False,85,17,9
+"GCTA, full, single drugs",mediocre,104,30,False,100,19,7
+"GCTA, full, single drugs",mediocre,104,19,False,55,18,1
+"GCTA, full, single drugs",harmful,104,11,False,36,10,3
+"GCTA, full, single drugs",mediocre,105,21,False,77,11,11
+"GCTA, full, single drugs",mediocre,105,84,False,344,32,41
+"GCTA, full, single drugs",mediocre,105,72,False,333,34,29
+"GCTA, full, single drugs",mediocre,105,99,False,347,34,34
+"GCTA, full, single drugs",mediocre,105,44,False,299,21,14
+"GCTA, full, single drugs",mediocre,105,55,False,196,22,14
+"GCTA, full, single drugs",mediocre,105,53,False,191,14,6
+"GCTA, full, single drugs",mediocre,105,12,False,35,11,1
+"GCTA, full, single drugs",mediocre,105,27,False,101,20,1
+"GCTA, full, single drugs",mediocre,105,42,False,161,20,12
+"GCTA, full, single drugs",mediocre,105,28,False,103,26,5
+"GCTA, full, single drugs",mediocre,105,48,False,178,25,9
+"GCTA, full, single drugs",mediocre,105,68,False,211,32,19
+"GCTA, full, single drugs",mediocre,105,28,False,96,28,4
+"GCTA, full, single drugs",mediocre,105,29,False,118,15,5
+"GCTA, full, single drugs",mediocre,106,53,False,172,15,21
+"GCTA, full, single drugs",mediocre,106,50,False,209,19,11
+"GCTA, full, single drugs",mediocre,106,133,False,307,18,49
+"GCTA, full, single drugs",mediocre,106,64,False,192,16,8
+"GCTA, full, single drugs",harmful,106,25,False,72,24,9
+"GCTA, full, single drugs",harmful,106,20,False,52,18,3
+"GCTA, full, single drugs",harmful,106,20,False,57,18,9
+"GCTA, full, single drugs",mediocre,106,83,False,296,16,39
+"GCTA, full, single drugs",mediocre,106,27,False,77,20,7
+"GCTA, full, single drugs",mediocre,106,224,False,568,20,75
+"GCTA, full, single drugs",mediocre,106,22,False,57,17,4
+"GCTA, full, single drugs",harmful,106,20,False,56,19,5
+"GCTA, full, single drugs",mediocre,106,62,False,287,18,21
+"GCTA, full, single drugs",harmful,106,18,False,52,14,6
+"GCTA, full, single drugs",mediocre,106,26,False,73,23,6
+"GCTA, full, single drugs",mediocre,106,19,False,57,15,5
+"GCTA, full, single drugs",mediocre,106,72,False,172,20,21
+"GCTA, full, single drugs",mediocre,106,179,False,516,13,27
+"GCTA, full, single drugs",harmful,106,47,False,111,27,18
+"GCTA, full, single drugs",mediocre,106,113,False,303,24,17
+"GCTA, full, single drugs",harmful,106,43,False,119,32,14
+"GCTA, full, single drugs",harmful,106,16,False,44,16,4
+"GCTA, full, single drugs",mediocre,106,25,False,69,12,5
+"GCTA, full, single drugs",harmful,106,17,False,35,4,5
+"GCTA, full, single drugs",harmful,106,15,False,39,12,1
+"GCTA, full, single drugs",harmful,106,14,False,35,7,3
+"GCTA, full, single drugs",mediocre,107,33,False,114,14,12
+"GCTA, full, single drugs",mediocre,107,101,False,668,10,54
+"GCTA, full, single drugs",mediocre,107,69,False,324,15,35
+"GCTA, full, single drugs",mediocre,107,10,False,30,10,0
+"GCTA, full, single drugs",mediocre,107,22,False,65,17,12
+"GCTA, full, single drugs",harmful,107,13,False,35,12,6
+"GCTA, full, single drugs",mediocre,107,41,False,120,16,21
+"GCTA, full, single drugs",mediocre,107,29,False,80,12,11
+"GCTA, full, single drugs",mediocre,107,57,False,163,14,22
+"GCTA, full, single drugs",mediocre,107,21,False,67,14,9
+"GCTA, full, single drugs",harmful,107,17,False,52,16,4
+"GCTA, full, single drugs",mediocre,107,37,False,117,23,19
+"GCTA, full, single drugs",mediocre,107,52,False,150,13,29
+"GCTA, full, single drugs",mediocre,107,19,False,50,8,8
+"GCTA, full, single drugs",harmful,107,15,False,45,10,8
+"GCTA, full, single drugs",harmful,107,13,False,41,13,4
+"GCTA, full, single drugs",mediocre,107,40,False,138,18,21
+"GCTA, full, single drugs",harmful,107,21,False,83,16,10
+"GCTA, full, single drugs",harmful,107,17,False,47,16,5
+"GCTA, full, single drugs",harmful,107,21,False,57,15,5
+"GCTA, full, single drugs",mediocre,107,62,False,383,13,31
+"GCTA, full, single drugs",harmful,107,15,False,45,15,2
+"GCTA, full, single drugs",mediocre,107,16,False,56,6,2
+"GCTA, full, single drugs",mediocre,107,37,False,136,12,9
+"GCTA, full, single drugs",mediocre,107,18,False,57,17,2
+"GCTA, full, single drugs",mediocre,107,40,False,190,21,6
+"GCTA, full, single drugs",harmful,108,20,False,53,16,14
+"GCTA, full, single drugs",mediocre,108,73,False,195,14,32
+"GCTA, full, single drugs",mediocre,108,183,False,610,18,100
+"GCTA, full, single drugs",mediocre,108,37,False,109,8,26
+"GCTA, full, single drugs",mediocre,108,22,False,61,20,11
+"GCTA, full, single drugs",harmful,108,27,False,79,21,12
+"GCTA, full, single drugs",mediocre,108,119,False,510,17,60
+"GCTA, full, single drugs",mediocre,108,143,False,650,19,85
+"GCTA, full, single drugs",mediocre,108,30,False,92,23,17
+"GCTA, full, single drugs",mediocre,108,53,False,241,17,33
+"GCTA, full, single drugs",harmful,108,31,False,85,25,16
+"GCTA, full, single drugs",mediocre,108,16,False,40,16,7
+"GCTA, full, single drugs",mediocre,108,19,False,62,14,7
+"GCTA, full, single drugs",mediocre,108,59,False,325,17,29
+"GCTA, full, single drugs",mediocre,108,26,False,90,9,14
+"GCTA, full, single drugs",mediocre,108,28,False,164,9,8
+"GCTA, full, single drugs",mediocre,108,15,False,47,11,7
+"GCTA, full, single drugs",mediocre,108,23,False,67,17,9
+"GCTA, full, single drugs",harmful,108,10,False,33,10,2
+"GCTA, full, single drugs",mediocre,108,48,False,352,10,17
+"GCTA, full, single drugs",harmful,108,20,False,58,19,5
+"GCTA, full, single drugs",mediocre,109,11,False,30,7,8
+"GCTA, full, single drugs",mediocre,109,112,False,698,19,96
+"GCTA, full, single drugs",mediocre,109,26,False,89,9,19
+"GCTA, full, single drugs",mediocre,109,48,False,137,14,43
+"GCTA, full, single drugs",harmful,109,18,False,52,14,12
+"GCTA, full, single drugs",mediocre,109,72,False,211,14,56
+"GCTA, full, single drugs",harmful,109,7,False,20,7,2
+"GCTA, full, single drugs",mediocre,109,152,False,917,14,127
+"GCTA, full, single drugs",harmful,109,25,False,77,17,21
+"GCTA, full, single drugs",harmful,109,16,False,45,14,12
+"GCTA, full, single drugs",harmful,109,40,False,153,22,32
+"GCTA, full, single drugs",mediocre,109,36,False,99,20,28
+"GCTA, full, single drugs",harmful,109,26,False,78,18,23
+"GCTA, full, single drugs",harmful,109,15,False,38,15,8
+"GCTA, full, single drugs",harmful,109,32,False,69,9,30
+"GCTA, full, single drugs",harmful,109,12,False,39,12,6
+"GCTA, full, single drugs",mediocre,109,51,False,290,15,27
+"GCTA, full, single drugs",harmful,109,16,False,43,13,8
+"GCTA, full, single drugs",harmful,109,12,False,34,11,2
+"GCTA, full, single drugs",mediocre,109,14,False,52,11,6
+"GCTA, full, single drugs",harmful,109,9,False,32,7,4
+"GCTA, full, single drugs",mediocre,109,10,False,30,10,2
+"GCTA, full, single drugs",mediocre,109,10,False,48,4,4
+"GCTA, full, single drugs",mediocre,109,17,False,66,12,4
+"GCTA, full, single drugs",mediocre,109,9,False,39,8,4
+"GCTA, full, single drugs",mediocre,109,12,False,44,11,2
+"GCTA, full, single drugs, all comply",mediocre,100,185,False,1056,0,96
+"GCTA, full, single drugs, all comply",mediocre,100,102,False,362,0,58
+"GCTA, full, single drugs, all comply",mediocre,100,7,False,16,0,7
+"GCTA, full, single drugs, all comply",harmful,100,3,False,7,0,3
+"GCTA, full, single drugs, all comply",mediocre,100,30,False,90,0,28
+"GCTA, full, single drugs, all comply",mediocre,100,33,False,103,0,30
+"GCTA, full, single drugs, all comply",mediocre,100,38,False,122,0,32
+"GCTA, full, single drugs, all comply",harmful,100,3,False,14,0,3
+"GCTA, full, single drugs, all comply",mediocre,100,38,False,172,0,10
+"GCTA, full, single drugs, all comply",mediocre,100,1,False,3,0,0
+"GCTA, full, single drugs, all comply",mediocre,100,72,False,244,0,27
+"GCTA, full, single drugs, all comply",mediocre,100,111,False,445,0,43
+"GCTA, full, single drugs, all comply",mediocre,100,53,False,189,0,4
+"GCTA, full, single drugs, all comply",harmful,100,2,False,7,0,2
+"GCTA, full, single drugs, all comply",mediocre,100,54,False,302,0,14
+"GCTA, full, single drugs, all comply",mediocre,100,3,False,12,0,1
+"GCTA, full, single drugs, all comply",mediocre,100,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,100,96,False,333,0,26
+"GCTA, full, single drugs, all comply",mediocre,100,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,100,2,False,5,0,2
+"GCTA, full, single drugs, all comply",mediocre,100,2,False,14,0,0
+"GCTA, full, single drugs, all comply",mediocre,100,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,100,6,False,13,0,2
+"GCTA, full, single drugs, all comply",mediocre,100,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,101,11,False,32,0,5
+"GCTA, full, single drugs, all comply",mediocre,101,2,False,4,0,0
+"GCTA, full, single drugs, all comply",mediocre,101,151,False,1051,0,86
+"GCTA, full, single drugs, all comply",mediocre,101,75,False,599,0,54
+"GCTA, full, single drugs, all comply",mediocre,101,38,False,156,0,31
+"GCTA, full, single drugs, all comply",mediocre,101,129,False,1254,0,86
+"GCTA, full, single drugs, all comply",mediocre,101,110,False,834,0,76
+"GCTA, full, single drugs, all comply",mediocre,101,42,False,224,0,33
+"GCTA, full, single drugs, all comply",mediocre,101,47,False,344,0,15
+"GCTA, full, single drugs, all comply",mediocre,101,147,False,801,0,105
+"GCTA, full, single drugs, all comply",harmful,101,8,False,25,0,0
+"GCTA, full, single drugs, all comply",mediocre,101,38,False,225,0,24
+"GCTA, full, single drugs, all comply",mediocre,101,22,False,124,0,9
+"GCTA, full, single drugs, all comply",mediocre,101,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,101,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,101,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,102,11,False,38,0,9
+"GCTA, full, single drugs, all comply",mediocre,102,96,False,363,0,70
+"GCTA, full, single drugs, all comply",mediocre,102,37,False,157,0,23
+"GCTA, full, single drugs, all comply",mediocre,102,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,102,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,102,81,False,374,0,40
+"GCTA, full, single drugs, all comply",mediocre,102,1,False,1,0,0
+"GCTA, full, single drugs, all comply",harmful,102,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,102,56,False,333,0,41
+"GCTA, full, single drugs, all comply",mediocre,102,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,102,72,False,304,0,48
+"GCTA, full, single drugs, all comply",mediocre,102,79,False,270,0,45
+"GCTA, full, single drugs, all comply",mediocre,102,12,False,39,0,7
+"GCTA, full, single drugs, all comply",mediocre,102,82,False,304,0,31
+"GCTA, full, single drugs, all comply",harmful,102,11,False,38,0,8
+"GCTA, full, single drugs, all comply",mediocre,102,76,False,281,0,44
+"GCTA, full, single drugs, all comply",harmful,102,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,102,1,False,4,0,0
+"GCTA, full, single drugs, all comply",mediocre,102,1,False,4,0,1
+"GCTA, full, single drugs, all comply",harmful,102,1,False,4,0,1
+"GCTA, full, single drugs, all comply",mediocre,102,35,False,153,0,19
+"GCTA, full, single drugs, all comply",mediocre,102,70,False,239,0,33
+"GCTA, full, single drugs, all comply",harmful,103,9,False,37,0,9
+"GCTA, full, single drugs, all comply",mediocre,103,62,False,275,0,46
+"GCTA, full, single drugs, all comply",mediocre,103,129,False,1033,0,89
+"GCTA, full, single drugs, all comply",mediocre,103,37,False,133,0,30
+"GCTA, full, single drugs, all comply",mediocre,103,211,False,1757,0,135
+"GCTA, full, single drugs, all comply",mediocre,103,196,False,764,0,121
+"GCTA, full, single drugs, all comply",mediocre,103,90,False,422,0,70
+"GCTA, full, single drugs, all comply",mediocre,103,10,False,27,0,9
+"GCTA, full, single drugs, all comply",mediocre,103,41,False,159,0,21
+"GCTA, full, single drugs, all comply",mediocre,103,3,False,5,0,3
+"GCTA, full, single drugs, all comply",harmful,103,7,False,21,0,5
+"GCTA, full, single drugs, all comply",mediocre,103,2,False,2,0,2
+"GCTA, full, single drugs, all comply",mediocre,103,123,False,457,0,75
+"GCTA, full, single drugs, all comply",mediocre,103,2,False,5,0,2
+"GCTA, full, single drugs, all comply",harmful,103,4,False,8,0,4
+"GCTA, full, single drugs, all comply",mediocre,103,2,False,6,0,1
+"GCTA, full, single drugs, all comply",mediocre,103,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,103,5,False,11,0,5
+"GCTA, full, single drugs, all comply",mediocre,103,1,False,2,0,0
+"GCTA, full, single drugs, all comply",harmful,103,8,False,20,0,7
+"GCTA, full, single drugs, all comply",harmful,103,27,False,89,0,21
+"GCTA, full, single drugs, all comply",mediocre,103,12,False,33,0,9
+"GCTA, full, single drugs, all comply",mediocre,103,15,False,68,0,12
+"GCTA, full, single drugs, all comply",mediocre,103,2,False,9,0,2
+"GCTA, full, single drugs, all comply",mediocre,103,3,False,7,0,1
+"GCTA, full, single drugs, all comply",mediocre,103,4,False,9,0,2
+"GCTA, full, single drugs, all comply",mediocre,104,50,False,161,0,26
+"GCTA, full, single drugs, all comply",mediocre,104,107,False,429,0,49
+"GCTA, full, single drugs, all comply",mediocre,104,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,104,1,False,2,0,1
+"GCTA, full, single drugs, all comply",harmful,104,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,61,False,182,0,32
+"GCTA, full, single drugs, all comply",harmful,104,16,False,37,0,16
+"GCTA, full, single drugs, all comply",mediocre,104,157,False,522,0,59
+"GCTA, full, single drugs, all comply",mediocre,104,13,False,53,0,1
+"GCTA, full, single drugs, all comply",harmful,104,2,False,7,0,2
+"GCTA, full, single drugs, all comply",mediocre,104,26,False,151,0,17
+"GCTA, full, single drugs, all comply",mediocre,104,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,104,104,False,332,0,58
+"GCTA, full, single drugs, all comply",mediocre,104,59,False,230,0,3
+"GCTA, full, single drugs, all comply",mediocre,104,344,False,883,0,89
+"GCTA, full, single drugs, all comply",mediocre,104,29,False,120,0,19
+"GCTA, full, single drugs, all comply",mediocre,104,1,False,3,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,3,False,7,0,1
+"GCTA, full, single drugs, all comply",mediocre,104,6,False,19,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,162,False,567,0,52
+"GCTA, full, single drugs, all comply",mediocre,104,1,False,2,0,0
+"GCTA, full, single drugs, all comply",harmful,104,1,False,3,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,1,False,3,0,0
+"GCTA, full, single drugs, all comply",mediocre,104,0,True,0,0,0
+"GCTA, full, single drugs, all comply",harmful,104,1,False,6,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,9,False,50,0,7
+"GCTA, full, single drugs, all comply",mediocre,105,114,False,861,0,72
+"GCTA, full, single drugs, all comply",mediocre,105,53,False,213,0,27
+"GCTA, full, single drugs, all comply",mediocre,105,5,False,12,0,2
+"GCTA, full, single drugs, all comply",mediocre,105,36,False,339,0,17
+"GCTA, full, single drugs, all comply",mediocre,105,5,False,24,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,3,False,9,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,93,False,509,0,25
+"GCTA, full, single drugs, all comply",mediocre,105,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,2,False,13,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,1,False,6,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,105,1,False,4,0,0
+"GCTA, full, single drugs, all comply",mediocre,105,1,False,5,0,0
+"GCTA, full, single drugs, all comply",mediocre,106,56,False,178,0,28
+"GCTA, full, single drugs, all comply",mediocre,106,181,False,483,0,40
+"GCTA, full, single drugs, all comply",mediocre,106,97,False,262,0,23
+"GCTA, full, single drugs, all comply",mediocre,106,3,False,8,0,0
+"GCTA, full, single drugs, all comply",harmful,106,1,False,3,0,0
+"GCTA, full, single drugs, all comply",harmful,106,3,False,6,0,0
+"GCTA, full, single drugs, all comply",harmful,106,4,False,8,0,0
+"GCTA, full, single drugs, all comply",mediocre,106,58,False,285,0,23
+"GCTA, full, single drugs, all comply",mediocre,106,112,False,324,0,24
+"GCTA, full, single drugs, all comply",mediocre,106,3,False,7,0,3
+"GCTA, full, single drugs, all comply",mediocre,106,8,False,21,0,1
+"GCTA, full, single drugs, all comply",harmful,106,1,False,1,0,1
+"GCTA, full, single drugs, all comply",mediocre,106,43,False,171,0,5
+"GCTA, full, single drugs, all comply",harmful,106,4,False,16,0,3
+"GCTA, full, single drugs, all comply",mediocre,106,1,False,2,0,0
+"GCTA, full, single drugs, all comply",mediocre,106,160,False,341,0,53
+"GCTA, full, single drugs, all comply",mediocre,106,65,False,246,0,17
+"GCTA, full, single drugs, all comply",mediocre,106,287,False,798,0,52
+"GCTA, full, single drugs, all comply",harmful,106,2,False,7,0,0
+"GCTA, full, single drugs, all comply",mediocre,106,157,False,368,0,61
+"GCTA, full, single drugs, all comply",harmful,106,4,False,15,0,0
+"GCTA, full, single drugs, all comply",harmful,106,1,False,2,0,0
+"GCTA, full, single drugs, all comply",mediocre,106,59,False,126,0,23
+"GCTA, full, single drugs, all comply",harmful,106,2,False,4,0,0
+"GCTA, full, single drugs, all comply",harmful,106,1,False,2,0,0
+"GCTA, full, single drugs, all comply",harmful,106,1,False,5,0,0
+"GCTA, full, single drugs, all comply",mediocre,107,149,False,931,0,96
+"GCTA, full, single drugs, all comply",mediocre,107,38,False,448,0,13
+"GCTA, full, single drugs, all comply",mediocre,107,152,False,969,0,85
+"GCTA, full, single drugs, all comply",mediocre,107,25,False,138,0,13
+"GCTA, full, single drugs, all comply",mediocre,107,66,False,333,0,44
+"GCTA, full, single drugs, all comply",harmful,107,1,False,2,0,1
+"GCTA, full, single drugs, all comply",mediocre,107,32,False,112,0,18
+"GCTA, full, single drugs, all comply",mediocre,107,2,False,8,0,1
+"GCTA, full, single drugs, all comply",mediocre,107,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,107,17,False,47,0,5
+"GCTA, full, single drugs, all comply",harmful,107,2,False,5,0,1
+"GCTA, full, single drugs, all comply",mediocre,107,4,False,11,0,3
+"GCTA, full, single drugs, all comply",mediocre,107,4,False,9,0,4
+"GCTA, full, single drugs, all comply",mediocre,107,5,False,13,0,4
+"GCTA, full, single drugs, all comply",harmful,107,2,False,8,0,2
+"GCTA, full, single drugs, all comply",harmful,107,12,False,33,0,9
+"GCTA, full, single drugs, all comply",mediocre,107,18,False,63,0,15
+"GCTA, full, single drugs, all comply",harmful,107,4,False,14,0,3
+"GCTA, full, single drugs, all comply",harmful,107,1,False,13,0,1
+"GCTA, full, single drugs, all comply",harmful,107,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,107,69,False,745,0,26
+"GCTA, full, single drugs, all comply",harmful,107,1,False,2,0,0
+"GCTA, full, single drugs, all comply",mediocre,107,2,False,7,0,1
+"GCTA, full, single drugs, all comply",mediocre,107,1,False,2,0,0
+"GCTA, full, single drugs, all comply",mediocre,107,4,False,43,0,1
+"GCTA, full, single drugs, all comply",mediocre,107,1,False,2,0,1
+"GCTA, full, single drugs, all comply",harmful,108,1,False,2,0,1
+"GCTA, full, single drugs, all comply",mediocre,108,138,False,811,0,84
+"GCTA, full, single drugs, all comply",mediocre,108,208,False,1593,0,105
+"GCTA, full, single drugs, all comply",mediocre,108,96,False,577,0,71
+"GCTA, full, single drugs, all comply",mediocre,108,2,False,3,0,0
+"GCTA, full, single drugs, all comply",harmful,108,53,False,216,0,33
+"GCTA, full, single drugs, all comply",mediocre,108,87,False,554,0,45
+"GCTA, full, single drugs, all comply",mediocre,108,75,False,465,0,40
+"GCTA, full, single drugs, all comply",mediocre,108,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,108,19,False,76,0,12
+"GCTA, full, single drugs, all comply",harmful,108,13,False,37,0,7
+"GCTA, full, single drugs, all comply",mediocre,108,3,False,7,0,3
+"GCTA, full, single drugs, all comply",mediocre,108,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,108,4,False,6,0,4
+"GCTA, full, single drugs, all comply",mediocre,108,119,False,557,0,74
+"GCTA, full, single drugs, all comply",mediocre,108,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,108,12,False,43,0,8
+"GCTA, full, single drugs, all comply",mediocre,108,1,False,2,0,0
+"GCTA, full, single drugs, all comply",harmful,108,1,False,6,0,1
+"GCTA, full, single drugs, all comply",mediocre,108,66,False,537,0,27
+"GCTA, full, single drugs, all comply",harmful,108,1,False,3,0,1
+"GCTA, full, single drugs, all comply",mediocre,109,8,False,27,0,8
+"GCTA, full, single drugs, all comply",mediocre,109,76,False,326,0,70
+"GCTA, full, single drugs, all comply",mediocre,109,1,False,1,0,1
+"GCTA, full, single drugs, all comply",mediocre,109,63,False,251,0,58
+"GCTA, full, single drugs, all comply",harmful,109,2,False,2,0,2
+"GCTA, full, single drugs, all comply",mediocre,109,1,False,2,0,1
+"GCTA, full, single drugs, all comply",harmful,109,5,False,15,0,5
+"GCTA, full, single drugs, all comply",mediocre,109,87,False,320,0,79
+"GCTA, full, single drugs, all comply",harmful,109,15,False,39,0,15
+"GCTA, full, single drugs, all comply",harmful,109,55,False,168,0,51
+"GCTA, full, single drugs, all comply",harmful,109,3,False,5,0,3
+"GCTA, full, single drugs, all comply",mediocre,109,46,False,141,0,42
+"GCTA, full, single drugs, all comply",harmful,109,13,False,33,0,13
+"GCTA, full, single drugs, all comply",harmful,109,2,False,5,0,1
+"GCTA, full, single drugs, all comply",harmful,109,2,False,7,0,1
+"GCTA, full, single drugs, all comply",harmful,109,2,False,5,0,2
+"GCTA, full, single drugs, all comply",mediocre,109,2,False,7,0,1
+"GCTA, full, single drugs, all comply",harmful,109,5,False,11,0,5
+"GCTA, full, single drugs, all comply",harmful,109,3,False,6,0,3
+"GCTA, full, single drugs, all comply",mediocre,109,31,False,199,0,16
+"GCTA, full, single drugs, all comply",harmful,109,1,False,2,0,0
+"GCTA, full, single drugs, all comply",mediocre,109,6,False,21,0,4
+"GCTA, full, single drugs, all comply",mediocre,109,20,False,145,0,9
+"GCTA, full, single drugs, all comply",mediocre,109,0,True,0,0,0
+"GCTA, full, single drugs, all comply",mediocre,109,2,False,7,0,1
+"GCTA, full, single drugs, all comply",mediocre,109,0,True,0,0,0

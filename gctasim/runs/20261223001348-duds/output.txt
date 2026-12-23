@@ -1,0 +1,10 @@
+                                               patients  never_tried  patients_if_tried  months_each  share_by_override  share_no_good_match_yet
+regime                               kind                                                                                                       
+Randomized trials                    mediocre     28.14         0.30              40.07         3.64               0.00                     0.39
+                                     harmful      10.33         0.32              15.12         3.29               0.00                     0.28
+GCTA, equal access                   mediocre     22.04         0.09              24.20         4.18               0.00                     0.46
+                                     harmful       6.25         0.07               6.70         2.96               0.00                     0.65
+GCTA, full, single drugs             mediocre     49.71         0.00              49.71         3.83               0.31                     0.45
+                                     harmful      19.40         0.00              19.40         3.02               0.78                     0.46
+GCTA, full, single drugs, all comply mediocre     46.04         0.11              51.57         4.74               0.00                     0.50
+                                     harmful       6.72         0.07               7.20         3.53               0.00                     0.76

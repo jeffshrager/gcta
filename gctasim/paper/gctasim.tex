@@ -1,0 +1,392 @@
+% Build: python make_results.py && latexmk -pdf gctasim.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{generated/}}
+\newcommand{\tab}[1]{\input{generated/#1}}
+\newcommand{\RCT}{randomized trials}
+
+\title{Global Cumulative Treatment Analysis against Clinical Trials:\\ A Simulation Study}
+\author{Jeff Shrager}   % TODO: affiliation
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+Clinical trials answer a question about a drug. The patients in them are asked to accept a treatment chosen to make that
+answer clear, and patients outside them contribute nothing to it. In oncology that is nearly everyone: fewer than one adult
+cancer patient in twenty enrolls in a trial \cite{unger2016}. Adaptive designs soften the first problem by steering
+patients toward arms that are doing well \cite{berry2012,kim2011}, and master protocols test many drugs under one roof
+\cite{woodcock2017}, but both keep the boundary between being in a trial and not.
+
+Global Cumulative Treatment Analysis (GCTA) removes that boundary \cite{shrager2013,shrager2014}. It differs from any trial
+in four ways. Every patient takes part. Every treatment is available to every patient at all times, although most will
+rank low for most patients. Decisions are remade continually, for current patients as well as new ones, from everyone's data.
+And when a patient has no acceptable option, clinicians are free to investigate and improvise, provided that what they
+learn goes back into the pool; the original paper draws this as ``circle C''. At the center is an Adaptive Decision
+Algorithm (ADA) that ranks options by a combination of what is best for the patient and what would be most informative.
+
+The proposal was theoretical. It listed ten open issues, and named simulation as one way to examine them. This paper
+takes that step. We ask three questions:
+\begin{enumerate}\itemsep0pt
+\item Do patients live longer under GCTA than under a system of randomized or adaptive trials, and does GCTA learn from fewer patients?
+\item Which parts of GCTA are responsible?
+\item Under what conditions does GCTA lose?
+\end{enumerate}
+
+The third question matters most. GCTA gives up randomization, and with it the simplest protection against confounding. It
+also relies on frequent measurements such as scans, which in oncology often correlate poorly with survival \cite{prasad2015}. A
+simulation that did not test these weaknesses would not be worth much.
+
+\paragraph{Related work.} Response-adaptive randomization goes back to Thompson \cite{thompson1933}. Its value within trials is
+disputed: Korn and Freidlin found little benefit over equal randomization \cite{korn2011}, and bandit designs assign more
+patients to better arms at a cost in statistical power \cite{villar2015}. Valuing information explicitly has a formal
+treatment in information-directed sampling \cite{russo2018}. Sequentially randomized designs develop rules for changing
+treatment over time \cite{murphy2005}. Point-of-care and clinically integrated trials bring randomization into ordinary
+practice \cite{vickers2009,davolio2012}. Learning from ordinary care without randomization raises the problems addressed by
+target-trial emulation \cite{hernan2016}. GCTA combines elements of all of these, but as a rule for treating everyone rather than
+as a study design.
+
+\section{Methods}
+
+\subsection{Design}
+
+Each simulated \emph{history} covers fifteen years of one disease. Patients and new drugs arrive for 120 months, and everyone is then followed
+for at least 60 more. Each regime (Table~\ref{tab:regimes}) runs on the same histories, with the same patients, drugs, and random draws, so
+regimes are compared within histories. Chance events are indexed by patient and by month since diagnosis, so that
+two regimes treating a patient identically get identical outcomes. Regimes see only what clinicians could see: noisy scans,
+routine marker tests, toxicity events, deaths, and each drug's claimed target. The parameters that generate the disease are hidden from them.
+
+The disease is invented. It is meant to have the features that make cancer hard to treat, not to reproduce any particular cancer. Its
+parameters were fixed, and locked by an automated test, before regimes were compared on survival.
+
+\subsection{The disease}
+
+\paragraph{Tumors.} A patient has one to four clones at diagnosis, each carrying some of 12 binary markers. Subclones differ from the
+founder at each marker with probability 0.12. Routine tests exist for eight markers at the start; others appear later. Clone $c$ of patient $i$ has log size $s_{ic}$, which changes each month by
+\begin{equation}
+s_{ic}(t+1) = s_{ic}(t) + g_{ic} - \sum_{d \in D_i(t)} k_{icd}(t),
+\end{equation}
+where $g_{ic}$ is its growth rate (median 0.15) and $k_{icd}$ is the kill from each drug the patient is taking. A clone that falls below a threshold size is gone.
+
+\paragraph{Drugs.} Three untargeted standard drugs are available from the outset. Each kills all clones at about 0.09 per month, fading by 8\% for every month of use.
+Five new drugs exist at the start and more arrive at 0.25 a month, about 40 drugs in all. Each new drug acts on clones that carry its target marker. Of the new drugs, 15\% are
+\emph{good} (kill about 0.32 per month), 65\% are \emph{mediocre} (0.06), and 20\% are \emph{harmful} (0.06, with five times the usual toxicity). We call
+mediocre and harmful drugs \emph{duds}. Each drug comes with a claimed target, which is right 70\% of the time. A drug delivers half
+its effect in the month it is started or restarted.
+
+\paragraph{Escape.} Each month a treated clone may throw off a small copy of itself that lacks the drug's target. The monthly probability
+varies among drugs from 0.01 to 0.20. Relapse and late failure therefore arise without being scripted.
+
+\paragraph{Toxicity and death.} Drugs cause toxicity, worse in patients with a drug-specific marker, and 10\% of each month's toxicity is permanent. The monthly hazard of death is
+\begin{equation}
+h_i(t) = e^{f_i}\left[\, e^{a + b L_i(t)} + c\,\bigl(\tau_i(t) + \Delta_i(t)\bigr) \right],\label{eq:hazard}
+\end{equation}
+where $L_i$ is the true log tumor load, $\tau_i$ the current toxicity, $\Delta_i$ the accumulated damage, and $f_i$ a frailty that no regime is told.
+
+\paragraph{Scans.} A scan shows $L_i$ with error of standard deviation 0.20, and shows nothing below a detection limit. Progression is a rise of 0.5
+above the lowest value seen since the current treatment began.
+
+\subsection{People}\label{sec:people}
+
+Doctors and patients do not always follow advice, whichever regime gives it. Doctors sense, imperfectly, which patients are frail and which
+tumors are aggressive, two things the regimes are never given. When advice changes, a doctor with a frail patient may refuse a new drug, and
+a doctor with an aggressive tumor may choose one of the three newest drugs instead; each happens half the time. Separately, 10\% of changes are declined for
+unrelated reasons. Overrides last at least three months, and the reason is recorded half the time. This confounds the data: fast-growing tumors collect on new drugs and make them look worse than they are.
+
+Trials suffer their own version. Frail patients may refuse to enroll, as may 10\% of others. Once enrolled, 1\% a month drop out, doubled for controls and for frail patients on the new drug.
+
+\subsection{The Adaptive Decision Algorithm}
+
+The ADA is a Bayesian model of tumor change, shared by all patients. Its account of patient $i$'s log load $x_i$ is
+\begin{align}
+x_i(t+1) &= x_i(t) + \mu + u_i + \sum_{d \in D_i(t)} \Bigl[ \theta + \alpha_d + \beta_d^{\top}(m_i - 0.3) + \gamma_d \log(1 + e_{id}) \Bigr] + \sigma\, n_i(t) + \eta, \\
+y_i(t) &= x_i(t) + \varepsilon,
+\end{align}
+where $\mu$ is average growth, $u_i$ the patient's own departure from it, $\theta$ the typical drug's effect, $\alpha_d$ drug $d$'s departure from typical, $\beta_d$ its
+interactions with the markers $m_i$, $e_{id}$ prior months of exposure, and $n_i$ the number of drugs just started. Untested markers enter at their average.
+
+Regressing scan-to-scan changes on treatment would be biased, because a drug begun after an unluckily high scan appears to work. We
+instead run a Kalman filter for each patient on both the scans and the drug covariates, following de Jong \cite{dejong1991}. The result is an ordinary Bayesian linear regression with independent errors,
+which is updated exactly each month. How much drugs vary is itself estimated from all drugs, so a new drug starts out looking like a typical one, with a modest prior
+in favor of its claimed target. Toxicity has its own linear regression, and a hazard of the form of Eq.~\ref{eq:hazard}, without frailty, is refitted to the observed deaths.
+
+Each month the ADA scores every option $o$ (one drug, or none) for every living patient:
+\begin{equation}
+\mathrm{score}_i(o) = \underbrace{\mathrm{E}\sum_{t=1}^{12} e^{-H_{io}(t)}}_{\text{expected months lived in the next year}}
+ + \;\lambda\, \underbrace{\tfrac12\log\Bigl(1 + \frac{v_{io}}{S_i}\Bigr)}_{\text{information}} N_i \;-\; \underbrace{C_i\,[o \neq \text{current}]}_{\text{cost of switching}},
+\end{equation}
+where $H_{io}$ is the predicted cumulative hazard, $v_{io}$ the uncertainty in the option's effect, $S_i$ the noise in one month's observation, and $N_i$ the expected number of similar future patients.
+The switching cost guards against \emph{thrashing}, changing treatment too fast to benefit from it or learn from it. It is 0.25 months, plus up to 1 month early in a course.
+
+\subsection{Regimes}
+
+\begin{table}[t]
+\centering\small
+\caption{Regimes. All but the benchmark face the overrides of Section~\ref{sec:people}.}\label{tab:regimes}
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+Usual care & Standard drugs in random order, changing on progression, then supportive care. \\
+Randomized trials & Usual care, plus trials. After progression on a standard drug a patient may enter phase 1 (15 patients), then a randomized phase 2/3 against usual care. Approved drugs become available to all. \\
+Adaptive trials & The same pipeline, but the ADA, learning from trial patients only, assigns arms by Thompson sampling (at least 25\% to control) and decides when a drug has won. \\
+\midrule
+GCTA, equal access & The ADA ranks options for everyone each month, but new drugs only after progression on a standard drug, as in the trials. \\
+GCTA, monthly & The same, with every drug available from diagnosis. $\lambda = 0$. \\
+GCTA, full & Adds surprise detection and circle C. The \emph{single drugs} version may not combine drugs. \\
+\midrule
+Informed benchmark & Chooses each month with full knowledge of the tumor and drugs. Everyone complies, and pairs are allowed. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Trials.} Phase 2/3 trials are sized for a hazard ratio of 0.6 with 80\% power at one-sided 2.5\%, which takes 121 progressions, with at most 150 patients and one interim analysis at half the events.
+They enroll patients who carry the drug's claimed target, where a test for it exists. Up to three run at once. On drugs with no effect, randomized and adaptive trials
+approved 1.8\% and 2.4\%, close to the intended rate. In hostile conditions (below) we add randomized trials whose endpoint is survival. These analyze deaths by assigned arm, counting deaths after a patient changes treatment.
+
+\paragraph{Equal access.} GCTA could win simply by letting everyone have new drugs at once. The equal-access version removes that advantage, and is the fairest comparison with trials as \emph{methods}.
+
+\paragraph{Surprise.} The ADA keeps a running total of each patient's standardized prediction errors. When it passes three standard deviations in either direction, the ADA trusts that patient's own scans more, and
+a patient doing badly may switch without the early penalty.
+
+\paragraph{Circle C.} Each month, two patients who are surprises, or whom no drug is expected to help, receive a deep biopsy that shows every clone and all 12 markers. The ADA's beliefs are then applied to
+each clone separately to seek a better plan. Results enter the shared model, and a marker that proves to matter is proposed as a routine test.
+
+\subsection{Hostile worlds}\label{sec:hostile-methods}
+
+The disease above favors GCTA in two respects: scans tell the truth, and the ADA's model has nearly the same form as reality. We built worlds in which neither holds.
+
+\begin{description}\itemsep2pt
+\item[Mirages.] Some drugs that are not good (20\% or 40\% of them) make the tumor look smaller on scans while it goes on growing. The apparent shrinkage is 0.35 per month and is undone when the drug is stopped.
+\item[Either-or drugs.] New drugs act only on clones with exactly \emph{one} of two markers, a pattern that the ADA's additive model cannot represent.
+\item[Bad data.] For GCTA only, about 40\% of monthly reports never arrive, with patients who are doing badly three times as likely to go missing, and lessons from other patients take three months to come into use. Trials keep clean data, as closely monitored trials might.
+\item[All at once.] Mirages at 40\%, either-or drugs, and bad data together.
+\end{description}
+
+Before seeing results in these worlds we specified two safeguards. The \emph{safety stop} withdraws a drug from everyone, overrides included, once the ADA is 95\% sure that it is at least twice as toxic as the standard drugs.
+The \emph{death watch} compares deaths on each drug with the number its patients' scans predicted, and adjusts the drug's predicted hazard by the ratio, shrunk toward one.
+
+\subsection{Measures and analysis}
+
+The primary measure is mean months lived within 36 months of diagnosis, over all patients. Because GCTA is meant to learn from fewer patients, we also report the number of patients given each dud; the number of
+good drugs \emph{proven}; and the number of patients diagnosed between a drug's arrival and its proof. A drug counts as proven when the ADA, given only the data that regime collected, is 97.5\% sure that it beats the average standard drug in
+patients who have its target. The same standard applies to every regime. For randomized trials the ADA looks on without influencing anything.
+
+Differences are paired by history, with 95\% $t$ intervals across histories. They are not adjusted for multiple comparisons. They describe variation between simulated histories only, not uncertainty about whether the model is right.
+
+Development went in stages. A first set of ten histories (seeds 0--9) was used to examine GCTA's components. The main comparison and the sweeps used histories not seen before (from seed 100), as did the hostile worlds (from seed 200).
+
+\section{Results}
+
+\subsection{GCTA against trials}
+
+\begin{table}[t]
+\centering\small
+\caption{Main comparison, 30 histories. Mean months lived of 36, for all patients and for the first and second halves diagnosed, and paired differences with 95\% intervals.}\label{tab:main}
+\tab{main}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Patient efficiency in the same histories. Patients given each dud and each harmful drug; good drugs proven (of 4.1 on average); for those proven, patients treated with the drug, and patients diagnosed, before proof; and treatment changes per patient-year.}\label{tab:efficiency}
+\tab{efficiency}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{main}
+\caption{Main comparison, 30 histories. (a) Mean survival of patients diagnosed in the first and second halves of each history. (b) Survival against the average number of patients given each dud.}\label{fig:main}
+\end{figure}
+
+Patients lived longest under GCTA (Table~\ref{tab:main}, Figure~\ref{fig:main}). Full GCTA added $3.6 \pm 0.4$ months, of a possible 36, over randomized trials and $2.9 \pm 0.4$ over adaptive trials, and did better than
+both in every one of the 30 histories. Randomized trials themselves added about 0.9 months to usual care.
+
+With equal access, GCTA still gained $2.4 \pm 0.3$ months over randomized trials. Most of the advantage is therefore not a matter of handing out new drugs sooner. It comes from what is done with them: learning from every patient, and
+acting on it at once.
+
+Both early and late patients did better under GCTA than under trials, so the later gains were not bought by sacrificing the first patients. The gap did widen with time, from 2.9 months over randomized trials for
+the first half of patients to 4.2 for the second.
+
+\subsection{Patient efficiency}\label{sec:efficiency}
+
+GCTA proved more of the good drugs, 4.0 of 4.1 against 2.5 for randomized trials, and sooner: 156 patients were diagnosed between a drug's arrival and its proof, against 374 (Table~\ref{tab:efficiency}). Per patient actually \emph{treated} with
+a good drug, randomized trials needed fewer, 21 against 42. The comparison is not like for like, since it covers only the drugs each regime proved, but it is what one would expect: randomized assignment gives cleaner evidence per patient, while GCTA has far more patients to learn from.
+
+On exposure to duds the versions of GCTA differ. With equal access it gave each dud to 17 patients, fewer than either kind of trial. Full GCTA gave each to 44, almost twice as many as randomized trials did.
+
+\begin{table}[t]
+\centering\small
+\caption{Who receives duds, 10 histories. Patients per drug; share of drugs never tried; patients per drug among those tried; and, of the patients who received one, the share who did so by overriding advice and the share for whom no matching good drug existed yet. Counts differ slightly from Table~\ref{tab:efficiency} because the histories are a subset.}\label{tab:duds}
+\resizebox{\textwidth}{!}{\tab{duds}}
+\end{table}
+
+Table~\ref{tab:duds} shows why. Trials look sparing partly because they never got to about 30\% of the duds. Counting only the duds they tried, randomized trials used 40 patients for each mediocre drug, against 50 for full GCTA.
+Harmful drugs are a different matter. Under full GCTA 78\% of the patients who took one were there through an override. When everyone complied, the number fell from 19 to 7, below the 10 seen in trials. For mediocre drugs
+compliance made little difference: these were mostly the ADA's own choices, and in nearly half of cases no matching good drug yet existed.
+
+\subsection{Which parts matter}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Components of GCTA, on the 10 development histories. Indentation shows components added in turn. Columns as in Tables~\ref{tab:main} and~\ref{tab:efficiency}; differences are from randomized trials.}\label{tab:ladder}
+\tab{ladder}
+\end{table}
+
+Most of the benefit came from the simplest version: rank every option for every patient each month, and pick the best for that patient (Table~\ref{tab:ladder}).
+
+\paragraph{Information gain did not pay.} The original proposal gives information gain a central role. At the weight we had chosen in advance, it proved drugs sooner, but cost $0.4 \pm 0.2$ months of life relative to the selfish version and put more patients on each dud.
+With around eight patients arriving each month, differing in their markers and not always taking advice, there seems to be enough variety to learn from without paying for more. We tested only one weight, and this may not hold where patients are few and alike.
+
+\paragraph{Randomizing close calls did not help.} We expected that choosing at random among options scored within 0.25 months of the best would protect against confounding. It made no detectable difference.
+
+\paragraph{Surprise and circle C helped a little.} Together they added $0.4 \pm 0.2$ months over plain monthly GCTA in the 30 fresh histories. This took about 330 deep biopsies per history, whose cost and risk we did not model. Letting circle C combine two drugs added nothing.
+
+\subsection{When advice is overridden}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.72\textwidth]{overrides}
+\caption{Survival as doctors act more often on hunches about frailty and aggressive tumors, on the 10 development histories.}\label{fig:overrides}
+\end{figure}
+
+Overrides based on things the ADA cannot see are the most direct threat to learning without randomization. They did cost GCTA. As doctors went from never acting on hunches to always doing so, monthly GCTA's lead over randomized trials fell from $2.5 \pm 0.6$ to $1.5 \pm 0.4$ months (Figure~\ref{fig:overrides}).
+But GCTA went on proving about the same number of good drugs. The loss appears to come from patients not receiving the best drug, rather than from the ADA being misled. One reason may be that the ADA estimates each patient's own growth rate, and so can recognize much of an aggressive tumor's
+behavior for what it is.
+
+\subsection{Varying the disease and the trials}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{sweep}
+\caption{Months of life gained by GCTA as one condition at a time is changed. Eight histories per condition; bars are 95\% intervals.}\label{fig:sweep}
+\end{figure}
+
+We changed one feature of the disease or trials at a time (Figure~\ref{fig:sweep}). Full GCTA beat both kinds of trial in all 15 conditions, by 1.7 to 4.5 months over randomized trials. Its lead was smallest when only 5\% of drugs were good, and when permanent toxicity was five times
+the default. With equal access and few good drugs, the lead ($1.0 \pm 1.1$ months) was not clearly above zero.
+
+Two results went against our expectations. We thought noisy scans would hurt GCTA most, but they hurt trials more. Part of the reason is that noise triggers false progressions, which drive decisions in trials and usual care; the ADA was also told how noisy the scans were. And
+smaller trials aimed at larger effects were not clearly better than the standard ones.
+
+These sweeps failed to find a condition in which GCTA loses. That may say as much about the model as about GCTA, and is why we built the hostile worlds.
+
+\subsection{Hostile worlds}\label{sec:hostile}
+
+\input{hostile_results}
+
+\section{Discussion}
+
+\input{discussion_main}
+
+\subsection{The original open issues}
+
+\begin{table}[t]
+\centering\small
+\caption{The ten issues raised in the original proposal \cite{shrager2013}, and what this study says about them.}\label{tab:issues}
+\begin{tabular}{@{}rp{0.32\textwidth}p{0.52\textwidth}@{}}
+\toprule
+1 & Moving patients in mid-treatment & Modeled. Re-rank everyone monthly, with a switching cost to prevent thrashing. \\
+2 & Priors for new treatments & A new drug starts out as a typical drug, with a modest prior toward its claimed target. Starting it level with the best contender was implemented but not tested here. \\
+3 & New biomarkers & Modeled. Tests appear over time, and circle C can propose them. \\
+4 & Escape, and misleading early measures & Both modeled: escape throughout, misleading scans in Section~\ref{sec:hostile}. \\
+5 & Complex treatment over time & Partly. Drug effects vary with exposure; scheduling is not modeled. \\
+6 & Expert opinion and other categorical knowledge & Not modeled, except for each drug's claimed target. \\
+7 & Weighting unlike sources of evidence & Not modeled. \\
+8 & Choices that contradict the advice & Modeled. They reduce the benefit, and account for most exposure to harmful drugs. \\
+9 & Validating the algorithm while using it & This study is one route. The death watch is a form of continuous checking. \\
+10 & Cost and availability & Not modeled. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:issues} takes the original proposal's ten issues in turn.
+
+\subsection{Limitations}
+
+\begin{itemize}\itemsep2pt
+\item \textbf{The disease is invented.} The size of GCTA's advantage in months has no direct meaning for any real cancer. Only the comparisons, and how they change with conditions, are informative.
+\item \textbf{The ADA knows a good deal.} Outside the hostile worlds, its model has nearly the same form as the disease, and it is told the noise in the scans.
+\item \textbf{One team built both sides.} We chose the disease, the trials, and GCTA. Someone who runs trials might design better ones. Ours are typical rather than optimal, and we did not simulate platform trials with a shared control arm.
+\item \textbf{Confounding took one form.} Doctors sensed frailty and aggressiveness, with fixed strength. Real reasons for overriding advice are more varied.
+\item \textbf{Nothing has a price.} Drugs, biopsies, and data collection are free, and manufacturers supply unproven drugs to all.
+\item \textbf{``Proven'' is judged by the ADA.} This gives every regime the same standard, but a regulator might not accept it.
+\item \textbf{The benchmark is not a true upper bound.} It knows the tumor and drugs, but looks only a year ahead.
+\end{itemize}
+
+\section*{Code and data}
+The simulation, tests, parameters, and the results of every run reported here are in the \texttt{gctasim} directory of \url{https://github.com/jeffshrager/gcta}. Figures and result tables are generated from those files by \texttt{paper/make\_results.py}.
+
+\section*{Acknowledgments}
+The simulation code and a draft of this paper were written with Claude (Anthropic), working under the author's direction.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Parameters}
+
+\begin{table}[h]
+\centering\small
+\caption{Main parameters of the disease. Rates are per month; sizes and kill rates are in natural-log units.}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Patients per month & 8 & Kill, good drug & 0.32 \\
+Arrival period; further follow-up & 120; 60 months & Kill, mediocre or harmful drug & 0.06 \\
+Markers; testable at start & 12; 8 & Kill, standard drug & 0.09 \\
+Marker prevalence & 0.10--0.50 & Fading of standard drugs & 0.08 \\
+Founding clones & 1--4 & Spread of kill rates (lognormal) & 0.25 \\
+Marker change between clones & 0.12 & Share of kill in first month & 0.5 \\
+Clone growth, median (lognormal spread) & 0.15 (0.35) & Toxicity, usual; harmful & 0.12; 0.60 \\
+Spread of log load at diagnosis & 0.4 & Added toxicity with marker & 0.30 \\
+Spread of frailty & 0.5 & Permanent share of toxicity & 0.10 \\
+New drugs at start; per month & 5; 0.25 & Escape probability & 0.01--0.20 \\
+Good; mediocre; harmful & 15; 65; 20\% & Size of an escapee & 0.02 of parent \\
+Claimed target right & 70\% & Hazard $a$; $b$; $c$ & $-4.5$; 1.3; 0.05 \\
+Scan error & 0.20 & Scan detection limit & $-3.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Settings of the ADA. Priors are mean (standard deviation); those marked * are starting values that are then estimated across drugs.}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Planning horizon & 12 months & Average growth $\mu$ & 0.10 (0.10) \\
+Information weight $\lambda$, when used & 0.1 & Spread of own growth $u_i$ & 0.05 \\
+Horizon for future patients & 60 months & Typical drug effect $\theta$ & 0 (0.10) \\
+Switching cost & 0.25 months & Drug departure $\alpha_d$* & 0 (0.10) \\
+Added cost early in a course & 1.0 month & Marker interaction $\beta_d$* & 0 (0.10) \\
+\quad fading over & 3 months & \quad for the claimed target* & $-0.05$ (0.15) \\
+Surprise threshold & 3.0 & Exposure $\gamma_d$* & 0 (0.03) \\
+Surprise carried to next month & 0.7 & Starting cost $\sigma$ & 0 (0.10) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Checks on the model}
+
+An automated suite of 63 tests covers the simulation. The checks that bear most on the conclusions are these.
+
+\begin{itemize}\itemsep2pt
+\item Regimes run on one seed meet identical patients, drugs, and luck, and are given only public settings.
+\item With treatments assigned at random and changed on a fixed schedule, the ADA's average error in drug effects over 60 histories was 0.0020 per month (standard error 0.0006), and 0.0006 (0.0007) when treatment changed on progression, against typical effects of about 0.04. Its 90\% intervals contained the truth 97--98\% of the time, so it is somewhat overcautious.
+\item On useless drugs, randomized trials approved 1.8\% ($n = 924$) and adaptive trials 2.4\% ($n = 254$). The adaptive threshold was set to match the randomized error rate.
+\item With every added feature switched off, the code reproduces earlier results exactly.
+\end{itemize}
+
+\section{Results of the sweeps}
+
+\begin{table}[h]
+\centering\small
+\caption{Mean months lived (of 36) in each condition of Figure~\ref{fig:sweep}. Eight histories per condition.}
+\tab{sweep}
+\end{table}
+
+\end{document}
