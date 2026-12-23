@@ -118,6 +118,27 @@ m = read("stage5-sweep", "mean36").set_index("condition")
 table("sweep", "Condition & " + " & ".join(["Usual care", "Randomized", "Adaptive", "GCTA, equal", "GCTA, full"]),
       [[c, *[num(v) for v in m.loc[c]]] for c in conds], "lrrrrr")
 
+# ---- How misleading must scans be?
+m = read("stage7", "mean36").set_index("condition")
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1), sharey=True)
+for ax, s in zip(axes, ("20%", "40%")):
+    w = ["Honest"] + [f"{s} at {x}%" for x in (25, 50, 75, 100)]
+    for r, c, l in (("Usual care", GREY, "Usual care"), ("Trials, progression", BLUE, "Trials, progression"),
+                    ("Trials, survival", VIOLET, "Trials, survival"), ("GCTA", ORANGE, "GCTA, full"),
+                    ("GCTA + death watch", YELLOW, "+ death watch"), ("GCTA + joint model", AQUA, "+ joint model")):
+        ax.plot([0, .25, .5, .75, 1], m.loc[w, r], "o-", color=c, lw=2, ms=5, label=l)
+    ax.set(xlabel="Apparent effect of a mirage / effect of a good drug", xticks=[0, .25, .5, .75, 1])
+    ax.set_title(f"{s} of not-good drugs are mirages", loc="left", fontsize=9)
+axes[0].set_ylabel("Mean months lived (of 36)")
+fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=6, frameon=False, bbox_to_anchor=(.5, 0), fontsize=8,
+           columnspacing=1.2, handlelength=1.5)
+fig.tight_layout(); save(fig, "tipping")
+g = read("stage7", "paired_differences")
+g = g[g.versus == "Trials, survival"].set_index(["condition", "regime"])
+table("tipping", "World & GCTA, full & + death watch & + joint model",
+      [[c, *[pm(*g.loc[(c, r)][["gain", "plus_minus"]]) for r in ("GCTA", "GCTA + death watch", "GCTA + joint model")]]
+       for c in m.index], "lrrr")
+
 # ---- Hostile worlds
 if glob.glob(os.path.join(latest("stage6"), "paired_differences.csv")):
     m = read("stage6", "mean36").set_index("regime"); W = list(m.columns)

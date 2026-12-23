@@ -16,7 +16,7 @@ knows the truth. Regimes see routine observations and must learn the rest.
 | `people.py` | doctors and patients who override advice |
 | `circle_c.py` | deep study of patients with no good options |
 | `efficiency.py`, `metrics.py` | outcome measures |
-| `stage1.py` ... `stage6.py`, `switching.py`, `duds.py` | experiments |
+| `stage1.py` ... `stage7.py`, `switching.py`, `duds.py` | experiments |
 | `paper/` | the paper; `make_results.py` builds its tables and figures from `runs/` |
 | `runs/` | one timestamped folder per run: parameters, tables, graphs, code version |
 | `seshsums/` | summaries of work sessions; start with the latest |

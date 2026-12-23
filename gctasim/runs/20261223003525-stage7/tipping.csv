@@ -1,0 +1,19 @@
+regime,versus,share,strength,low,high
+GCTA,"Trials, survival",0.2,0.4560002020803068,0.3925435386632771,0.5474973794187604
+GCTA + death watch,"Trials, survival",0.2,inf,0.7410741645789274,inf
+GCTA + joint model,"Trials, survival",0.2,inf,0.8182296056793896,inf
+GCTA,"Trials, progression",0.2,0.46251695951137173,0.40536259542462993,0.5350980445294717
+GCTA + death watch,"Trials, progression",0.2,inf,0.9595870468257801,inf
+GCTA + joint model,"Trials, progression",0.2,inf,0.875309795583048,inf
+GCTA,Usual care,0.2,0.4680150819887312,0.3895710796913334,0.5912605549676853
+GCTA + death watch,Usual care,0.2,inf,0.8523813969826757,inf
+GCTA + joint model,Usual care,0.2,inf,0.7857806220006439,inf
+GCTA,"Trials, survival",0.4,0.4440652434152177,0.37027201318138814,0.5226889029289765
+GCTA + death watch,"Trials, survival",0.4,0.8306648075192413,0.5921851956508551,inf
+GCTA + joint model,"Trials, survival",0.4,0.9537716184351211,0.7871402304927733,inf
+GCTA,"Trials, progression",0.4,0.4817451835445264,0.4091251512171477,0.5760704035818026
+GCTA + death watch,"Trials, progression",0.4,inf,0.7382282962108317,inf
+GCTA + joint model,"Trials, progression",0.4,inf,0.9246060666789442,inf
+GCTA,Usual care,0.4,0.4527251109421789,0.3653663873282043,0.5507535308117212
+GCTA + death watch,Usual care,0.4,0.850219990984095,0.5720413636207392,inf
+GCTA + joint model,Usual care,0.4,0.9482616118798077,0.7582475518347722,inf

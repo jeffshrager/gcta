@@ -1,0 +1,8 @@
+\paragraph{Joint model of scans and deaths.}\label{app:joint} Each drug has a rate of hidden growth $\phi_d$, the monthly amount by which the real tumor outpaces the scanned one. Patient $i$ carries $h_{id}$ months of hidden growth from drug $d$, which rises by 1 in each month on the drug and is multiplied by 0.8 in each month off it. The hazard of death becomes
+\begin{equation}
+\exp\Bigl(a + b\bigl[L_i + \textstyle\sum_d \phi_d h_{id}\bigr]\Bigr) + c\,\tau_i .
+\end{equation}
+The prior is $\phi_d\sim\mathcal N(0, s_\phi^2)$, with $s_\phi$ re-estimated across drugs as in Eq.~\ref{eq:pool} from a starting value of 0.10. Every three months the fit starts again from the prior means of $a$, $b$, and $c$, then alternates six times between the posterior of each $\phi_d$, computed on a grid from $-0.3$ to $0.6$, and the maximum a posteriori values of $a$, $b$, and $c$.
+In scoring, the posterior mean of $\phi_d$ is added to the option's monthly change in load, its variance to the uncertainty, and the patient's carried hidden growth to the current load.
+
+We developed this model on histories already used (seeds 0--3) and then fixed it. The first two versions failed: one alternated between the two sets of parameters only once every three months and forgot hidden growth when a drug was stopped, and the second corrected only the first of these faults. Note that the model's form is close to that of the mirages it is meant to detect. A real drug might mislead in some other way.

@@ -63,7 +63,7 @@ V = \Bigl(V_0^{-1} + \sum \frac{g g^\top}{S}\Bigr)^{-1}, \qquad \hat\beta = V\Bi
 summed over every scan of every patient. Scans at the detection limit are skipped.
 
 \paragraph{Learning how much drugs vary.} Coefficients fall into groups (drug averages, marker interactions, claimed-target interactions, exposure). Every three months the spread of group $G$ is re-estimated from its tried members,
-\begin{equation}
+\begin{equation}\label{eq:pool}
 s_G^2 = \frac{k\, s_{G0}^2 + \sum_{j\in G}\bigl[(\hat\beta_j - m_{0j})^2 + V_{jj}\bigr]}{k + |G|},
 \end{equation}
 where the starting value $s_{G0}$ counts as $k = 4$ observations (48 for marker interactions).
@@ -114,7 +114,7 @@ Each month the benchmark simulates every drug and pair on the true tumor for 12 
 
 \subsection{Hostile worlds and safeguards}
 
-\paragraph{Mirages.} Each drug that is neither standard nor good becomes a mirage with the stated probability, keeping its own kill rate and toxicity. While a patient takes one, $\mathrm{mask}_i$ grows by 0.35 a month. Afterwards it shrinks by the same amount each month, to zero.
+\paragraph{Mirages.} Each drug that is neither standard nor good becomes a mirage with the stated probability, keeping its own kill rate and toxicity. While a patient takes one, $\mathrm{mask}_i$ grows by 0.35 a month, or in Section~\ref{sec:tipping} by the stated share of a good drug's typical kill, 0.32. Afterwards it shrinks by the same amount each month, to zero.
 
 \paragraph{Either-or drugs.} Each new drug is given a second marker, and acts on clones carrying exactly one of the two. Escapees lack both.
 
@@ -123,6 +123,8 @@ Each month the benchmark simulates every drug and pair on the true tumor for 12 
 \paragraph{Safety stop.} A new drug is withdrawn when the posterior probability that its average toxicity rate is more than twice that of the standard drugs passes 0.95.
 
 \paragraph{Death watch.} For drug $d$, let $D_d$ be the deaths among patients taking it and $E_d$ the number the hazard model predicted from their scans and toxicity. The tumor part of the predicted hazard for any option with $d$ is multiplied by $(4 + D_d)/(4 + E_d)$.
+
+\input{joint_appendix}
 
 \subsection{Measuring proof}
 

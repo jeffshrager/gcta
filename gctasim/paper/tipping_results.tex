@@ -1,0 +1,25 @@
+\subsection{How misleading must scans be?}\label{sec:tipping}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{tipping}
+\caption{Survival as mirages become more convincing, 12 histories. The horizontal axis is a mirage's apparent effect on scans as a share of a good drug's effect in a patient who has its target; zero is the default world.}\label{fig:tipping}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Months of life gained over survival-endpoint trials as mirages become more convincing, 12 histories, with 95\% intervals. The first column gives the share of not-good drugs that are mirages, and their apparent effect relative to a good drug.}\label{tab:tipping}
+\tab{tipping}
+\end{table}
+
+The mirages above were as impressive on scans as a truly good drug. We varied that strength on fresh histories, and at the same time tested a second safeguard, a \emph{joint model} of scans and deaths. It gives each drug a rate of hidden growth, by which the real tumor outpaces the scanned one, and learns from deaths both that rate and how much drugs differ in it (Appendix~\ref{app:joint}).
+
+\paragraph{Unguarded GCTA fails early.} It stopped beating survival-endpoint trials when mirages reached about 45\% of a good drug's apparent effect (Figure~\ref{fig:tipping}, Table~\ref{tab:tipping}). The estimate was 0.46 (95\% bootstrap interval 0.39--0.55) with 20\% mirages and 0.44 (0.37--0.52) with 40\%. At a quarter of a good drug's effect it still won, by about two months.
+At 75\% and above it did worse even than usual care, by about 1.4 months.
+
+\paragraph{Checking deaths moves the tipping point a long way.} With 20\% mirages, neither guarded version fell behind survival-endpoint trials on average at any strength tested, though the intervals allow a tipping point as low as 0.74 for the death watch and 0.82 for the joint model. With 40\%, the estimates were 0.83 for the death watch (from 0.59 to beyond the range tested) and 0.95 for the joint model (from 0.79).
+At the strongest settings, guarded GCTA was about level with these trials rather than better.
+
+\paragraph{The joint model was not clearly better than the death watch.} It did somewhat better when 40\% of not-good drugs were mirages of middling strength ($+0.6 \pm 0.5$ months at half strength), and somewhat worse with everything wrong at once ($-0.4 \pm 0.3$). We had hoped that it would cost nothing when scans were honest. It cost $0.4 \pm 0.2$ months, the same as the death watch.
+
+\paragraph{A trap for learning systems.} Developing the joint model exposed a failure that we think is general. Our first version estimated the hidden growth of mirages almost exactly, yet patients lived no longer. With mirages common, small-looking tumors were killing patients, and the model had concluded that tumor size has little to do with survival. Hidden growth then seemed not to matter either. A system that learns from corrupted measurements may decide that the measurements are worthless,
+rather than that certain drugs corrupt them. Escaping the trap took two changes: fitting both beliefs together, starting from the assumption that tumor size matters; and remembering that a patient who leaves a mirage still carries the growth it hid.
