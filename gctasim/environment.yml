@@ -1,0 +1,6 @@
+name: gcta
+channels: [defaults]
+dependencies:
+  - python=3.12
+  - pip
+  - pip: [numpy, scipy, pandas, matplotlib, pytest]

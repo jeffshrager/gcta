@@ -1,0 +1,55 @@
+import numpy as np, pytest
+from dataclasses import fields
+from params import Params
+from world import Scenario, World, Observation
+from regimes import run, NoTreatment, UsualCare, Oracle
+from metrics import mean_survival
+
+P = Params(arrival_months=30, followup_months=36)
+
+def test_same_seed_same_result():
+    a, b = [run(Scenario(P, 3), UsualCare()) for _ in range(2)]
+    assert np.array_equal(a.death_month, b.death_month) and np.array_equal(a.given, b.given)
+
+def test_run_does_not_change_scenario():
+    s, fresh = Scenario(P, 4), Scenario(P, 4)
+    run(s, Oracle())
+    for k, v in vars(fresh).items():
+        if isinstance(v, np.ndarray):
+            assert np.array_equal(v, getattr(s, k)), k
+
+def test_observation_holds_no_truth():
+    o = World(Scenario(P, 1)).observe()
+    for f in fields(Observation):
+        assert isinstance(getattr(o, f.name), (int, np.ndarray))
+    w = World(Scenario(P, 1)); o = w.observe()
+    o.markers[:] = 9; o.tox_event[:] = True
+    assert not w.tox_event.any() and w.last_test.dtype == bool
+
+def test_unassayable_markers_hidden():
+    s = Scenario(P, 1); o = World(s).observe()
+    assert np.isnan(o.markers[:, s.assay_month > 0]).all()
+
+def test_cannot_use_future_drug():
+    s = Scenario(P, 1); w = World(s); o = w.observe()
+    future = np.flatnonzero(s.drug_month > 0)[0]
+    d = np.full((len(o.ids), 2), -1); d[0, 0] = future
+    with pytest.raises(AssertionError): w.step(o.ids, d)
+
+def test_drugs_only_matter_when_given():
+    """With useless, harmless drugs, every regime gives identical survival."""
+    q = Params(arrival_months=30, followup_months=36, standard_effect=0, good_effect=0,
+               mediocre_effect=0, tox_mean=0, tox_harmful=0, tox_marker_extra=0, resist_high=.01)
+    s = Scenario(q, 2)
+    a, b = run(s, NoTreatment()), run(s, UsualCare())
+    assert np.array_equal(a.death_month, b.death_month)
+
+def test_oracle_on_top():
+    m = np.array([[mean_survival(run(s, r)) for r in (NoTreatment(), UsualCare(), Oracle(pairs=False), Oracle())]
+                  for s in (Scenario(P, k) for k in range(4))]).mean(0)
+    assert m[3] >= m[2] > m[1] > m[0]
+
+def test_oracle_pruning_changes_nothing():
+    s = Scenario(Params(arrival_months=10, followup_months=20), 5)
+    a, b = run(s, Oracle(prune=True)), run(s, Oracle(prune=False))
+    assert np.array_equal(a.given, b.given) and np.array_equal(a.cumhaz, b.cumhaz)

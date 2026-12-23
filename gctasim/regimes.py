@@ -1,0 +1,124 @@
+"""Decision rules. A regime sees Observations only. The one exception is
+Oracle, which is handed the World because knowing the truth is its job."""
+import numpy as np
+
+
+def run(scenario, regime):
+    from world import World
+    w = World(scenario)
+    if isinstance(regime, Oracle):
+        regime.world = w
+    regime.start(scenario.params, np.random.default_rng([scenario.seed, 12345]))
+    for _ in range(scenario.months):
+        obs = w.observe()
+        w.step(obs.ids, regime.decide(obs))
+    return w
+
+
+class Regime:
+    name = "?"
+
+    def start(self, params, rng):
+        self.p, self.rng = params, rng
+
+    def decide(self, obs):
+        raise NotImplementedError
+
+    def blank(self, obs):
+        return np.full((len(obs.ids), self.p.max_drugs_at_once), -1)
+
+
+class NoTreatment(Regime):
+    name = "No treatment"
+
+    def decide(self, obs):
+        return self.blank(obs)
+
+
+class UsualCare(Regime):
+    """Standard drugs in random order; switch on progression; then supportive care."""
+    name = "Usual care"
+
+    def start(self, params, rng):
+        super().start(params, rng)
+        self.state = {}                      # id -> [remaining drugs, nadir]
+
+    def decide(self, obs):
+        out = self.blank(obs)
+        for n, pid in enumerate(obs.ids):
+            load = obs.load[n]
+            if pid not in self.state:
+                self.state[pid] = [list(self.rng.permutation(obs.standard)), load]
+            st = self.state[pid]
+            st[1] = min(st[1], load)
+            if st[0] and load > st[1] + self.p.progression_rise:
+                st[0].pop(0)
+                st[1] = load
+            if st[0]:
+                out[n, 0] = st[0][0]
+        return out
+
+
+class Oracle(Regime):
+    """Each month, tries every option on the true tumor for `horizon` months
+    (expected escape included) and takes the one with the least total hazard.
+
+    Options that cannot win are skipped: a toxic drug that kills none of a
+    patient's clones, and any drug once no tumor is left."""
+
+    def __init__(self, pairs=True, horizon=12, prune=True):
+        self.pairs, self.horizon, self.prune = pairs, horizon, prune
+        self.name = "Oracle" if pairs else "Oracle, one drug at a time"
+
+    def decide(self, obs):
+        w, s, p = self.world, self.world.s, self.p
+        out = self.blank(obs)
+        i, D = obs.ids, s.n_drugs
+        if not len(i):
+            return out
+        size, mk, g = w.size[i], w.markers[i], w.growth[i]
+        there = np.isfinite(size)
+        # Per patient, drug and clone. The extra last drug means "no drug".
+        hit = mk[:, :, s.target].transpose(0, 2, 1) & (s.target >= 0)[None, :, None]
+        pad = lambda x: np.concatenate([x, np.zeros_like(x[:, :1])], 1)
+        HK = pad(s.target_kill[None, :, None] * hit)
+        K = pad(s.base_kill[None, :, None] + s.target_kill[None, :, None] * hit)
+        E = pad(s.resist[None, :, None] * hit)
+        T = pad(s.tox + p.tox_marker_extra * mk[:, 0][:, s.tox_marker])
+
+        ok = np.zeros((len(i), D), bool)
+        ok[:, obs.drugs] = True
+        if self.prune:
+            ok &= ((K[:, :D] > 0) & there[:, None]).any(-1) | (T[:, :D] <= 0)
+            ok &= there.any(1)[:, None]
+        # Every (patient, option) as one row; "no drug" first so that it wins ties
+        opts = [(np.arange(len(i)), np.full(len(i), D), np.full(len(i), D))]
+        r, a = np.nonzero(ok)
+        opts.append((r, a, np.full(len(r), D)))
+        if self.pairs:
+            opts.append(np.nonzero(ok[:, :, None] & ok[:, None, :] & np.triu(np.ones((D, D), bool), 1)))
+        r, a, b = [np.concatenate(x) for x in zip(*opts)]
+        cost = self.cost(size[r], g[r], K[r, a] + K[r, b], T[r, a] + T[r, b],
+                         E[r, a], E[r, b], HK[r, a], HK[r, b])
+        order = np.lexsort((cost, r))                      # stable: ties keep option order
+        best = order[np.r_[True, np.diff(r[order]) > 0]]
+        out[r[best], 0] = np.where(a[best] < D, a[best], -1)
+        out[r[best], 1] = np.where(b[best] < D, b[best], -1)
+        return out
+
+    def cost(self, size, g, kill, tox, Ea, Eb, HKa, HKb):
+        p = self.p
+        main = np.exp(size)
+        ra, rb = np.zeros_like(main), np.zeros_like(main)      # escapees from drug a, drug b
+        fm, fa, fb = np.exp(g - kill), np.exp(g - kill + HKa), np.exp(g - kill + HKb)
+        h0, total = np.exp(p.hazard_a), self.horizon * p.hazard_tox * tox
+        before = main.sum(-1)
+        for _ in range(self.horizon):
+            ra = (ra + p.escape_fraction * Ea * main) * fa
+            rb = (rb + p.escape_fraction * Eb * main) * fb
+            main = main * fm
+            after = (main + ra + rb).sum(-1)
+            total = total + h0 * (before * after) ** (p.hazard_b / 2)
+            before = after
+        # what is left at the end still matters: carry the last load forward
+        return total + self.horizon * h0 * after ** p.hazard_b
