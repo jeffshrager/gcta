@@ -67,6 +67,8 @@ regimes are compared within histories. Chance events are indexed by patient and 
 two regimes treating a patient identically get identical outcomes. Regimes see only what clinicians could see: noisy scans,
 routine marker tests, toxicity events, deaths, and each drug's claimed target. The parameters that generate the disease are hidden from them.
 
+Appendix~\ref{app:methods} gives the methods in full.
+
 The disease is invented. It is meant to have the features that make cancer hard to treat, not to reproduce any particular cancer. Its
 parameters were fixed, and locked by an automated test, before regimes were compared on survival.
 
@@ -150,7 +152,7 @@ Informed benchmark & Chooses each month with full knowledge of the tumor and dru
 \end{table}
 
 \paragraph{Trials.} Phase 2/3 trials are sized for a hazard ratio of 0.6 with 80\% power at one-sided 2.5\%, which takes 121 progressions, with at most 150 patients and one interim analysis at half the events.
-They enroll patients who carry the drug's claimed target, where a test for it exists. Up to three run at once. On drugs with no effect, randomized and adaptive trials
+They enroll patients who carry the drug's claimed target, where a test for it exists. Up to four trials run at once. On drugs with no effect, randomized and adaptive trials
 approved 1.8\% and 2.4\%, close to the intended rate. In hostile conditions (below) we add randomized trials whose endpoint is survival. These analyze deaths by assigned arm, counting deaths after a patient changes treatment.
 
 \paragraph{Equal access.} GCTA could win simply by letting everyone have new drugs at once. The equal-access version removes that advantage, and is the fairest comparison with trials as \emph{methods}.
@@ -158,7 +160,7 @@ approved 1.8\% and 2.4\%, close to the intended rate. In hostile conditions (bel
 \paragraph{Surprise.} The ADA keeps a running total of each patient's standardized prediction errors. When it passes three standard deviations in either direction, the ADA trusts that patient's own scans more, and
 a patient doing badly may switch without the early penalty.
 
-\paragraph{Circle C.} Each month, two patients who are surprises, or whom no drug is expected to help, receive a deep biopsy that shows every clone and all 12 markers. The ADA's beliefs are then applied to
+\paragraph{Circle C.} Each month, two patients who are doing surprisingly badly, or whom no drug is expected to help, receive a deep biopsy that shows every clone and all 12 markers. The ADA's beliefs are then applied to
 each clone separately to seek a better plan. Results enter the shared model, and a marker that proves to matter is proposed as a routine test.
 
 \subsection{Hostile worlds}\label{sec:hostile-methods}
@@ -330,7 +332,8 @@ The simulation code and a draft of this paper were written with Claude (Anthropi
 
 \clearpage
 \appendix
-\section{Parameters}
+\input{methods_appendix}
+\section{Parameters}\label{app:params}
 
 \begin{table}[h]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}

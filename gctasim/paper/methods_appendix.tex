@@ -1,0 +1,131 @@
+\section{Detailed methods}\label{app:methods}
+
+This appendix gives enough detail to reimplement the simulation. Parameter values not stated here are in Appendix~\ref{app:params}. $\mathcal N(m,s^2)$ is a normal distribution, and $\mathbf 1[\cdot]$ is 1 when its argument is true and 0 otherwise.
+
+\subsection{Generating a history}
+
+All random quantities are drawn before any regime runs, from separate streams for drugs, patients, and luck, and then reused by every regime.
+
+\paragraph{Drugs.} Drug $d$ has a kind (good, mediocre, or harmful), a target marker $q_d$ uniform over the 12 markers, a kill rate $\kappa_d$ equal to the value for its kind times $e^{\mathcal N(0,\,0.25^2)}$, a toxicity $\tau_d$ with the same spread, a second marker $r_d$ whose carriers suffer added toxicity, and an escape rate $\rho_d$ log-uniform between 0.01 and 0.20.
+Its claimed target equals $q_d$ with probability 0.7 and is otherwise another marker at random. New drugs arrive as a Poisson process.
+
+\paragraph{Patients.} Arrivals are Poisson, with mean 8 a month. Each marker has a prevalence uniform on 0.10--0.50, fixed for a history. A founder clone draws its markers independently at those rates, and each of up to three subclones flips each marker with probability 0.12. Clone shares are exponential draws scaled to sum to one, and total log size is
+$\mathcal N(0, 0.4^2)$. Clone growth is $0.15\,e^{\mathcal N(0,0.35^2)}$ and frailty is $f_i \sim \mathcal N(0, 0.5^2)$.
+
+\paragraph{Luck.} Each patient has a death threshold $\Theta_i \sim \mathrm{Exponential}(1)$, and for every month since diagnosis a scan error, a toxicity draw, and an escape draw for each clone.
+
+\subsection{One month}
+
+Events in a month happen in this order: patients are observed; the regime advises; doctors and patients accept or override; treatment acts.
+
+\paragraph{Observation.} The scan shows $\max\bigl(L_i - \mathrm{mask}_i + \varepsilon,\,-3\bigr)$ with $\varepsilon\sim\mathcal N(0,0.2^2)$, where $L_i = \log\sum_c e^{s_{ic}}$, and $\mathrm{mask}_i$ is zero except on mirages. Markers are retested every three months. A marker is reported present if any clone holding at least 10\% of the tumor carries it, and is
+reported as unknown if no test for it exists yet.
+
+\paragraph{Treatment.} New drug $d$ kills clone $c$ at rate $\kappa_d$ if the clone carries $q_d$. Standard drug $d$ kills every clone at $\kappa_d\,(0.92)^{n}$ after $n$ earlier months on it. Kill is halved in the first month of a course. Clones below log size $-7$ are removed.
+
+\paragraph{Escape.} With probability $\rho_d$ a month, a clone that $d$ is killing throws off a copy of 0.02 times its size lacking $q_d$, if one of the patient's eight clone slots is free.
+
+\paragraph{Toxicity.} Intensity is $\tau_i = \sum_{d}\bigl(\tau_d + 0.30\,\mathbf 1[\text{founder carries } r_d]\bigr)$. A toxicity event occurs with probability $1-e^{-\tau_i}$, and permanent damage $\Delta_i$ grows by $0.10\,\tau_i$.
+
+\paragraph{Death.} The hazard of Eq.~\ref{eq:hazard} is added up, taking $L_i$ at the mean of its values at the start and end of the month. Patient $i$ dies when the total passes $\Theta_i$.
+
+\subsection{Overrides and dropout}
+
+Doctors perceive frailty and the log growth rate of the largest clone, each standardized, with added error of standard deviation 0.5. A patient more than one standard deviation above average is marked as frail or aggressive. When a regime's advice differs from what the patient took last month, one of the following may happen, tested in this order:
+\begin{enumerate}\itemsep0pt
+\item a frail patient advised to take a new drug gets a random standard drug instead, with probability 0.5;
+\item a patient with an aggressive tumor gets one of the three newest available drugs at random, with probability 0.5;
+\item any patient gets a random available drug, with probability 0.1.
+\end{enumerate}
+A single random draw governs all three. The override is kept for three months. The reason is recorded with probability 0.5, and when it is an aggressive tumor GCTA raises that patient's expected own growth by one prior standard deviation (0.05).
+
+Available drugs are the standard ones and those approved, under usual care and trials; the standard ones, under equal-access GCTA; and all drugs not withdrawn, under other versions of GCTA. Patients in a trial are not subject to overrides. Instead, frail patients refuse trials with probability 0.5 and any patient with probability 0.1, decided once per patient;
+and enrolled patients drop out at 1\% a month, or 2\% if they are controls or are frail and on the new drug.
+
+\subsection{The model of tumor change}
+
+Write $\beta$ for all shared coefficients: $\mu$, $\theta$, $\sigma$, and each drug's $\alpha_d$, $\beta_d$, and $\gamma_d$. For patient $i$ the hidden state is $z_i = (x_i, u_i)^\top$, log load and own growth. Following de Jong \cite{dejong1991}, we carry its mean as a linear function of the unknown $\beta$,
+\begin{equation}
+\mathrm E[z_i \mid \beta] = a_i + A_i\,\beta, \qquad \mathrm{Var}[z_i\mid\beta] = P_i ,
+\end{equation}
+starting at $a_i = (y_i, 0)^\top$, $A_i = 0$, $P_i = \mathrm{diag}(r, 0.05^2)$, where $r = 0.2^2$ is the scan variance. Let $w_i$ be the month's covariates, $F = \bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$, and $e_1 = (1,0)^\top$. After a month of treatment,
+\begin{equation}
+a_i \leftarrow F a_i, \qquad A_i \leftarrow F A_i + e_1 w_i^\top, \qquad P_i \leftarrow F P_i F^\top + \mathrm{diag}(0.03^2, 0).
+\end{equation}
+A new scan $y_i$ gives innovation $\nu_i = y_i - e_1^\top a_i$, regressor $g_i = A_i^\top e_1$, variance $S_i = e_1^\top P_i e_1 + r$, and gain $K_i = P_i e_1 / S_i$. Then
+\begin{equation}
+a_i \leftarrow a_i + K_i\nu_i,\qquad A_i \leftarrow A_i - K_i g_i^\top,\qquad P_i \leftarrow P_i - K_i e_1^\top P_i .
+\end{equation}
+Given $\beta$, the scaled innovations $\nu_i/\sqrt{S_i}$ are independent with mean $g_i^\top\beta/\sqrt{S_i}$ and unit variance. So with prior $\beta\sim\mathcal N(m_0, V_0)$ and $V_0$ diagonal, the posterior is
+\begin{equation}
+V = \Bigl(V_0^{-1} + \sum \frac{g g^\top}{S}\Bigr)^{-1}, \qquad \hat\beta = V\Bigl(V_0^{-1}m_0 + \sum\frac{g\,\nu}{S}\Bigr),
+\end{equation}
+summed over every scan of every patient. Scans at the detection limit are skipped.
+
+\paragraph{Learning how much drugs vary.} Coefficients fall into groups (drug averages, marker interactions, claimed-target interactions, exposure). Every three months the spread of group $G$ is re-estimated from its tried members,
+\begin{equation}
+s_G^2 = \frac{k\, s_{G0}^2 + \sum_{j\in G}\bigl[(\hat\beta_j - m_{0j})^2 + V_{jj}\bigr]}{k + |G|},
+\end{equation}
+where the starting value $s_{G0}$ counts as $k = 4$ observations (48 for marker interactions).
+
+\subsection{The models of toxicity and death}
+
+Monthly toxicity events are regressed on drugs given and drug-by-marker interactions, with residual standard deviation 0.35 and priors $\mathcal N(0.15, 0.15^2)$ for a drug's average rate and $\mathcal N(0, 0.08^2)$ for interactions. The spreads are re-estimated as above. A predicted probability $p$ becomes an intensity $\tau = -\log(1-p)$.
+
+The ADA's hazard of death, $e^{a+bL}+c\tau$, is refitted every three months by maximum a posteriori to all patient-months, with priors $a\sim\mathcal N(-4,1)$, $b\sim\mathcal N(1,0.5^2)$, and $\log c\sim\mathcal N(\log 0.03, 1)$.
+
+\subsection{Scoring and choosing}
+
+For patient $i$ and option $o$ the model gives the mean $\delta$ and standard deviation $\varsigma$ of monthly change in log load, combining uncertainty about the drugs, the patient's own growth, and the covariance between them. Expected months lived in the next 12 is
+\begin{equation}
+B_i(o) = \sum_{j=1}^{5} \omega_j \sum_{t=1}^{12} \exp\Bigl(-\sum_{t'=1}^{t} \bigl[e^{\,a + b(L_i + \sigma^{+} n_o) + (t' - \frac12)\, b(\delta + \zeta_j\varsigma)} + c\,\tau_o\bigr]\Bigr),
+\end{equation}
+where $\zeta_j$ and $\omega_j$ are Gauss--Hermite nodes and weights, $n_o$ is the number of drugs the option would start, and $\sigma^{+} = \max(\sigma,0)$. The number of similar future patients is
+\begin{equation}
+N_i = 60 \times (\text{patients so far per month}) \times \text{mean over the last 200 patients of } e^{-\|m_i - m_j\|_1/2}.
+\end{equation}
+The switching cost is $0.25 + \max(0, 1 - n/3)$ after $n$ months on the current treatment. A first treatment costs nothing, and the second term is waived for a patient flagged as doing surprisingly badly. The option with the highest score is advised. When close calls are randomized and the best option is a change, one of the options scoring within 0.25 of it is chosen at random.
+
+\subsection{Surprise and circle C}
+
+With $z$ the month's innovation divided by its predictive standard deviation, each patient's surprise is $R \leftarrow 0.7R + z$. When $|R|>3$ the variance of the patient's own growth is raised by $0.05^2$, and $R$ returns to zero.
+
+Each month up to two patients are studied. Candidates are not already on an improvised plan, have not been studied in the past six months, have a log load above $-2$, and either have just been flagged as doing surprisingly badly, who go first, or gain less than 0.1 expected months from their best drug. The biopsy shows the size and all 12 markers of each clone.
+The ADA's drug effects are applied to each clone, and all options are simulated for 12 months. If the best beats the ordinary advice by at least 0.25 months, it becomes the patient's plan for six months, or until load rises by 0.5.
+
+The patient's true markers replace unknown ones in the shared model. Every three months, an untested marker is proposed as a routine test if some drug's estimated interaction with it is below $-0.10$ and more than two standard deviations from zero. The test becomes available six months later.
+
+\subsection{Trials}
+
+New drugs join a queue, and a trial opens for the next one whenever fewer than four are running. If a test exists for a drug's claimed target, only carriers may enroll, and that marker becomes its label if it is approved.
+
+A patient may enroll once a standard drug has failed, whenever a new treatment is due, in any trial of a drug they have not taken. Phase 1 trials are filled first. Off trial, and in control arms, patients receive the newest approved drug whose label they match and have not tried, then an untried standard drug, then supportive care. Patients leave the trial at progression.
+
+\begin{description}\itemsep2pt
+\item[Phase 1.] Fifteen patients receive the drug for three months. It is dropped if toxicity events exceed 0.33 per patient-month.
+\item[Phase 2/3, randomized.] Assignment is 1:1, up to 150 patients. A logrank test is made at half of the 121 planned events, approving if $z>2.96$ and stopping for futility if $z<0$. The final test, at 121 events, after 48 months, or when all patients have finished, approves if $z>1.97$. Dropouts are censored.
+\item[Survival endpoint.] As above, with death as the event and up to 60 months. Patients count in their assigned arm until death, even after progression or dropout.
+\item[Phase 2/3, adaptive.] With probability 0.25 a patient is assigned to control. Otherwise the effect of each open drug relative to the average standard drug is drawn from the ADA's posterior for that patient's markers, and the patient gets the best drug if it beats control in that draw, or control if not. After 20 treated patients, a drug is approved when the probability that it beats the average standard drug passes 0.975, and dropped when it falls below 0.05, at 150 patients, or at 48 months. The ADA here learns only from patients while they are enrolled.
+\end{description}
+
+\subsection{The informed benchmark}
+
+Each month the benchmark simulates every drug and pair on the true tumor for 12 months, including expected escape, fading, and permanent damage, carries the final load forward for 12 more, and picks the option with the lowest total hazard.
+
+\subsection{Hostile worlds and safeguards}
+
+\paragraph{Mirages.} Each drug that is neither standard nor good becomes a mirage with the stated probability, keeping its own kill rate and toxicity. While a patient takes one, $\mathrm{mask}_i$ grows by 0.35 a month. Afterwards it shrinks by the same amount each month, to zero.
+
+\paragraph{Either-or drugs.} Each new drug is given a second marker, and acts on clones carrying exactly one of the two. Escapees lack both.
+
+\paragraph{Bad data.} Each month a patient's scan and toxicity report is lost with probability 0.6 if the patient's load is above its predicted value and 0.2 otherwise. Deaths are always known. All shared estimates are used as they stood three months earlier, while each patient's own scans are used at once.
+
+\paragraph{Safety stop.} A new drug is withdrawn when the posterior probability that its average toxicity rate is more than twice that of the standard drugs passes 0.95.
+
+\paragraph{Death watch.} For drug $d$, let $D_d$ be the deaths among patients taking it and $E_d$ the number the hazard model predicted from their scans and toxicity. The tumor part of the predicted hazard for any option with $d$ is multiplied by $(4 + D_d)/(4 + E_d)$.
+
+\subsection{Measuring proof}
+
+Every three months, each good drug not yet proven is compared with the average standard drug, using the ADA's posterior after three months of exposure, averaged over 200 simulated patients who have the drug's target. The drug is proven when the probability of a larger effect passes 0.975. Only drugs that arrived at least 36 months before the end of the arrival period are counted.
+Under usual care there is nothing to measure. For randomized trials the ADA is given the enrolled patients' data, but plays no part in decisions.
+
