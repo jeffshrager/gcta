@@ -1,6 +1,7 @@
 """Every parameter of the simulation lives here. Time unit: 1 cycle = 1 month.
 Tumor loads and kill/growth rates are natural-log units (rates per month)."""
 from dataclasses import dataclass, asdict
+from types import SimpleNamespace
 
 
 @dataclass
@@ -29,12 +30,13 @@ class Params:
     n_standard_drugs: int = 3        # approved everywhere at month 0
     n_new_drugs_at_start: int = 5
     new_drugs_per_month: float = 0.25
-    p_good: float = 0.25             # rest are mediocre
+    p_good: float = 0.15             # rest are mediocre; 0.25 is the optimistic case
     p_harmful: float = 0.20
     good_effect: float = 0.32        # kill per month when the target marker is present
     mediocre_effect: float = 0.06
     effect_sd: float = 0.25          # lognormal spread
     standard_effect: float = 0.09    # untargeted kill of the standard drugs
+    standard_tolerance: float = 0.08 # share of a standard drug's kill a clone shrugs off per month on it
     tox_mean: float = 0.12           # baseline toxicity intensity per month
     tox_harmful: float = 0.60
     tox_marker_extra: float = 0.30   # added when the hidden toxicity marker is present
@@ -60,3 +62,10 @@ class Params:
     progression_rise: float = 0.5    # rise in log load above the nadir that counts as progression
 
     asdict = asdict
+
+    # What a regime may know. Everything else above is hidden truth.
+    PUBLIC = ("n_markers", "max_drugs_at_once", "load_noise", "load_floor",
+              "marker_retest_months", "progression_rise")
+
+    def public(self):
+        return SimpleNamespace(**{k: getattr(self, k) for k in self.PUBLIC})

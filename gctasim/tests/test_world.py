@@ -53,3 +53,17 @@ def test_oracle_pruning_changes_nothing():
     s = Scenario(Params(arrival_months=10, followup_months=20), 5)
     a, b = run(s, Oracle(prune=True)), run(s, Oracle(prune=False))
     assert np.array_equal(a.given, b.given) and np.array_equal(a.cumhaz, b.cumhaz)
+
+def test_standard_drugs_wear_off():
+    s = Scenario(P, 1); w = World(s)
+    for _ in range(12):
+        o = w.observe(); d = np.full((len(o.ids), 2), -1); d[:, 0] = 0; w.step(o.ids, d)
+    first = w.std_sens[s.arrival == 0][0]
+    assert first[0, 0] < 0.5 and first[0, 1] == 1
+
+def test_regimes_get_public_settings_only():
+    seen = {}
+    class Spy(NoTreatment):
+        def start(self, params, rng): seen.update(vars(params)); super().start(params, rng)
+    run(Scenario(P, 1), Spy())
+    assert set(seen) <= set(Params.PUBLIC) and "good_effect" not in seen

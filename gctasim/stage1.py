@@ -34,7 +34,7 @@ def one_seed(seed):
 
 def main(reps):
     out = Run("stage1", P, range(reps))
-    with get_context("fork").Pool(min(reps, 8)) as pool:
+    with get_context("fork").Pool(min(reps, 10)) as pool:
         got = pool.map(one_seed, range(reps), chunksize=1)
     by_seed = pd.DataFrame([r for g in got for r in g[0]])
     curves = pd.DataFrame([c for g in got for c in g[1]])

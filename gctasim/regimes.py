@@ -8,7 +8,7 @@ def run(scenario, regime):
     w = World(scenario)
     if isinstance(regime, Oracle):
         regime.world = w
-    regime.start(scenario.params, np.random.default_rng([scenario.seed, 12345]))
+    regime.start(scenario.params.public(), np.random.default_rng([scenario.seed, 12345]))
     for _ in range(scenario.months):
         obs = w.observe()
         w.step(obs.ids, regime.decide(obs))
@@ -71,7 +71,8 @@ class Oracle(Regime):
         self.name = "Oracle" if pairs else "Oracle, one drug at a time"
 
     def decide(self, obs):
-        w, s, p = self.world, self.world.s, self.p
+        w, s = self.world, self.world.s
+        p = s.params
         out = self.blank(obs)
         i, D = obs.ids, s.n_drugs
         if not len(i):
@@ -82,7 +83,10 @@ class Oracle(Regime):
         hit = mk[:, :, s.target].transpose(0, 2, 1) & (s.target >= 0)[None, :, None]
         pad = lambda x: np.concatenate([x, np.zeros_like(x[:, :1])], 1)
         HK = pad(s.target_kill[None, :, None] * hit)
-        K = pad(s.base_kill[None, :, None] + s.target_kill[None, :, None] * hit)
+        B = np.zeros(hit.shape)                            # standard drugs, which fade with use
+        B[:, :p.n_standard_drugs] = (s.base_kill[:p.n_standard_drugs] * w.std_sens[i]).transpose(0, 2, 1)
+        B = pad(B)
+        K = HK + B
         E = pad(s.resist[None, :, None] * hit)
         T = pad(s.tox + p.tox_marker_extra * mk[:, 0][:, s.tox_marker])
 
@@ -98,7 +102,7 @@ class Oracle(Regime):
         if self.pairs:
             opts.append(np.nonzero(ok[:, :, None] & ok[:, None, :] & np.triu(np.ones((D, D), bool), 1)))
         r, a, b = [np.concatenate(x) for x in zip(*opts)]
-        cost = self.cost(size[r], g[r], K[r, a] + K[r, b], T[r, a] + T[r, b],
+        cost = self.cost(size[r], g[r], HK[r, a] + HK[r, b], B[r, a] + B[r, b], T[r, a] + T[r, b],
                          E[r, a], E[r, b], HK[r, a], HK[r, b])
         order = np.lexsort((cost, r))                      # stable: ties keep option order
         best = order[np.r_[True, np.diff(r[order]) > 0]]
@@ -106,17 +110,19 @@ class Oracle(Regime):
         out[r[best], 1] = np.where(b[best] < D, b[best], -1)
         return out
 
-    def cost(self, size, g, kill, tox, Ea, Eb, HKa, HKb):
-        p = self.p
+    def cost(self, size, g, kill, fading, tox, Ea, Eb, HKa, HKb):
+        p = self.world.s.params
         main = np.exp(size)
         ra, rb = np.zeros_like(main), np.zeros_like(main)      # escapees from drug a, drug b
         fm, fa, fb = np.exp(g - kill), np.exp(g - kill + HKa), np.exp(g - kill + HKb)
         h0, total = np.exp(p.hazard_a), self.horizon * p.hazard_tox * tox
         before = main.sum(-1)
         for _ in range(self.horizon):
-            ra = (ra + p.escape_fraction * Ea * main) * fa
-            rb = (rb + p.escape_fraction * Eb * main) * fb
-            main = main * fm
+            f = np.exp(-fading)
+            ra = (ra + p.escape_fraction * Ea * main) * fa * f
+            rb = (rb + p.escape_fraction * Eb * main) * fb * f
+            main = main * fm * f
+            fading = fading * (1 - p.standard_tolerance)
             after = (main + ra + rb).sum(-1)
             total = total + h0 * (before * after) ** (p.hazard_b / 2)
             before = after

@@ -102,6 +102,7 @@ class World:
         self.size = s.clone_size.copy()
         self.markers = s.clone_markers.copy()
         self.growth = s.growth.copy()
+        self.std_sens = np.ones((N, s.params.clone_slots, s.params.n_standard_drugs))  # fades with use
         self.cumhaz = np.zeros(N)
         self.death_month = np.full(N, -1)
         self.tox_event = np.zeros(N, bool)
@@ -158,7 +159,10 @@ class World:
             d = drugs[:, k]
             on = d >= 0
             hit = self.markers[i][np.arange(len(i)), :, s.target[d]] & (s.target[d] >= 0)[:, None]
-            kill += on[:, None] * (s.base_kill[d][:, None] + s.target_kill[d][:, None] * hit)
+            std = np.flatnonzero(on & (d < p.n_standard_drugs))
+            kill += on[:, None] * s.target_kill[d][:, None] * hit
+            kill[std] += s.base_kill[d[std]][:, None] * self.std_sens[i[std], :, d[std]]
+            self.std_sens[i[std], :, d[std]] *= 1 - p.standard_tolerance
             tox += on * (s.tox[d] + p.tox_marker_extra * bulk[np.arange(len(i)), s.tox_marker[d]])
             # Escape: a hit clone throws off a copy lacking the target
             pe = on[:, None] * hit * s.resist[d][:, None] * np.isfinite(self.size[i])
@@ -172,6 +176,7 @@ class World:
                     self.markers[pid, f] = self.markers[pid, c]
                     self.markers[pid, f, s.target[d[row]]] = False
                     self.growth[pid, f] = self.growth[pid, c]
+                    self.std_sens[pid, f] = self.std_sens[pid, c]
                     self.escapes.append((pid, self.month, d[row]))
                     # an escapee starts out growing free of this drug only
                     kill[row, f] = kill[row, c] - s.target_kill[d[row]]
