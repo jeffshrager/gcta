@@ -1,0 +1,16 @@
+world                    Simplified tumors  Full world  Full world, switch on bad scans  Full world, no claimed targets
+coverage90_all                       0.941       0.886                            0.841                           0.877
+coverage90_good_targets              0.561       0.098                            0.268                           0.024
+true_effect                         -0.317      -0.311                           -0.311                          -0.311
+estimated                           -0.273      -0.175                           -0.208                          -0.155
+prediction_error_ratio               0.955       1.005                            1.076                           1.008
+tox_rate_ordinary                    0.183       0.175                            0.171                           0.175
+tox_rate_harmful                     0.471       0.473                            0.478                           0.473
+
+How often a good drug's real target is its top-ranked marker, by patient-months on the drug
+exposure                          <25  25-50  50-100  100-200  200-400  400+
+world                                                                       
+Simplified tumors                0.76   0.95    1.00     1.00     1.00  1.00
+Full world                       0.72   0.79    0.82     0.87     0.84  0.84
+Full world, switch on bad scans  0.69   0.68    0.73     0.83     0.80  0.79
+Full world, no claimed targets   0.32   0.66    0.74     0.75     0.78  0.77

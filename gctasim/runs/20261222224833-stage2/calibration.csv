@@ -1,0 +1,33 @@
+world,seed,surprise_ratio
+Simplified tumors,0,0.9523196190110033
+Simplified tumors,1,0.9670715810014873
+Simplified tumors,2,0.9569023993843475
+Simplified tumors,3,0.9632808233905983
+Simplified tumors,4,0.9438810023250691
+Simplified tumors,5,0.9370283708600077
+Simplified tumors,6,0.9563917836513313
+Simplified tumors,7,0.9659561769729476
+Full world,0,1.0962506082537011
+Full world,1,1.0635160514636008
+Full world,2,0.9998611785499496
+Full world,3,0.9754834017024194
+Full world,4,1.0108414143086473
+Full world,5,0.9427095389250292
+Full world,6,0.9640559137282457
+Full world,7,0.9866738821565694
+"Full world, switch on bad scans",0,1.2782683450689813
+"Full world, switch on bad scans",1,1.1403433103801586
+"Full world, switch on bad scans",2,1.0558025378907967
+"Full world, switch on bad scans",3,1.069919056115968
+"Full world, switch on bad scans",4,1.0425520541599727
+"Full world, switch on bad scans",5,0.9491686874427785
+"Full world, switch on bad scans",6,0.9873845672878868
+"Full world, switch on bad scans",7,1.0860494040024622
+"Full world, no claimed targets",0,1.098453111017841
+"Full world, no claimed targets",1,1.0650962635478283
+"Full world, no claimed targets",2,1.003873146365419
+"Full world, no claimed targets",3,0.9811077038268761
+"Full world, no claimed targets",4,1.0119297570589822
+"Full world, no claimed targets",5,0.9457756518049298
+"Full world, no claimed targets",6,0.9663197123033747
+"Full world, no claimed targets",7,0.9921995803469889
