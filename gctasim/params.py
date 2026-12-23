@@ -4,6 +4,15 @@ from dataclasses import dataclass, asdict
 from types import SimpleNamespace
 
 
+
+@dataclass
+class Twists:
+    """Ways to make the world hostile to GCTA. All off by default; the locked disease is untouched."""
+    p_mirage: float = 0.0       # chance a new drug that is not good is a mirage: scans improve, the tumor does not
+    mirage_rate: float = 0.35   # apparent shrinkage per month on a mirage, undone at the same rate afterwards
+    either_or: bool = False     # drugs work only on clones with exactly ONE of two markers
+
+
 @dataclass
 class Params:
     # --- Time and arrivals

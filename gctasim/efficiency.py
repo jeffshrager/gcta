@@ -26,7 +26,7 @@ class Watcher:
         for d in np.flatnonzero(s.drug_kind == "good"):
             if d in self.sure or d >= ada.D:
                 continue
-            mk = self.people[self.people[:, s.target[d]]].astype(float)
+            mk = self.people[s.hits(self.people, np.full(len(self.people), d))].astype(float)
             mk[:, s.assay_month > month] = np.nan
             v = ada.versus([d], mk, standard)[0].mean(0)
             if norm.cdf(-(v @ ada.load.mean) / np.sqrt(v @ ada.load.cov @ v)) > SURE:
@@ -45,7 +45,9 @@ def reach(world, first=0, last=None):
     s = world.s
     good = np.flatnonzero(s.drug_kind == "good")
     share = np.exp(s.clone_size) / np.exp(s.clone_size).sum(1, keepdims=True)
-    hits = np.einsum("nc,ncd->nd", share, s.clone_markers[:, :, s.target[good]].astype(float)) > 0.5
+    hits = np.einsum("nc,ncd->nd", share, np.stack(
+        [s.hits(s.clone_markers, np.full(s.clone_markers.shape[:2], d)) for d in good], 2).astype(float)) > 0.5 \
+        if len(good) else np.zeros((s.n_patients, 0), bool)
     could = did = 0
     for m in range(first, last or s.params.arrival_months):
         here = np.flatnonzero((s.arrival <= m) & ((world.death_month < 0) | (world.death_month >= m)))
@@ -62,8 +64,12 @@ def summary(world, watcher=None):
     fair = np.flatnonzero(new & (s.drug_month <= s.params.arrival_months - 36))
     good, duds = [d for d in fair if s.drug_kind[d] == "good"], [d for d in fair if s.drug_kind[d] != "good"]
     bad = [d for d in duds if s.drug_kind[d] == "harmful"]
+    n_duds = [patients_on(world, d)[0] for d in duds]
+    mirage = np.flatnonzero(s.drug_kind == "mirage")
     half = s.params.arrival_months // 2
-    out = dict(patients_per_dud=np.mean([patients_on(world, d)[0] for d in duds]) if duds else np.nan,
+    out = dict(patients_per_dud=np.mean(n_duds) if duds else np.nan,
+               patients_per_dud_tried=np.mean([n for n in n_duds if n]) if any(n_duds) else np.nan,
+               mirage_months=sum(patients_on(world, d)[1] for d in mirage) / s.n_patients,
                patients_per_harmful=np.mean([patients_on(world, d)[0] for d in bad]) if bad else np.nan,
                reach_first_half=reach(world, 0, half), reach_second_half=reach(world, half))
     if watcher is not None:

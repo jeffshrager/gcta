@@ -74,10 +74,12 @@ class CircleC:
         step = np.exp(sub + eff[P[:, 0]] + eff[P[:, 1]])
         size = np.exp(L + starts * max(ada.load.mean[2], 0))[:, None] * share / share.sum()
         r0, r1, c = ada.risk[0], ada.risk[1], np.exp(ada.risk[2])
+        each = np.r_[ada.death_ratio(), 1.0]
+        ratio = each[P[:, 0]] * each[P[:, 1]]
         H = life = 0
         for _ in range(a.horizon):
             mid = size * np.sqrt(step)
-            H = H + np.minimum(np.exp(r0) * mid.sum(1) ** r1, 150) + c * (tox[P[:, 0]] + tox[P[:, 1]])
+            H = H + ratio * np.minimum(np.exp(r0) * mid.sum(1) ** r1, 150) + c * (tox[P[:, 0]] + tox[P[:, 1]])
             life = life + np.exp(-H)
             size = np.minimum(size * step, 1e6)
         best = int(np.argmax(life))
@@ -93,7 +95,7 @@ class CircleC:
             del self.plan[pid]
         for pid, (drugs, until, low) in list(self.plan.items()):
             load = obs.load[at[pid]]
-            if obs.month >= until or load > low + rise:
+            if obs.month >= until or load > low + rise or not np.isin([d for d in drugs if d >= 0], obs.drugs).all():
                 del self.plan[pid]
             else:
                 self.plan[pid] = (drugs, until, min(low, load))
@@ -110,7 +112,8 @@ class CircleC:
             share, clones = self.lab.biopsy(pid)
             self.studied[pid] = obs.month
             self.known[pid] = clones[share / share.sum() >= 0.10].any(0).astype(float)
-            plan = self.improvise(ada, obs, n, share, clones.astype(float), out[n])
+            with ada._as_reported():
+                plan = self.improvise(ada, obs, n, share, clones.astype(float), out[n])
             if plan is not None:
                 self.plan[pid] = (plan, obs.month + self.a.plan_months, obs.load[n])
                 out[n] = plan

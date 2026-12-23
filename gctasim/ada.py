@@ -46,6 +46,12 @@ class AdaSettings:
     tox_marker_sd: float = 0.08
     surprise_memory: float = 0.7    # share of past surprise carried into the next month
     surprise_level: float = 3.0     # running total (in sd) that counts as a surprise
+    watch_deaths: bool = False      # learn whether patients on a drug die more than their scans predict
+    death_prior: float = 4.0        # ... starting from "as predicted", worth this many expected deaths
+    report_missing: float = 0.0     # share of monthly reports that never arrive (more if doing badly)
+    report_lag: int = 0             # months before what others' reports teach can be used
+    toxic_ratio: float = 2.0        # a drug this many times as toxic as standard drugs ...
+    toxic_sure: float = 0.95        # ... with this certainty is too toxic
     pool_strength: float = 4.0      # starting guess is worth this many drugs
 
 
@@ -127,6 +133,8 @@ class ADA:
         self.risk_rows, self.seen_markers, self.months = [], [], 0
         self.running, self.alarm = np.zeros(0), {}    # surprise so far; this month's surprises, + = worse
         self.react, self.hinted, self.n_alarms = False, set(), 0
+        self.deaths, self.expected = np.zeros(0), np.zeros(0)       # per drug
+        self.past, self.luck = [], np.random.default_rng(4242)
         self.zz = [0.0, 0]                            # calibration check: squared surprises
 
     # ------------------------------------------------------------------ learning
@@ -148,6 +156,8 @@ class ADA:
         self.toxm.grow((["average"] + ["marker"] * self.M) * (n_drugs - self.D))
         self.Mb = np.pad(self.Mb, ((0, 0), (0, 0), (0, self.load.n - self.Mb.shape[2])))
         self.exposure = np.pad(self.exposure, ((0, 0), (0, n_drugs - self.D)))
+        self.deaths = np.pad(self.deaths, (0, n_drugs - self.D))
+        self.expected = np.pad(self.expected, (0, n_drugs - self.D))
         self.D = n_drugs
 
     def _centered(self, markers):
@@ -177,7 +187,13 @@ class ADA:
                 XT[on[:, None], d[:, None] * (self.M + 1) + np.arange(self.M + 1)] = \
                     np.c_[np.ones(len(on)), xm[on]]
             died = np.isin(self.ids_last, obs.died)
-            self.risk_rows.append(np.c_[self._load_now(rows)[0], tau, died])
+            L_now = self._load_now(rows)[0]
+            self.risk_rows.append(np.c_[L_now, tau, died])
+            h = np.exp(np.minimum(self.risk[0] + self.risk[1] * L_now, 5)) + np.exp(self.risk[2]) * tau
+            for k in range(drugs.shape[1]):
+                on = drugs[:, k] >= 0
+                np.add.at(self.deaths, drugs[on, k], died[on])
+                np.add.at(self.expected, drugs[on, k], 1 - np.exp(-h[on]))
             # predict
             self.m0[rows, 0] += self.m0[rows, 1]
             self.Mb[rows, 0] += self.Mb[rows, 1] + X
@@ -190,10 +206,16 @@ class ADA:
             at = {pid: n for n, pid in enumerate(obs.ids)}
             now = np.array([at.get(pid, -1) for pid in self.ids_last], int)
             alive = now >= 0
-            took = alive & (drugs >= 0).any(1)
+            told = np.ones(n, bool)
+            if a.report_missing:                   # patients doing badly are lost track of more often
+                bad = np.zeros(n, bool)
+                bad[alive] = obs.load[now[alive]] > self.m0[rows[alive], 0] + self.Mb[rows[alive], 0] @ self.load.mean
+                told = self.luck.random(n) >= a.report_missing * np.where(bad, 1.5, 0.5)
+            took = alive & told & (drugs >= 0).any(1)
             self.toxm.add(XT[took] / self.tox_noise, obs.tox_event[now[took]] / self.tox_noise)
             vis = alive.copy()
             vis[alive] = obs.load[now[alive]] > self.pub.load_floor
+            vis &= told
             v = rows[vis]
             S = self.P[v, 0, 0] + r
             K = self.P[v][:, :, 0] / S[:, None]
@@ -227,6 +249,50 @@ class ADA:
             self.load.solve()
             self.toxm.solve()
         self._admit(obs)
+        if a.report_lag:
+            self.past.append((self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths.copy(),
+                              self.expected.copy()))
+            self.past = self.past[-a.report_lag - 1:]
+
+    def _as_reported(self):
+        """Context: use shared knowledge as it stood `report_lag` months ago."""
+        import contextlib
+
+        @contextlib.contextmanager
+        def lagged():
+            if not self.a.report_lag or not self.past:
+                yield
+                return
+            keep = (self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected)
+            m, C, t, risk, dd, ee = self.past[0]
+            k, kt = len(m), len(t)
+            sd = np.array([self.load.sd[g] for g in self.load.group[k:]], float)
+            cov = np.zeros((self.load.n, self.load.n)); cov[:k, :k] = C
+            cov[np.arange(k, self.load.n), np.arange(k, self.load.n)] = sd ** 2
+            self.load.mean, self.load.cov = np.r_[m, self.load.m0[k:]], cov
+            self.toxm.mean = np.r_[t, self.toxm.m0[kt:]]
+            self.risk = risk
+            self.deaths, self.expected = [np.pad(x, (0, self.D - len(x))) for x in (dd, ee)]
+            try:
+                yield
+            finally:
+                self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected = keep
+        return lagged()
+
+    def death_ratio(self):
+        """Each drug's deaths over those its patients' scans predicted, shrunk toward 1."""
+        if not self.a.watch_deaths:
+            return np.ones(self.D)
+        k = self.a.death_prior
+        return (k + self.deaths) / (k + self.expected)
+
+    def too_toxic(self, standard):
+        """Drugs confidently more toxic than standard ones."""
+        from scipy.stats import norm
+        c = np.arange(self.D) * (self.M + 1)
+        m, sd = self.toxm.mean[c], np.sqrt(np.diag(self.toxm.cov)[c])
+        limit = self.a.toxic_ratio * max(m[standard].mean(), 0.05)
+        return {int(d) for d in np.flatnonzero(norm.cdf((m - limit) / sd) > self.a.toxic_sure) if d not in standard}
 
     def hint_fast_growth(self, pid):
         """A doctor recorded that this tumor seems aggressive: expect faster growth."""
@@ -308,7 +374,7 @@ class ADA:
         info = 0.5 * np.log1p(own / S[:, None])               # nats, from one patient-month
         return drift, np.sqrt(np.maximum(var + own, 1e-12)), tox, info
 
-    def _survival(self, obs, drift, sd, tox, starting):
+    def _survival(self, obs, drift, sd, tox, starting, ratio):
         """Expected months lived within the horizon, averaging over uncertainty in the drift."""
         rows = np.array([self.pt[i] for i in obs.ids], int)
         L = self._load_now(rows)[0][:, None] + starting * max(self.load.mean[2], 0)
@@ -319,7 +385,7 @@ class ADA:
             step = b * (drift + zk * sd)
             h, up, H = np.exp(np.minimum(a + b * L + step / 2, 5)), np.exp(np.minimum(step, 5)), 0
             for t in range(1, self.a.horizon + 1):
-                H = H + h + c * tox
+                H = H + ratio * h + c * tox
                 total += wk * np.exp(-H)
                 h = np.minimum(h * up, 150)
         return total
@@ -346,8 +412,10 @@ class ADA:
         if options is None:
             options = np.full((len(obs.drugs) + 1, K), -1)
             options[1:, 0] = obs.drugs
-        drift, sd, tox, info = self.predict(obs, options)
-        benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options))
+        with self._as_reported():
+            drift, sd, tox, info = self.predict(obs, options)
+            each = np.r_[self.death_ratio(), 1.0]               # last = no drug
+            benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options), each[options].prod(1))
         bonus = lam * info * self.similar_future_patients(obs)[:, None] if lam else 0 * info
         score = benefit + bonus
         if current is not None:

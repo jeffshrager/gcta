@@ -23,6 +23,7 @@ class TrialSettings:
     power_z: float = 1.96 + 0.8416   # ... with 80% power at one-sided 2.5%
     max_n: int = 150
     max_months: int = 48
+    endpoint: str = "progression"    # or "survival": wait for deaths, and follow patients to the end
     max_running: int = 3             # phase 2/3 trials open at once
     interim_z: float = 2.96          # O'Brien-Fleming: stop early for success at half the events
     final_z: float = 1.97
@@ -177,6 +178,9 @@ class RCT(Regime):
             st = self.pt.get(pid)
             if st and st["trial"]:
                 st["trial"].end(pid, obs.month, True)
+            if self.t.endpoint == "survival":
+                for tr in self.trials:                      # deaths count even after treatment has changed
+                    tr.end(pid, obs.month, True)
         self.observe_trials(obs)
         progressed = set()
         for n, pid in enumerate(obs.ids):
@@ -188,7 +192,8 @@ class RCT(Regime):
             if tr and tr.phase == 1 and pid in tr.arm and obs.month - tr.began[pid] <= self.t.phase1_months:
                 tr.tox += obs.tox_event[n]; tr.tox_months += 1
             if tr and self.people and self.people.drops_out(pid, obs.month, tr.arm.get(pid, 1)):
-                tr.end(pid, obs.month, False)               # counted up to now, then lost to the trial
+                if self.t.endpoint == "progression" or tr.phase == 1:
+                    tr.end(pid, obs.month, False)           # counted up to now, then lost to the trial
                 self.leave(pid, st)
                 progressed.add(pid)
                 tr = None
@@ -197,7 +202,8 @@ class RCT(Regime):
                 progressed.add(pid)
                 st["failed"] |= st["drug"] in obs.standard
                 if tr:
-                    tr.end(pid, obs.month, True)
+                    if self.t.endpoint == "progression" or tr.phase == 1:
+                        tr.end(pid, obs.month, True)
                     self.leave(pid, st)
         self.review(obs.month)
         self.open_trials(obs)

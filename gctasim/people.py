@@ -57,7 +57,7 @@ class People:
                 continue
             if pid in self.hold:
                 drug, until = self.hold[pid]
-                if obs.month < until:
+                if obs.month < until and drug in available:
                     out[n] = [drug] + [-1] * (out.shape[1] - 1)
                     continue
                 del self.hold[pid]

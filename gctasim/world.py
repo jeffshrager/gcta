@@ -25,8 +25,9 @@ class Observation:
 class Scenario:
     """Patients, drugs and luck for one seed. Never modified by a run."""
 
-    def __init__(self, params, seed):
-        self.params, self.seed = params, seed
+    def __init__(self, params, seed, twists=None):
+        from params import Twists
+        self.params, self.seed, self.twists = params, seed, twists or Twists()
         p = params
         r_drug, r_pat, r_luck = [np.random.default_rng(s) for s in
                                  np.random.SeedSequence(seed).spawn(3)]
@@ -67,6 +68,14 @@ class Scenario:
         if p.p_claim_right == 0:
             self.claimed[:] = -1
 
+        # Twists also have their own random stream
+        r_twist = np.random.default_rng([seed, 888])
+        u, other = r_twist.random(D), (self.target + r_twist.integers(1, M, D)) % M
+        mirage = (u < self.twists.p_mirage) & (self.drug_kind != "good") & (self.drug_kind != "standard")
+        self.drug_kind[mirage] = "mirage"
+        self.partner = other if self.twists.either_or else np.full(D, -1)
+        self.partner[:S] = -1
+
         # Patients
         self.arrival = np.repeat(np.arange(p.arrival_months),
                                  r_pat.poisson(p.patients_per_month, p.arrival_months))
@@ -94,6 +103,13 @@ class Scenario:
         self.z_ps = r_luck.normal(size=(N, A))
 
 
+    def hits(self, markers, d):
+        """Does drug d act on tumor cells with these markers? markers: (..., M); d: matching shape (...)."""
+        d = np.asarray(d)
+        has = lambda m: np.take_along_axis(markers, np.maximum(m, 0)[..., None], -1)[..., 0] & (m >= 0)
+        return has(self.target[d]) ^ has(self.partner[d])
+
+
 def log_load(sizes):
     m = sizes.max(-1)
     safe = np.where(np.isfinite(m), m, 0)
@@ -116,6 +132,7 @@ class World:
         self.death_month = np.full(N, -1)
         self.tox_event = np.zeros(N, bool)
         self.last_tox = np.zeros(N)
+        self.mask = np.zeros(N)                 # how much smaller the tumor looks than it is
         self.damage = np.zeros(N)               # permanent toxicity so far
         self.last_test = np.zeros((N, s.params.n_markers), bool)
         self.just_died = np.zeros(0, int)
@@ -151,7 +168,7 @@ class World:
             self.last_test[retest[ok]] = seen[ok]
         markers = self.last_test[i].astype(float)
         markers[:, self.assay_month > self.month] = np.nan
-        load = np.maximum(np.maximum(L, -99) + p.load_noise * s.z_load[i, age], p.load_floor)
+        load = np.maximum(np.maximum(L, -99) - self.mask[i] + p.load_noise * s.z_load[i, age], p.load_floor)
         ps = 90 - 12 * np.clip(L, 0, 6) - 25 * (self.last_tox[i] + self.damage[i]) - 8 * s.frailty[i] \
             + p.ps_noise * s.z_ps[i, age]
         return Observation(self.month, i, age, markers, load, np.clip(ps, 0, 100),
@@ -178,7 +195,7 @@ class World:
             d = drugs[:, k]
             on = d >= 0
             strength = np.where(self.continuing(i, d), 1.0, p.first_month_effect)[:, None]
-            hit = self.markers[i][np.arange(len(i)), :, s.target[d]] & (s.target[d] >= 0)[:, None]
+            hit = s.hits(self.markers[i], np.broadcast_to(d[:, None], (len(i), p.clone_slots)))
             std = np.flatnonzero(on & (d < p.n_standard_drugs))
             kill += on[:, None] * s.target_kill[d][:, None] * hit * strength
             kill[std] += strength[std] * s.base_kill[d[std]][:, None] * self.std_sens[i[std], :, d[std]]
@@ -195,6 +212,8 @@ class World:
                     self.size[pid, f] = self.size[pid, c] + np.log(p.escape_fraction)
                     self.markers[pid, f] = self.markers[pid, c]
                     self.markers[pid, f, s.target[d[row]]] = False
+                    if s.partner[d[row]] >= 0:
+                        self.markers[pid, f, s.partner[d[row]]] = False
                     self.growth[pid, f] = self.growth[pid, c]
                     self.std_sens[pid, f] = self.std_sens[pid, c]
                     self.escapes.append((pid, self.month, d[row]))
@@ -207,6 +226,9 @@ class World:
         self.cumhaz[i] += np.exp(s.frailty[i]) * (np.exp(p.hazard_a + p.hazard_b * mid)
                                                   + p.hazard_tox * (tox + self.damage[i]))
         self.damage[i] += p.tox_lasting * tox
+        fooled = ((s.drug_kind[drugs] == "mirage") & (drugs >= 0)).any(1)
+        rate = s.twists.mirage_rate
+        self.mask[i] = np.where(fooled, self.mask[i] + rate, np.maximum(self.mask[i] - rate, 0))
         self.tox_event[i] = s.u_tox[i, age] < 1 - np.exp(-tox)
         self.last_tox[i] = tox
         dead = i[self.cumhaz[i] > s.death_threshold[i]]

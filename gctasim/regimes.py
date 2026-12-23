@@ -1,5 +1,6 @@
 """Decision rules. A regime sees Observations only. The one exception is
 Oracle, which is handed the World because knowing the truth is its job."""
+from dataclasses import replace as _replace
 import numpy as np
 
 
@@ -147,21 +148,23 @@ class GCTA(Regime):
     randomize=True   when a new choice is a close call, pick among the close options at random
     surprise=True    react when a patient departs from what was predicted
     circle_c=True    study some patients in depth, improvise, and share what is learned
+    safety_stop=True once a drug is confidently harmful, nobody can get it, even by override
     after_soc=True   equal access with trials: new drugs only after progressing on a standard one"""
 
     def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None,
-                 surprise=False, circle_c=False, after_soc=False, pairs=True):
+                 surprise=False, circle_c=False, after_soc=False, pairs=True,
+                 safety_stop=False):
         self.name, self.redecide, self.lam = name, redecide, lam
         self.randomize, self.close, self.settings = randomize, close, ada
         self.surprise, self.wants_lab, self.after_soc = surprise, circle_c, after_soc
-        self.pairs = pairs
+        self.pairs, self.safety_stop = pairs, safety_stop
 
     def start(self, params, rng):
         super().start(params, rng)
         from ada import ADA
         self.ada, self.now, self.nadir = ADA(params, self.settings), {}, {}
         self.ada.react = self.surprise
-        self.failed, self.course_low = set(), {}
+        self.failed, self.course_low, self.stopped = set(), {}, set()
         if self.wants_lab:
             from circle_c import CircleC, CircleSettings
             self.circle = CircleC(self.lab, CircleSettings(pairs=self.pairs))
@@ -169,7 +172,7 @@ class GCTA(Regime):
     def available(self, obs):
         if self.after_soc:
             return obs.standard
-        return obs.drugs
+        return np.array([d for d in obs.drugs if d not in self.stopped], int)
 
     def note_failures(self, obs):
         for n, pid in enumerate(obs.ids):
@@ -182,7 +185,7 @@ class GCTA(Regime):
         if self.wants_lab:
             from dataclasses import replace
             routine, obs = obs, replace(obs, markers=self.circle.fill_in(obs))
-        self.seen = obs
+        self.seen = obs                                    # before any drug is withdrawn
         self.ada.learn(obs)
         if self.watch:
             self.watch(self.ada, obs.month)
@@ -192,6 +195,9 @@ class GCTA(Regime):
         if self.after_soc:
             self.note_failures(obs)
             allowed = np.array([i in self.failed for i in obs.ids], bool)
+        if self.safety_stop:
+            self.stopped |= self.ada.too_toxic(obs.standard)
+            obs = _replace(obs, drugs=self.available(obs))
         rk = self.ada.rank(obs, current=current, lam=self.lam, new_drugs_for=allowed)
         out = rk.top()
         if self.randomize and len(out):
@@ -204,7 +210,7 @@ class GCTA(Regime):
             for n, pid in enumerate(obs.ids):
                 low = self.nadir.get(pid, np.inf)
                 if pid in self.now and obs.load[n] <= low + self.p.progression_rise:
-                    out[n] = self.now[pid]
+                    out[n] = [d if d not in self.stopped else -1 for d in self.now[pid]]
                     self.nadir[pid] = min(low, obs.load[n])
                 else:
                     self.nadir[pid] = obs.load[n]
@@ -242,7 +248,7 @@ class Oracle(Regime):
         D = s.n_drugs
         size, mk, g = w.size[i], w.markers[i], w.growth[i]
         # Per patient, drug and clone. The extra last drug means "no drug".
-        hit = mk[:, :, s.target].transpose(0, 2, 1) & (s.target >= 0)[None, :, None]
+        hit = np.stack([s.hits(mk, np.full(mk.shape[:2], d)) for d in range(D)], 1)
         pad = lambda x: np.concatenate([x, np.zeros_like(x[:, :1])], 1)
         HK = pad(s.target_kill[None, :, None] * hit)
         B = np.zeros(hit.shape)                            # standard drugs, which fade with use
