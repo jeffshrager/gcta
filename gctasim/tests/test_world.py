@@ -58,8 +58,10 @@ def test_standard_drugs_wear_off():
     s = Scenario(P, 1); w = World(s)
     for _ in range(12):
         o = w.observe(); d = np.full((len(o.ids), 2), -1); d[:, 0] = 0; w.step(o.ids, d)
-    first = w.std_sens[s.arrival == 0][0]
-    assert first[0, 0] < 0.5 and first[0, 1] == 1
+    lived = np.flatnonzero((s.arrival == 0) & (w.death_month < 0))
+    assert len(lived)
+    assert np.allclose(w.std_sens[lived, 0, 0], (1 - P.standard_tolerance) ** 12)
+    assert (w.std_sens[lived, 0, 1] == 1).all()
 
 def test_regimes_get_public_settings_only():
     seen = {}
