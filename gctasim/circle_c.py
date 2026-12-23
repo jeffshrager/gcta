@@ -62,6 +62,9 @@ class CircleC:
         D, B, S = ada.D, ada.B, ada.S
         W = ada.load.mean[S:S + D * B].reshape(D, B)
         eff = ada.load.mean[1] + W[:, :1] + W[:, 1:-1] @ xc.T + W[:, -1:] * np.log1p(ada.exposure[row, :D])[:, None]
+        if a.joint:
+            eff = eff + ada.hidden[:, None]
+            L = L + ada.hidden_now([obs.ids[n]])[0]
         T = ada.toxm.mean.reshape(D, ada.M + 1)
         tox = -np.log1p(-np.clip(T[:, 0] + T[:, 1:] @ xc[0], 0, .95))
         eff, tox = np.vstack([eff, 0 * eff[:1]]), np.r_[tox, 0]     # last row = no drug

@@ -16,6 +16,10 @@ linear regression with independent errors, updated exactly by adding up X'X and 
 
 TOXICITY MODEL. A linear regression of monthly toxicity events on the same covariates.
 
+HIDDEN GROWTH (joint=True). A drug may improve scans more than it helps. Each drug gets a rate at
+which the real tumor outgrows the scanned one while it is taken, estimated from deaths. How much
+drugs differ in this is learned too, so if scans prove honest the correction fades away.
+
 RISK MODEL. Monthly death hazard = exp(a + b*load) + c*toxicity, refitted to the deaths seen."""
 from dataclasses import dataclass
 import numpy as np
@@ -48,6 +52,10 @@ class AdaSettings:
     surprise_level: float = 3.0     # running total (in sd) that counts as a surprise
     watch_deaths: bool = False      # learn whether patients on a drug die more than their scans predict
     death_prior: float = 4.0        # ... starting from "as predicted", worth this many expected deaths
+    joint: bool = False             # learn each drug's hidden growth from deaths
+    hidden_sd: float = 0.10         # starting guess at its spread among drugs, per month
+    hidden_carry: float = 0.8       # share of hidden growth still hidden a month after stopping the drug
+    joint_rounds: int = 6
     report_missing: float = 0.0     # share of monthly reports that never arrive (more if doing badly)
     report_lag: int = 0             # months before what others' reports teach can be used
     toxic_ratio: float = 2.0        # a drug this many times as toxic as standard drugs ...
@@ -128,12 +136,16 @@ class ADA:
         self.Mb = np.zeros((0, 2, self.S))                 # ... and its dependence on the coefficients
         self.P = np.zeros((0, 2, 2))
         self.exposure = np.zeros((0, 0))
+        self.behind = np.zeros((0, 0))                # months of hidden growth each patient carries, by drug
+        self.behind_rows = []
         self.last = None                              # (rows, markers, drugs) of last month's decision
         self.risk = np.array([-4.0, 1.0, np.log(0.03)])
         self.risk_rows, self.seen_markers, self.months = [], [], 0
         self.running, self.alarm = np.zeros(0), {}    # surprise so far; this month's surprises, + = worse
         self.react, self.hinted, self.n_alarms = False, set(), 0
         self.deaths, self.expected = np.zeros(0), np.zeros(0)       # per drug
+        self.hidden, self.hidden_var = np.zeros(0), np.zeros(0)     # per drug
+        self.hidden_sd = self.a.hidden_sd
         self.past, self.luck = [], np.random.default_rng(4242)
         self.zz = [0.0, 0]                            # calibration check: squared surprises
 
@@ -156,8 +168,11 @@ class ADA:
         self.toxm.grow((["average"] + ["marker"] * self.M) * (n_drugs - self.D))
         self.Mb = np.pad(self.Mb, ((0, 0), (0, 0), (0, self.load.n - self.Mb.shape[2])))
         self.exposure = np.pad(self.exposure, ((0, 0), (0, n_drugs - self.D)))
+        self.behind = np.pad(self.behind, ((0, 0), (0, n_drugs - self.D)))
         self.deaths = np.pad(self.deaths, (0, n_drugs - self.D))
         self.expected = np.pad(self.expected, (0, n_drugs - self.D))
+        self.hidden = np.pad(self.hidden, (0, n_drugs - self.D))
+        self.hidden_var = np.pad(self.hidden_var, (0, n_drugs - self.D), constant_values=self.hidden_sd ** 2)
         self.D = n_drugs
 
     def _centered(self, markers):
@@ -189,6 +204,12 @@ class ADA:
             died = np.isin(self.ids_last, obs.died)
             L_now = self._load_now(rows)[0]
             self.risk_rows.append(np.c_[L_now, tau, died])
+            if a.joint:
+                on = (drugs[:, :, None] == np.arange(self.D)).any(1)
+                was = self.behind[rows]
+                now = np.where(on, was + 1, was * a.hidden_carry)
+                self.behind[rows] = now
+                self.behind_rows.append((was + now) / 2)        # at mid-month
             h = np.exp(np.minimum(self.risk[0] + self.risk[1] * L_now, 5)) + np.exp(self.risk[2]) * tau
             for k in range(drugs.shape[1]):
                 on = drugs[:, k] >= 0
@@ -251,7 +272,7 @@ class ADA:
         self._admit(obs)
         if a.report_lag:
             self.past.append((self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths.copy(),
-                              self.expected.copy()))
+                              self.expected.copy(), self.hidden.copy(), self.hidden_var.copy()))
             self.past = self.past[-a.report_lag - 1:]
 
     def _as_reported(self):
@@ -263,8 +284,9 @@ class ADA:
             if not self.a.report_lag or not self.past:
                 yield
                 return
-            keep = (self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected)
-            m, C, t, risk, dd, ee = self.past[0]
+            keep = (self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected,
+                    self.hidden, self.hidden_var)
+            m, C, t, risk, dd, ee, hh, vv = self.past[0]
             k, kt = len(m), len(t)
             sd = np.array([self.load.sd[g] for g in self.load.group[k:]], float)
             cov = np.zeros((self.load.n, self.load.n)); cov[:k, :k] = C
@@ -273,10 +295,13 @@ class ADA:
             self.toxm.mean = np.r_[t, self.toxm.m0[kt:]]
             self.risk = risk
             self.deaths, self.expected = [np.pad(x, (0, self.D - len(x))) for x in (dd, ee)]
+            self.hidden = np.pad(hh, (0, self.D - len(hh)))
+            self.hidden_var = np.pad(vv, (0, self.D - len(vv)), constant_values=self.hidden_sd ** 2)
             try:
                 yield
             finally:
-                self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected = keep
+                (self.load.mean, self.load.cov, self.toxm.mean, self.risk, self.deaths, self.expected,
+                 self.hidden, self.hidden_var) = keep
         return lagged()
 
     def death_ratio(self):
@@ -321,10 +346,28 @@ class ADA:
             self.P = np.r_[self.P, P]
             self.running = np.r_[self.running, np.zeros(k)]
             self.exposure = np.r_[self.exposure, np.zeros((k, self.D))]
+            self.behind = np.r_[self.behind, np.zeros((k, self.D))]
 
     def _fit_risk(self):
         L, tau, died = np.concatenate(self.risk_rows).T
-        m, sd = np.array([-4.0, 1.0, np.log(0.03)]), np.array([1.0, 0.5, 1.0])
+        if not self.a.joint:
+            self.risk = self._risk_given(L, tau, died, self.risk)
+            return
+        # Mirages can be explained two ways: these drugs hide growth, or tumor size hardly matters to
+        # survival. The second makes the first irrelevant and is a trap, so each fit starts from the
+        # prior belief that size matters, and the two parts are then fitted in turn until they agree.
+        E = np.concatenate([np.pad(x, ((0, 0), (0, self.D - x.shape[1]))) for x in self.behind_rows])
+        self.behind_rows = [E]
+        self.risk_rows = [np.c_[L, tau, died]]
+        self.risk = np.array(self.RISK_PRIOR)
+        for _ in range(self.a.joint_rounds):
+            self._fit_hidden(L, tau, died, E)
+            self.risk = self._risk_given(L + E @ self.hidden, tau, died, self.risk)
+
+    RISK_PRIOR = (-4.0, 1.0, np.log(0.03))
+
+    def _risk_given(self, L, tau, died, start):
+        m, sd = np.array(self.RISK_PRIOR), np.array([1.0, 0.5, 1.0])
 
         def loss(q):
             h1 = np.exp(np.clip(q[0] + q[1] * L, -30, 5))
@@ -334,7 +377,29 @@ class ADA:
             ll = np.where(died > 0, np.log(-np.expm1(-h)), -h).sum()
             z = (q - m) / sd
             return -ll + (z ** 2).sum() / 2, -np.array([(g * h1).sum(), (g * h1 * L).sum(), (g * h2).sum()]) + z / sd
-        self.risk = minimize(loss, self.risk, jac=True, method="L-BFGS-B").x
+        return minimize(loss, start, jac=True, method="L-BFGS-B").x
+
+    def _fit_hidden(self, L, tau, died, E):
+        """Each drug's hidden growth: its posterior on a grid, given the current risk model."""
+        grid = np.linspace(-0.3, 0.6, 46)
+        a, b, c = self.risk[0], self.risk[1], np.exp(self.risk[2])
+        found = []
+        for d in range(self.D):
+            r = np.flatnonzero(E[:, d] > 0.05)
+            rest = L[r] + E[r] @ self.hidden - E[r, d] * self.hidden[d]
+            h = np.exp(np.clip(a + b * (rest[:, None] + grid * E[r, d][:, None]), -30, 4)) + c * tau[r, None] + 1e-9
+            ll = np.where(died[r, None] > 0, np.log(-np.expm1(-h)), -h).sum(0) - (grid / self.hidden_sd) ** 2 / 2
+            w = np.exp(ll - ll.max()); w /= w.sum()
+            self.hidden[d] = w @ grid
+            self.hidden_var[d] = w @ (grid - self.hidden[d]) ** 2
+            if len(r):
+                found.append(self.hidden[d] ** 2 + self.hidden_var[d])
+        k = self.a.pool_strength
+        self.hidden_sd = np.sqrt((k * self.a.hidden_sd ** 2 + sum(found)) / (k + len(found)))
+
+    def hidden_now(self, ids):
+        """How much larger each patient's tumor is thought to be than it looks."""
+        return self.behind[[self.pt[pid] for pid in ids]] @ self.hidden if len(ids) else np.zeros(0)
 
     # ------------------------------------------------------------------ predicting
     def _load_now(self, rows):
@@ -374,10 +439,10 @@ class ADA:
         info = 0.5 * np.log1p(own / S[:, None])               # nats, from one patient-month
         return drift, np.sqrt(np.maximum(var + own, 1e-12)), tox, info
 
-    def _survival(self, obs, drift, sd, tox, starting, ratio):
+    def _survival(self, obs, drift, sd, tox, starting, ratio, unseen=0.0):
         """Expected months lived within the horizon, averaging over uncertainty in the drift."""
         rows = np.array([self.pt[i] for i in obs.ids], int)
-        L = self._load_now(rows)[0][:, None] + starting * max(self.load.mean[2], 0)
+        L = self._load_now(rows)[0][:, None] + unseen + starting * max(self.load.mean[2], 0)
         a, b, c = self.risk[0], self.risk[1], np.exp(self.risk[2])
         z, wt = np.polynomial.hermite_e.hermegauss(5)
         total = np.zeros_like(drift)
@@ -415,7 +480,12 @@ class ADA:
         with self._as_reported():
             drift, sd, tox, info = self.predict(obs, options)
             each = np.r_[self.death_ratio(), 1.0]               # last = no drug
-            benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options), each[options].prod(1))
+            unseen = 0.0
+            if self.a.joint:
+                drift = drift + np.r_[self.hidden, 0][options].sum(1)
+                sd = np.sqrt(sd ** 2 + np.r_[self.hidden_var, 0][options].sum(1))
+                unseen = self.hidden_now(obs.ids)[:, None]
+            benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options), each[options].prod(1), unseen)
         bonus = lam * info * self.similar_future_patients(obs)[:, None] if lam else 0 * info
         score = benefit + bonus
         if current is not None:
