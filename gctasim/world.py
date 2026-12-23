@@ -19,6 +19,7 @@ class Observation:
     died: np.ndarray         # ids of patients who died during the past month
     drugs: np.ndarray        # ids of drugs that exist now
     standard: np.ndarray     # ids of drugs approved from the start
+    claimed: np.ndarray      # each existing drug's claimed target marker (-1 = none); may be wrong
 
 
 class Scenario:
@@ -57,6 +58,14 @@ class Scenario:
             * np.exp(r_drug.normal(0, p.effect_sd, D))
         self.tox_marker = r_drug.integers(M, size=D)
         self.resist = np.exp(r_drug.uniform(np.log(p.resist_low), np.log(p.resist_high), D))
+
+        # Claims come from their own random stream, so they leave everything else unchanged
+        r_claim = np.random.default_rng([seed, 777])
+        wrong = (self.target + r_claim.integers(1, M, D)) % M
+        self.claimed = np.where(r_claim.random(D) < p.p_claim_right, self.target, wrong)
+        self.claimed[:S] = -1
+        if p.p_claim_right == 0:
+            self.claimed[:] = -1
 
         # Patients
         self.arrival = np.repeat(np.arange(p.arrival_months),
@@ -138,7 +147,8 @@ class World:
             + p.ps_noise * s.z_ps[i, age]
         return Observation(self.month, i, age, markers, load, np.clip(ps, 0, 100),
                            self.tox_event[i].copy(), self.just_died.copy(),
-                           self.existing_drugs(), np.arange(p.n_standard_drugs))
+                           self.existing_drugs(), np.arange(p.n_standard_drugs),
+                           s.claimed[self.existing_drugs()])
 
     def step(self, ids, drugs):
         """Treat patients `ids` with `drugs` (rows of drug ids, -1 = none) for a month."""

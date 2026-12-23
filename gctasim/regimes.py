@@ -59,6 +59,42 @@ class UsualCare(Regime):
         return out
 
 
+class RandomDrugs(Regime):
+    """Any drug at random. Used to test learning, not as a contender.
+    switch="fixed": redrawn every `every` months regardless of outcome (unconfounded).
+    switch="progression": redrawn when the scan looks worse, as doctors do."""
+    name = "Random drugs"
+
+    def __init__(self, switch="fixed", every=4, p_none=0.0, ada=None, watch=None):
+        self.switch, self.every, self.p_none = switch, every, p_none
+        self.settings, self.watch = ada, watch
+
+    def start(self, params, rng):
+        super().start(params, rng)
+        from ada import ADA
+        self.ada, self.state = ADA(params, self.settings), {}
+
+    def decide(self, obs):
+        self.ada.learn(obs)
+        if self.watch:
+            self.watch(self.ada, obs)
+        out = self.blank(obs)
+        for n, pid in enumerate(obs.ids):
+            load = obs.load[n]
+            st = self.state.get(pid)
+            change = st is None or (obs.age[n] % self.every == 0 if self.switch == "fixed"
+                                    else load > st[1] + self.p.progression_rise)
+            if change:
+                none = self.p_none and self.rng.random() < self.p_none
+                st = [-1 if none else self.rng.choice(obs.drugs), load]
+            else:
+                st = [st[0], min(st[1], load)]
+            self.state[pid] = st
+            out[n, 0] = st[0]
+        self.ada.decided(obs, out)
+        return out
+
+
 class Oracle(Regime):
     """Each month, tries every option on the true tumor for `horizon` months
     (expected escape included) and takes the one with the least total hazard.

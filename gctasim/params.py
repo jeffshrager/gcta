@@ -32,6 +32,7 @@ class Params:
     new_drugs_per_month: float = 0.25
     p_good: float = 0.15             # rest are mediocre; 0.25 is the optimistic case
     p_harmful: float = 0.20
+    p_claim_right: float = 0.7       # chance a new drug's claimed target is its real one (0 = no claims made)
     good_effect: float = 0.32        # kill per month when the target marker is present
     mediocre_effect: float = 0.06
     effect_sd: float = 0.25          # lognormal spread

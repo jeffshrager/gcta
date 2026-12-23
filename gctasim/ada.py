@@ -1,0 +1,328 @@
+"""The Adaptive Decision Algorithm: learns from every patient-month, ranks options.
+
+It sees Observations only. Its settings below are its own assumptions, not the
+world's true values.
+
+LOAD MODEL. For each patient, month to month:
+    true load' = true load + own growth + (effects of drugs given) + small shocks
+    seen load  = true load + scan noise
+Drug effects are shared by all patients: the typical drug's effect, and for each drug
+its departure from typical, one adjustment per marker, and a drift with months of
+exposure. The typical effect is learned, and is where a new drug starts. Differencing noisy
+scans would make a drug look good merely because it was started after an unlucky
+scan. Instead each patient gets a Kalman filter, run on the scans AND on the drug
+covariates (de Jong's augmented filter). What comes out is an ordinary Bayesian
+linear regression with independent errors, updated exactly by adding up X'X and X'y.
+
+TOXICITY MODEL. A linear regression of monthly toxicity events on the same covariates.
+
+RISK MODEL. Monthly death hazard = exp(a + b*load) + c*toxicity, refitted to the deaths seen."""
+from dataclasses import dataclass
+import numpy as np
+from scipy.optimize import minimize
+
+
+@dataclass
+class AdaSettings:
+    horizon: int = 12               # months ahead over which benefit is counted
+    lam: float = 0.1                # months of life per (nat learned x similar future patient)
+    planning_months: int = 60       # how far ahead future patients are counted
+    similarity_scale: float = 2.0   # marker mismatches over which similarity fades
+    switch_cost: float = 0.25       # months
+    new_drug_prior: str = "pooled"  # or "best": as good as the current best contender
+    typical_prevalence: float = 0.3 # markers are centered here; unknown markers count as average
+    growth: tuple = (0.10, 0.10)    # prior mean, sd of average growth
+    own_growth_sd: float = 0.05     # patients differ
+    shock_sd: float = 0.03
+    typical: tuple = (0.0, 0.10)    # prior mean, sd of the typical drug's effect
+    effect_sd: float = 0.10         # starting guesses; then pooled across drugs
+    marker_sd: float = 0.10
+    claimed: tuple = (-0.05, 0.15)  # prior mean, sd for a drug's claimed target marker
+    exposure_sd: float = 0.03
+    tox: tuple = (0.15, 0.15)       # prior mean, sd of a drug's monthly toxicity rate
+    tox_marker_sd: float = 0.08
+    pool_strength: float = 4.0      # starting guess is worth this many drugs
+
+
+@dataclass
+class Ranking:
+    """Options for each patient, best first. Rows follow obs.ids."""
+    options: np.ndarray     # option number -> drug ids (-1 = none)
+    order: np.ndarray       # patients x options
+    score: np.ndarray       # the rest are patients x options, by option number
+    benefit: np.ndarray     # expected months lived within the horizon
+    info: np.ndarray        # information part of the score, in months
+    drift: np.ndarray       # predicted monthly change in log load
+    drift_sd: np.ndarray
+    tox: np.ndarray         # predicted monthly toxicity intensity
+
+    def top(self):
+        return self.options[self.order[:, 0]]
+
+
+class Regression:
+    """Bayesian linear regression whose columns come in per-drug blocks. Columns
+    belong to named groups; those in one group share a spread, learned from all drugs."""
+
+    def __init__(self, shared, priors):
+        self.priors = {g: tuple(p) for g, p in priors.items()}      # group -> (mean, sd)
+        self.sd = {g: p[1] for g, p in priors.items()}
+        self.group = np.array([], object)
+        self.XX, self.Xy, self.m0 = np.zeros((0, 0)), np.zeros(0), np.zeros(0)
+        self.grow(shared)
+
+    def grow(self, groups, means=None):
+        self.group = np.r_[self.group, np.array(groups, object)]
+        add = len(self.group) - len(self.Xy)
+        self.XX, self.Xy = np.pad(self.XX, (0, add)), np.pad(self.Xy, (0, add))
+        self.m0 = np.r_[self.m0, [self.priors[g][0] for g in groups] if means is None else means]
+        self.n = len(self.group)
+        self.solve()
+
+    def add(self, X, y):
+        self.XX += X.T @ X
+        self.Xy += X.T @ y
+
+    def solve(self):
+        prec = np.array([self.sd[g] for g in self.group], float) ** -2
+        self.cov = np.linalg.inv(self.XX + np.diag(prec))
+        self.cov = (self.cov + self.cov.T) / 2
+        self.mean = self.cov @ (self.Xy + prec * self.m0)
+
+    def pool(self, strength):
+        """One EM step on each spread; strength[g] is how many columns the starting guess is worth."""
+        sq = (self.mean - self.m0) ** 2 + np.diag(self.cov)
+        tried = np.diag(self.XX) > 0
+        for g, k in strength.items():
+            c = tried & (self.group == g)
+            self.sd[g] = np.sqrt((k * self.priors[g][1] ** 2 + sq[c].sum()) / (k + c.sum()))
+
+
+class ADA:
+    S = 2                               # shared load columns: growth, number of drugs being taken
+
+    def __init__(self, public, settings=None):
+        self.pub, self.a = public, settings or AdaSettings()
+        a, M = self.a, public.n_markers
+        self.M, self.B, self.D = M, M + 2, 0          # block: average, markers, exposure
+        self.load = Regression(["growth", "typical"], dict(
+            growth=a.growth, typical=a.typical, average=(0.0, a.effect_sd), marker=(0.0, a.marker_sd),
+            claimed=a.claimed, exposure=(0.0, a.exposure_sd)))
+        self.toxm = Regression([], dict(average=a.tox, marker=(0.0, a.tox_marker_sd)))
+        self.tox_noise = 0.35                         # sd of a yes/no event near these rates
+        self.pt = {}                                  # patient id -> row in the arrays below
+        self.m0 = np.zeros((0, 2))                    # filter: (load, own growth), covariates zero
+        self.Mb = np.zeros((0, 2, 2))                 # ... and its dependence on the coefficients
+        self.P = np.zeros((0, 2, 2))
+        self.exposure = np.zeros((0, 0))
+        self.last = None                              # (rows, markers, drugs) of last month's decision
+        self.risk = np.array([-4.0, 1.0, np.log(0.03)])
+        self.risk_rows, self.seen_markers, self.months = [], [], 0
+        self.zz = [0.0, 0]                            # calibration check: squared surprises
+
+    # ------------------------------------------------------------------ learning
+    def _grow(self, claimed):
+        """Make room for drugs that have just appeared."""
+        n_drugs = len(claimed)
+        if n_drugs <= self.D:
+            return
+        groups = []
+        for d in range(self.D, n_drugs):
+            g = ["average"] + ["marker"] * self.M + ["exposure"]
+            if claimed[d] >= 0:
+                g[1 + claimed[d]] = "claimed"
+            groups += g
+        means = np.array([self.load.priors[g][0] for g in groups])
+        if self.a.new_drug_prior == "best" and self.D:
+            means[::self.B] = min(self.load.mean[self.S::self.B].min(), 0)
+        self.load.grow(groups, means)
+        self.toxm.grow((["average"] + ["marker"] * self.M) * (n_drugs - self.D))
+        self.Mb = np.pad(self.Mb, ((0, 0), (0, 0), (0, self.load.n - self.Mb.shape[2])))
+        self.exposure = np.pad(self.exposure, ((0, 0), (0, n_drugs - self.D)))
+        self.D = n_drugs
+
+    def _centered(self, markers):
+        return np.where(np.isnan(markers), 0, markers - self.a.typical_prevalence)
+
+    def _blocks(self, rows, xm, d):
+        """Load-model covariates of drug d[i] for the patient in rows[i]."""
+        out = np.empty((len(d), self.B))
+        out[:, 0], out[:, 1:-1] = 1, xm
+        out[:, -1] = np.log1p(self.exposure[rows, d])
+        return out
+
+    def learn(self, obs):
+        """Take in this month's observations, given what was decided last month."""
+        a, r = self.a, self.pub.load_noise ** 2
+        self._grow(obs.claimed)                    # drugs are numbered in order of appearance
+        self.months += 1
+        if self.last is not None:
+            rows, xm, drugs, tau = self.last
+            n = len(rows)
+            X, XT = np.zeros((n, self.load.n)), np.zeros((n, self.toxm.n))
+            X[:, 0], X[:, 1] = 1, (drugs >= 0).sum(1)
+            for k in range(drugs.shape[1]):
+                on = np.flatnonzero(drugs[:, k] >= 0)
+                d = drugs[on, k]
+                X[on[:, None], self.S + d[:, None] * self.B + np.arange(self.B)] = self._blocks(rows[on], xm[on], d)
+                XT[on[:, None], d[:, None] * (self.M + 1) + np.arange(self.M + 1)] = \
+                    np.c_[np.ones(len(on)), xm[on]]
+            died = np.isin(self.ids_last, obs.died)
+            self.risk_rows.append(np.c_[self._load_now(rows)[0], tau, died])
+            # predict
+            self.m0[rows, 0] += self.m0[rows, 1]
+            self.Mb[rows, 0] += self.Mb[rows, 1] + X
+            F = np.array([[1, 1], [0, 1.0]])
+            self.P[rows] = F @ self.P[rows] @ F.T + np.diag([a.shock_sd ** 2, 0])
+            for k in range(drugs.shape[1]):
+                on = drugs[:, k] >= 0
+                self.exposure[rows[on], drugs[on, k]] += 1
+            # correct, for survivors whose tumor is visible
+            at = {pid: n for n, pid in enumerate(obs.ids)}
+            now = np.array([at.get(pid, -1) for pid in self.ids_last])
+            alive = now >= 0
+            took = alive & (drugs >= 0).any(1)
+            self.toxm.add(XT[took] / self.tox_noise, obs.tox_event[now[took]] / self.tox_noise)
+            vis = alive & (obs.load[now] > self.pub.load_floor)
+            v = rows[vis]
+            S = self.P[v, 0, 0] + r
+            K = self.P[v][:, :, 0] / S[:, None]
+            e = obs.load[now[vis]] - self.m0[v, 0]
+            E = self.Mb[v, 0].copy()
+            if len(v):
+                pv = S + np.einsum("ij,jk,ik->i", E, self.load.cov, E)
+                self.zz[0] += ((e - E @ self.load.mean) ** 2 / pv).sum()
+                self.zz[1] += len(v)
+            self.load.add(E / np.sqrt(S)[:, None], e / np.sqrt(S))
+            self.m0[v] += K * e[:, None]
+            self.Mb[v] -= K[:, :, None] * E[:, None, :]
+            self.P[v] -= K[:, :, None] * self.P[v][:, None, 0, :]
+            if self.months % 3 == 0:
+                k = a.pool_strength
+                self.load.pool(dict(average=k, marker=k * self.M, claimed=k, exposure=k))
+                self.toxm.pool(dict(average=k, marker=k * self.M))
+                self._fit_risk()
+            self.load.solve()
+            self.toxm.solve()
+        self._admit(obs)
+
+    def _admit(self, obs):
+        new = [n for n, pid in enumerate(obs.ids) if pid not in self.pt]
+        for n in new:
+            self.pt[obs.ids[n]] = len(self.pt)
+            self.seen_markers.append(obs.markers[n])
+        k = len(new)
+        if k:
+            m = np.zeros((k, 2)); m[:, 0] = obs.load[new]
+            self.m0 = np.r_[self.m0, m]
+            self.Mb = np.r_[self.Mb, np.zeros((k, 2, self.load.n))]
+            P = np.zeros((k, 2, 2))
+            P[:, 0, 0], P[:, 1, 1] = self.pub.load_noise ** 2, self.a.own_growth_sd ** 2
+            self.P = np.r_[self.P, P]
+            self.exposure = np.r_[self.exposure, np.zeros((k, self.D))]
+
+    def _fit_risk(self):
+        L, tau, died = np.concatenate(self.risk_rows).T
+        m, sd = np.array([-4.0, 1.0, np.log(0.03)]), np.array([1.0, 0.5, 1.0])
+
+        def loss(q):
+            h1 = np.exp(np.clip(q[0] + q[1] * L, -30, 5))
+            h2 = np.exp(q[2]) * tau
+            h = h1 + h2 + 1e-9
+            g = np.where(died > 0, 1 / np.expm1(np.minimum(h, 50)), -1.0)    # d loglik / d h
+            ll = np.where(died > 0, np.log(-np.expm1(-h)), -h).sum()
+            z = (q - m) / sd
+            return -ll + (z ** 2).sum() / 2, -np.array([(g * h1).sum(), (g * h1 * L).sum(), (g * h2).sum()]) + z / sd
+        self.risk = minimize(loss, self.risk, jac=True, method="L-BFGS-B").x
+
+    # ------------------------------------------------------------------ predicting
+    def _load_now(self, rows):
+        """Current load: mean and variance."""
+        Mb = self.Mb[rows, 0]
+        return (self.m0[rows, 0] + Mb @ self.load.mean,
+                self.P[rows, 0, 0] + np.einsum("ij,jk,ik->i", Mb, self.load.cov, Mb))
+
+    def predict(self, obs, options):
+        """Monthly drift in load (mean, sd), toxicity, and information, patients x options."""
+        rows = np.array([self.pt[i] for i in obs.ids], int)
+        n, xm, B = len(rows), self._centered(obs.markers), self.B
+        beta, cov = self.load.mean, self.load.cov
+        G = self.Mb[rows, 1].copy(); G[:, 0] += 1             # own growth's tie to the coefficients
+        GC = G @ cov
+        mean0 = self.m0[rows, 1] + G @ beta
+        var0 = self.P[rows, 1, 1] + (GC * G).sum(1)
+        S = self.P[rows, 0, 0] + self.a.shock_sd ** 2 + self.pub.load_noise ** 2
+        drift, var = np.tile(mean0[:, None], len(options)), np.tile(var0[:, None], len(options))
+        own, tox = np.zeros((n, len(options))), np.zeros((n, len(options)))
+        XT = np.c_[np.ones(n), xm]
+        X, eff, vself, tie, tx, cols = {}, {}, {}, {}, {}, {}
+        for d in np.unique(options[options >= 0]):
+            c = cols[d] = np.r_[1, self.S + d * B:self.S + (d + 1) * B]
+            X[d] = np.c_[np.ones(n), self._blocks(rows, xm, np.full(n, d))]
+            eff[d] = X[d] @ beta[c]
+            vself[d] = ((X[d] @ cov[np.ix_(c, c)]) * X[d]).sum(1)
+            tie[d] = (GC[:, c] * X[d]).sum(1)
+            t = slice(d * (self.M + 1), (d + 1) * (self.M + 1))
+            tx[d] = -np.log1p(-np.clip(XT @ self.toxm.mean[t], 0.0, 0.95))
+        for o, ds in enumerate(options):
+            ds = ds[ds >= 0]
+            for k, d in enumerate(ds):
+                drift[:, o] += eff[d]; own[:, o] += vself[d]; var[:, o] += 2 * tie[d]; tox[:, o] += tx[d]
+                for d2 in ds[:k]:
+                    own[:, o] += 2 * ((X[d] @ cov[np.ix_(cols[d], cols[d2])]) * X[d2]).sum(1)
+        info = 0.5 * np.log1p(own / S[:, None])               # nats, from one patient-month
+        return drift, np.sqrt(np.maximum(var + own, 1e-12)), tox, info
+
+    def _survival(self, obs, drift, sd, tox):
+        """Expected months lived within the horizon, averaging over uncertainty in the drift."""
+        rows = np.array([self.pt[i] for i in obs.ids], int)
+        L = self._load_now(rows)[0][:, None]
+        a, b, c = self.risk[0], self.risk[1], np.exp(self.risk[2])
+        z, wt = np.polynomial.hermite_e.hermegauss(5)
+        total = np.zeros_like(drift)
+        for zk, wk in zip(z, wt / wt.sum()):
+            H = 0
+            for t in range(1, self.a.horizon + 1):
+                H = H + np.exp(np.clip(a + b * (L + (drift + zk * sd) * (t - .5)), -30, 5)) + c * tox
+                total += wk * np.exp(-H)
+        return total
+
+    def similar_future_patients(self, obs):
+        past = np.array(self.seen_markers[-200:])
+        diff = np.abs(obs.markers[:, None, :] - past[None])
+        near = np.exp(-np.nansum(diff, 2) / self.a.similarity_scale).mean(1)
+        return near * len(self.pt) / max(self.months, 1) * self.a.planning_months
+
+    def rank(self, obs, options=None, current=None, lam=None):
+        """Rank options (default: nothing, or any one drug) for every living patient."""
+        lam = self.a.lam if lam is None else lam
+        K = self.pub.max_drugs_at_once
+        if options is None:
+            options = np.full((len(obs.drugs) + 1, K), -1)
+            options[1:, 0] = obs.drugs
+        drift, sd, tox, info = self.predict(obs, options)
+        benefit = self._survival(obs, drift, sd, tox)
+        bonus = lam * info * self.similar_future_patients(obs)[:, None]
+        score = benefit + bonus
+        if current is not None:
+            same = (np.sort(options, 1)[None] == np.sort(current, 1)[:, None]).all(2)
+            score = score - self.a.switch_cost * ~same
+        return Ranking(options, np.argsort(-score, 1, kind="stable"), score, benefit, bonus, drift, sd, tox)
+
+    def decided(self, obs, drugs):
+        """Record what patients actually got (not necessarily what was recommended)."""
+        rows = np.array([self.pt[i] for i in obs.ids], int)
+        xm = self._centered(obs.markers)
+        tau = np.zeros(len(rows))
+        XT = np.c_[np.ones(len(rows)), xm]
+        for k in range(drugs.shape[1]):
+            on = np.flatnonzero(drugs[:, k] >= 0)
+            cols = drugs[on, k][:, None] * (self.M + 1) + np.arange(self.M + 1)
+            tau[on] += -np.log1p(-np.clip((XT[on] * self.toxm.mean[cols]).sum(1), 0, 0.95))
+        self.last, self.ids_last = (rows, xm, np.array(drugs), tau), obs.ids.copy()
+
+    # ------------------------------------------------------------------ what it believes
+    def marker_effects(self):
+        """Posterior mean and sd of each marker's effect on load, drugs x markers."""
+        c = self.S + np.arange(self.D)[:, None] * self.B + 1 + np.arange(self.M)
+        return self.load.mean[c], np.sqrt(np.diag(self.load.cov))[c]

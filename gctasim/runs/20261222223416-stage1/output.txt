@@ -1,0 +1,6 @@
+                            median  mean36  mean36_early  mean36_late  escapes_per_patient  alive12  alive36  alive60
+regime                                                                                                               
+No treatment                    13   13.00         13.09        12.93                 0.00     0.51     0.00     0.00
+Usual care                      16   16.18         16.32        16.04                 0.00     0.62     0.03     0.00
+Oracle, one drug at a time      25   23.44         22.13        24.77                 3.13     0.74     0.39     0.27
+Oracle                          33   25.15         24.04        26.27                 4.63     0.76     0.47     0.33

@@ -64,5 +64,6 @@
  ],
  "commit": "61e9ac9191805fb6c2d1a4d40ceacae43e58abbe",
  "uncommitted_code": false,
- "finished": false
+ "finished": true,
+ "seconds": 247
 }
