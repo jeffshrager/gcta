@@ -1,0 +1,146 @@
+{
+ "name": "stage6",
+ "params": {
+  "arrival_months": 120,
+  "followup_months": 60,
+  "patients_per_month": 8.0,
+  "window": 36,
+  "n_markers": 12,
+  "n_assayable_at_start": 8,
+  "marker_prev_low": 0.1,
+  "marker_prev_high": 0.5,
+  "max_founder_clones": 4,
+  "clone_slots": 8,
+  "clone_flip_p": 0.12,
+  "load_sd": 0.4,
+  "growth_mean": 0.15,
+  "growth_sd": 0.35,
+  "cure_log_size": -7.0,
+  "frailty_sd": 0.5,
+  "n_standard_drugs": 3,
+  "n_new_drugs_at_start": 5,
+  "new_drugs_per_month": 0.25,
+  "p_good": 0.15,
+  "p_harmful": 0.2,
+  "p_claim_right": 0.7,
+  "good_effect": 0.32,
+  "mediocre_effect": 0.06,
+  "effect_sd": 0.25,
+  "standard_effect": 0.09,
+  "standard_tolerance": 0.08,
+  "tox_mean": 0.12,
+  "tox_harmful": 0.6,
+  "tox_marker_extra": 0.3,
+  "tox_lasting": 0.1,
+  "resist_low": 0.01,
+  "resist_high": 0.2,
+  "escape_fraction": 0.02,
+  "first_month_effect": 0.5,
+  "max_drugs_at_once": 2,
+  "hazard_a": -4.5,
+  "hazard_b": 1.3,
+  "hazard_tox": 0.05,
+  "load_noise": 0.2,
+  "load_floor": -3.0,
+  "ps_noise": 5.0,
+  "marker_detect_fraction": 0.1,
+  "marker_retest_months": 3,
+  "new_assays_per_month": 0.03333333333333333,
+  "progression_rise": 0.5
+ },
+ "seeds": [
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215
+ ],
+ "settings": {
+  "regimes": [
+   "Usual care",
+   "Trials, progression",
+   "Trials, survival",
+   "Adaptive trials",
+   "GCTA, equal access",
+   "GCTA",
+   "GCTA + safety stop",
+   "GCTA + death watch",
+   "GCTA + both"
+  ],
+  "worlds": {
+   "Default": [
+    {
+     "p_mirage": 0.0,
+     "mirage_rate": 0.35,
+     "either_or": false
+    },
+    {}
+   ],
+   "Mirages: 20%": [
+    {
+     "p_mirage": 0.2,
+     "mirage_rate": 0.35,
+     "either_or": false
+    },
+    {}
+   ],
+   "Mirages: 40%": [
+    {
+     "p_mirage": 0.4,
+     "mirage_rate": 0.35,
+     "either_or": false
+    },
+    {}
+   ],
+   "Either-or drugs": [
+    {
+     "p_mirage": 0.0,
+     "mirage_rate": 0.35,
+     "either_or": true
+    },
+    {}
+   ],
+   "Bad data for GCTA": [
+    {
+     "p_mirage": 0.0,
+     "mirage_rate": 0.35,
+     "either_or": false
+    },
+    {
+     "report_missing": 0.4,
+     "report_lag": 3
+    }
+   ],
+   "All at once": [
+    {
+     "p_mirage": 0.4,
+     "mirage_rate": 0.35,
+     "either_or": true
+    },
+    {
+     "report_missing": 0.4,
+     "report_lag": 3
+    }
+   ]
+  }
+ },
+ "command": [
+  "stage6.py",
+  "16"
+ ],
+ "commit": "675e62b801ee6633de67d06f6e3b562b02a87ab1",
+ "uncommitted_code": false,
+ "finished": true,
+ "seconds": 1096
+}

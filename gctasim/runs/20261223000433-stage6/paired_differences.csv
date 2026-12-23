@@ -1,0 +1,193 @@
+condition,regime,versus,gain,plus_minus,histories_better
+Default,"GCTA, equal access","Trials, progression",1.9245484918417932,0.5714826164861313,1.0
+Default,GCTA,"Trials, progression",2.9202244446025007,0.6379819156849731,1.0
+Default,GCTA + safety stop,"Trials, progression",3.0372128188924177,0.6108986521449112,1.0
+Default,GCTA + death watch,"Trials, progression",2.388214009807048,0.6662354219828218,1.0
+Default,GCTA + both,"Trials, progression",2.5907593516665415,0.6995639374462428,1.0
+Mirages: 20%,"GCTA, equal access","Trials, progression",-0.20624322067115164,0.504520983310979,0.5
+Mirages: 20%,GCTA,"Trials, progression",-0.6189881075356835,0.46126549041788883,0.25
+Mirages: 20%,GCTA + safety stop,"Trials, progression",-0.4926915650739414,0.4626328072837856,0.25
+Mirages: 20%,GCTA + death watch,"Trials, progression",1.139350305423886,0.9391727117364485,0.625
+Mirages: 20%,GCTA + both,"Trials, progression",1.3247912155702315,0.8658818948851471,0.625
+Mirages: 40%,"GCTA, equal access","Trials, progression",-0.02802712849941047,0.3774052175062867,0.5
+Mirages: 40%,GCTA,"Trials, progression",-0.45021977295076565,0.4845770293945663,0.1875
+Mirages: 40%,GCTA + safety stop,"Trials, progression",-0.4808720595044892,0.45080295624791367,0.1875
+Mirages: 40%,GCTA + death watch,"Trials, progression",0.9554125642619654,0.6250518026300211,0.8125
+Mirages: 40%,GCTA + both,"Trials, progression",0.7703447100983616,0.6072833989611498,0.75
+Either-or drugs,"GCTA, equal access","Trials, progression",1.5533589735102051,0.6056446070498674,0.9375
+Either-or drugs,GCTA,"Trials, progression",2.448860225071895,0.540208167348052,1.0
+Either-or drugs,GCTA + safety stop,"Trials, progression",2.4183034445291955,0.5476804597043019,1.0
+Either-or drugs,GCTA + death watch,"Trials, progression",1.9834365339111268,0.5975978155688377,1.0
+Either-or drugs,GCTA + both,"Trials, progression",2.060424861904386,0.5281487285324569,1.0
+Bad data for GCTA,"GCTA, equal access","Trials, progression",1.5173522827255395,0.4884097315955607,0.9375
+Bad data for GCTA,GCTA,"Trials, progression",2.3668582654356864,0.583603970705666,1.0
+Bad data for GCTA,GCTA + safety stop,"Trials, progression",2.477848818109379,0.5986112237177745,1.0
+Bad data for GCTA,GCTA + death watch,"Trials, progression",1.9607084347779082,0.5748483301148896,0.9375
+Bad data for GCTA,GCTA + both,"Trials, progression",1.9545892319271791,0.6057899148458376,1.0
+All at once,"GCTA, equal access","Trials, progression",-0.21784180189034075,0.5130800698837648,0.5
+All at once,GCTA,"Trials, progression",-0.6997312663346057,0.42685857355002677,0.125
+All at once,GCTA + safety stop,"Trials, progression",-0.6696969155401344,0.43435093660216456,0.25
+All at once,GCTA + death watch,"Trials, progression",0.10207821219226298,0.5850910090235591,0.625
+All at once,GCTA + both,"Trials, progression",0.32911048996798,0.6876778987466701,0.5625
+Default,Usual care,"Trials, progression",-0.9747087664042333,0.5492789714932652,0.3125
+Default,"Trials, survival","Trials, progression",-0.30431083381322466,0.19731145848221796,0.1875
+Default,Adaptive trials,"Trials, progression",0.5527862370866612,0.14224267007530733,1.0
+Mirages: 20%,Usual care,"Trials, progression",-0.2528311614293062,0.6998443535694304,0.4375
+Mirages: 20%,"Trials, survival","Trials, progression",0.24379787787557572,0.40055683251577984,0.625
+Mirages: 20%,Adaptive trials,"Trials, progression",0.23936580975626598,0.34774994355286565,0.625
+Mirages: 40%,Usual care,"Trials, progression",0.27837193085579626,0.7132994426065836,0.6875
+Mirages: 40%,"Trials, survival","Trials, progression",0.6994673315368631,0.4310476222750709,0.875
+Mirages: 40%,Adaptive trials,"Trials, progression",0.17868471688588683,0.3110914096624128,0.5625
+Either-or drugs,Usual care,"Trials, progression",-0.7863218861314004,0.4677766556175487,0.375
+Either-or drugs,"Trials, survival","Trials, progression",-0.19334865331023976,0.28577499950391755,0.3125
+Either-or drugs,Adaptive trials,"Trials, progression",0.7585149238829821,0.19325186039805886,1.0
+All at once,Usual care,"Trials, progression",0.11579908784711512,0.636650804383861,0.625
+All at once,"Trials, survival","Trials, progression",0.37206633041601034,0.5694919107435709,0.75
+All at once,Adaptive trials,"Trials, progression",0.23712007408360358,0.3235649497609137,0.4375
+Bad data for GCTA,Usual care,"Trials, progression",-0.9747087664042333,0.5492789714932652,0.3125
+Bad data for GCTA,"Trials, survival","Trials, progression",-0.30431083381322466,0.19731145848221796,0.1875
+Bad data for GCTA,Adaptive trials,"Trials, progression",0.5527862370866612,0.14224267007530733,1.0
+Default,"GCTA, equal access","Trials, survival",2.228859325655018,0.6175404362019827,1.0
+Default,GCTA,"Trials, survival",3.2245352784157255,0.6929208064993196,1.0
+Default,GCTA + safety stop,"Trials, survival",3.3415236527056424,0.6705325489442114,1.0
+Default,GCTA + death watch,"Trials, survival",2.6925248436202724,0.7357527728814027,1.0
+Default,GCTA + both,"Trials, survival",2.8950701854797662,0.7720892434214617,1.0
+Mirages: 20%,"GCTA, equal access","Trials, survival",-0.45004109854672736,0.5088705103375928,0.1875
+Mirages: 20%,GCTA,"Trials, survival",-0.8627859854112592,0.6599512345070998,0.1875
+Mirages: 20%,GCTA + safety stop,"Trials, survival",-0.7364894429495171,0.6459442740685671,0.25
+Mirages: 20%,GCTA + death watch,"Trials, survival",0.8955524275483103,0.9432021276198984,0.6875
+Mirages: 20%,GCTA + both,"Trials, survival",1.0809933376946557,0.9382598131111385,0.6875
+Mirages: 40%,"GCTA, equal access","Trials, survival",-0.7274944600362736,0.2995594023701279,0.125
+Mirages: 40%,GCTA,"Trials, survival",-1.149687104487629,0.564949691051968,0.125
+Mirages: 40%,GCTA + safety stop,"Trials, survival",-1.1803393910413522,0.5098693040896982,0.0625
+Mirages: 40%,GCTA + death watch,"Trials, survival",0.2559452327251023,0.6759886476984845,0.5625
+Mirages: 40%,GCTA + both,"Trials, survival",0.07087737856149845,0.6383521177317449,0.5
+Either-or drugs,"GCTA, equal access","Trials, survival",1.746707626820445,0.5584556865706383,0.9375
+Either-or drugs,GCTA,"Trials, survival",2.642208878382135,0.5682401811274232,1.0
+Either-or drugs,GCTA + safety stop,"Trials, survival",2.611652097839435,0.5597081576816183,1.0
+Either-or drugs,GCTA + death watch,"Trials, survival",2.1767851872213666,0.5961193632515005,1.0
+Either-or drugs,GCTA + both,"Trials, survival",2.253773515214626,0.5625109312888663,1.0
+Bad data for GCTA,"GCTA, equal access","Trials, survival",1.821663116538764,0.4959264811781892,1.0
+Bad data for GCTA,GCTA,"Trials, survival",2.671169099248911,0.6525319932288021,1.0
+Bad data for GCTA,GCTA + safety stop,"Trials, survival",2.782159651922604,0.6664728022027412,1.0
+Bad data for GCTA,GCTA + death watch,"Trials, survival",2.2650192685911326,0.6588102049359479,1.0
+Bad data for GCTA,GCTA + both,"Trials, survival",2.258900065740404,0.6801824859050412,1.0
+All at once,"GCTA, equal access","Trials, survival",-0.5899081323063511,0.5163797052741348,0.1875
+All at once,GCTA,"Trials, survival",-1.0717975967506161,0.44992053780716074,0.125
+All at once,GCTA + safety stop,"Trials, survival",-1.0417632459561448,0.41742908566645975,0.0625
+All at once,GCTA + death watch,"Trials, survival",-0.26998811822374735,0.5447855824100071,0.25
+All at once,GCTA + both,"Trials, survival",-0.04295584044803036,0.6859929662550457,0.25
+Default,Usual care,"Trials, survival",-0.6703979325910087,0.4183072949766113,0.25
+Default,"Trials, progression","Trials, survival",0.30431083381322466,0.19731145848221796,0.8125
+Default,Adaptive trials,"Trials, survival",0.8570970708998858,0.27322722196945787,1.0
+Mirages: 20%,Usual care,"Trials, survival",-0.4966290393048819,0.40501340349200055,0.3125
+Mirages: 20%,"Trials, progression","Trials, survival",-0.24379787787557572,0.40055683251577984,0.375
+Mirages: 20%,Adaptive trials,"Trials, survival",-0.00443206811930974,0.5986789967404009,0.5
+Mirages: 40%,Usual care,"Trials, survival",-0.4210954006810669,0.40911177293919443,0.375
+Mirages: 40%,"Trials, progression","Trials, survival",-0.6994673315368631,0.4310476222750709,0.125
+Mirages: 40%,Adaptive trials,"Trials, survival",-0.5207826146509763,0.5404182367917159,0.25
+Either-or drugs,Usual care,"Trials, survival",-0.5929732328211607,0.35434853506788666,0.3125
+Either-or drugs,"Trials, progression","Trials, survival",0.19334865331023976,0.28577499950391755,0.6875
+Either-or drugs,Adaptive trials,"Trials, survival",0.9518635771932219,0.2941877697985926,1.0
+All at once,Usual care,"Trials, survival",-0.2562672425688952,0.30995641222454795,0.375
+All at once,"Trials, progression","Trials, survival",-0.37206633041601034,0.5694919107435709,0.25
+All at once,Adaptive trials,"Trials, survival",-0.13494625633240676,0.7840108228607058,0.3125
+Bad data for GCTA,Usual care,"Trials, survival",-0.6703979325910087,0.4183072949766113,0.25
+Bad data for GCTA,"Trials, progression","Trials, survival",0.30431083381322466,0.19731145848221796,0.8125
+Bad data for GCTA,Adaptive trials,"Trials, survival",0.8570970708998858,0.27322722196945787,1.0
+Default,"GCTA, equal access",Adaptive trials,1.371762254755132,0.5409851215226716,0.875
+Default,GCTA,Adaptive trials,2.367438207515839,0.5915521489785998,1.0
+Default,GCTA + safety stop,Adaptive trials,2.4844265818057565,0.5643221541451241,1.0
+Default,GCTA + death watch,Adaptive trials,1.8354277727203867,0.6324772948914675,0.9375
+Default,GCTA + both,Adaptive trials,2.0379731145798807,0.6602956981946486,1.0
+Mirages: 20%,"GCTA, equal access",Adaptive trials,-0.4456090304274176,0.6169551173086808,0.4375
+Mirages: 20%,GCTA,Adaptive trials,-0.8583539172919494,0.5995595492478022,0.25
+Mirages: 20%,GCTA + safety stop,Adaptive trials,-0.7320573748302074,0.5817500229648813,0.25
+Mirages: 20%,GCTA + death watch,Adaptive trials,0.8999844956676201,1.020353072397574,0.5
+Mirages: 20%,GCTA + both,Adaptive trials,1.0854254058139654,0.96018522696186,0.5625
+Mirages: 40%,"GCTA, equal access",Adaptive trials,-0.2067118453852973,0.496969405241502,0.375
+Mirages: 40%,GCTA,Adaptive trials,-0.6289044898366525,0.5942230941586318,0.25
+Mirages: 40%,GCTA + safety stop,Adaptive trials,-0.659556776390376,0.5740849866154809,0.25
+Mirages: 40%,GCTA + death watch,Adaptive trials,0.7767278473760786,0.6570080382811777,0.75
+Mirages: 40%,GCTA + both,Adaptive trials,0.5916599932124748,0.6268457832027662,0.6875
+Either-or drugs,"GCTA, equal access",Adaptive trials,0.794844049627223,0.575185775201924,0.6875
+Either-or drugs,GCTA,Adaptive trials,1.6903453011889134,0.4534552042623391,1.0
+Either-or drugs,GCTA + safety stop,Adaptive trials,1.6597885206462135,0.4634078733441451,1.0
+Either-or drugs,GCTA + death watch,Adaptive trials,1.2249216100281446,0.5313748596267609,0.875
+Either-or drugs,GCTA + both,Adaptive trials,1.3019099380214039,0.4598989915567716,0.9375
+Bad data for GCTA,"GCTA, equal access",Adaptive trials,0.9645660456388783,0.44396778314525837,0.8125
+Bad data for GCTA,GCTA,Adaptive trials,1.8140720283490248,0.5307815161414761,1.0
+Bad data for GCTA,GCTA + safety stop,Adaptive trials,1.925062581022718,0.5421837779238458,1.0
+Bad data for GCTA,GCTA + death watch,Adaptive trials,1.4079221976912468,0.5188608420359344,0.875
+Bad data for GCTA,GCTA + both,Adaptive trials,1.401802994840518,0.5337642529596567,0.9375
+All at once,"GCTA, equal access",Adaptive trials,-0.45496187597394433,0.7588984518544216,0.5
+All at once,GCTA,Adaptive trials,-0.9368513404182093,0.7014834039736045,0.125
+All at once,GCTA + safety stop,Adaptive trials,-0.906816989623738,0.704725888986408,0.1875
+All at once,GCTA + death watch,Adaptive trials,-0.1350418618913406,0.799737077647217,0.5
+All at once,GCTA + both,Adaptive trials,0.0919904158843764,0.8949916607095308,0.625
+Default,Usual care,Adaptive trials,-1.5274950034908945,0.6092520898529823,0.0625
+Default,"Trials, progression",Adaptive trials,-0.5527862370866612,0.14224267007530733,0.0
+Default,"Trials, survival",Adaptive trials,-0.8570970708998858,0.27322722196945787,0.0
+Mirages: 20%,Usual care,Adaptive trials,-0.49219697118557215,0.8315601900338497,0.4375
+Mirages: 20%,"Trials, progression",Adaptive trials,-0.23936580975626598,0.34774994355286565,0.375
+Mirages: 20%,"Trials, survival",Adaptive trials,0.00443206811930974,0.5986789967404009,0.5
+Mirages: 40%,Usual care,Adaptive trials,0.09968721396990943,0.7817647770100492,0.625
+Mirages: 40%,"Trials, progression",Adaptive trials,-0.17868471688588683,0.3110914096624128,0.4375
+Mirages: 40%,"Trials, survival",Adaptive trials,0.5207826146509763,0.5404182367917159,0.75
+Either-or drugs,Usual care,Adaptive trials,-1.5448368100143826,0.5194944787788907,0.0625
+Either-or drugs,"Trials, progression",Adaptive trials,-0.7585149238829821,0.19325186039805886,0.0
+Either-or drugs,"Trials, survival",Adaptive trials,-0.9518635771932219,0.2941877697985926,0.0
+All at once,Usual care,Adaptive trials,-0.12132098623648846,0.8905871371801798,0.625
+All at once,"Trials, progression",Adaptive trials,-0.23712007408360358,0.3235649497609137,0.5625
+All at once,"Trials, survival",Adaptive trials,0.13494625633240676,0.7840108228607058,0.6875
+Bad data for GCTA,Usual care,Adaptive trials,-1.5274950034908945,0.6092520898529823,0.0625
+Bad data for GCTA,"Trials, progression",Adaptive trials,-0.5527862370866612,0.14224267007530733,0.0
+Bad data for GCTA,"Trials, survival",Adaptive trials,-0.8570970708998858,0.27322722196945787,0.0
+Default,"GCTA, equal access",GCTA,-0.9956759527607073,0.4731786493465035,0.1875
+Default,GCTA + safety stop,GCTA,0.11698837428991715,0.0779376785506788,0.8125
+Default,GCTA + death watch,GCTA,-0.5320104347954527,0.22558687832662339,0.125
+Default,GCTA + both,GCTA,-0.3294650929359588,0.23146485285504467,0.1875
+Mirages: 20%,"GCTA, equal access",GCTA,0.4127448868645318,0.47114395649087765,0.8125
+Mirages: 20%,GCTA + safety stop,GCTA,0.12629654246174205,0.1566318359658592,0.625
+Mirages: 20%,GCTA + death watch,GCTA,1.7583384129595696,0.9293596220419881,0.8125
+Mirages: 20%,GCTA + both,GCTA,1.943779323105915,0.8596400454617785,1.0
+Mirages: 40%,"GCTA, equal access",GCTA,0.4221926444513552,0.4797509071979173,0.8125
+Mirages: 40%,GCTA + safety stop,GCTA,-0.03065228655372354,0.09760471188219051,0.625
+Mirages: 40%,GCTA + death watch,GCTA,1.405632337212731,0.5979333933950723,0.9375
+Mirages: 40%,GCTA + both,GCTA,1.2205644830491273,0.5003053513741607,0.9375
+Either-or drugs,"GCTA, equal access",GCTA,-0.8955012515616902,0.4717269569382436,0.1875
+Either-or drugs,GCTA + safety stop,GCTA,-0.030556780542699835,0.1255555019983124,0.6875
+Either-or drugs,GCTA + death watch,GCTA,-0.46542369116076854,0.18573355177534287,0.0
+Either-or drugs,GCTA + both,GCTA,-0.3884353631675094,0.21099323994299565,0.0625
+Bad data for GCTA,"GCTA, equal access",GCTA,-0.8495059827101468,0.40001501691378233,0.125
+Bad data for GCTA,GCTA + safety stop,GCTA,0.11099055267369295,0.08198368108679621,0.6875
+Bad data for GCTA,GCTA + death watch,GCTA,-0.4061498306577782,0.13653392725722963,0.0
+Bad data for GCTA,GCTA + both,GCTA,-0.4122690335085071,0.23257110356911045,0.125
+All at once,"GCTA, equal access",GCTA,0.48188946444426495,0.3132491287663049,0.9375
+All at once,GCTA + safety stop,GCTA,0.030034350794471254,0.08530595564962509,0.5
+All at once,GCTA + death watch,GCTA,0.8018094785268687,0.320949596002149,0.9375
+All at once,GCTA + both,GCTA,1.0288417563025858,0.4079912306281678,1.0
+Default,Usual care,GCTA,-3.894933211006734,0.9826148095632334,0.0
+Default,"Trials, progression",GCTA,-2.9202244446025007,0.6379819156849731,0.0
+Default,"Trials, survival",GCTA,-3.2245352784157255,0.6929208064993196,0.0
+Default,Adaptive trials,GCTA,-2.367438207515839,0.5915521489785998,0.0
+Mirages: 20%,Usual care,GCTA,0.3661569461063773,0.9774347955453284,0.75
+Mirages: 20%,"Trials, progression",GCTA,0.6189881075356835,0.46126549041788883,0.75
+Mirages: 20%,"Trials, survival",GCTA,0.8627859854112592,0.6599512345070998,0.8125
+Mirages: 20%,Adaptive trials,GCTA,0.8583539172919494,0.5995595492478022,0.75
+Mirages: 40%,Usual care,GCTA,0.7285917038065619,0.8363655961604272,0.8125
+Mirages: 40%,"Trials, progression",GCTA,0.45021977295076565,0.4845770293945663,0.8125
+Mirages: 40%,"Trials, survival",GCTA,1.149687104487629,0.564949691051968,0.875
+Mirages: 40%,Adaptive trials,GCTA,0.6289044898366525,0.5942230941586318,0.75
+Either-or drugs,Usual care,GCTA,-3.2351821112032955,0.6865978723549435,0.0
+Either-or drugs,"Trials, progression",GCTA,-2.448860225071895,0.540208167348052,0.0
+Either-or drugs,"Trials, survival",GCTA,-2.642208878382135,0.5682401811274232,0.0
+Either-or drugs,Adaptive trials,GCTA,-1.6903453011889134,0.4534552042623391,0.0
+All at once,Usual care,GCTA,0.8155303541817208,0.4777429383332885,0.875
+All at once,"Trials, progression",GCTA,0.6997312663346057,0.42685857355002677,0.875
+All at once,"Trials, survival",GCTA,1.0717975967506161,0.44992053780716074,0.875
+All at once,Adaptive trials,GCTA,0.9368513404182093,0.7014834039736045,0.875
+Bad data for GCTA,Usual care,GCTA,-3.3415670318399195,0.9355092188332762,0.0
+Bad data for GCTA,"Trials, progression",GCTA,-2.3668582654356864,0.583603970705666,0.0
+Bad data for GCTA,"Trials, survival",GCTA,-2.671169099248911,0.6525319932288021,0.0
+Bad data for GCTA,Adaptive trials,GCTA,-1.8140720283490248,0.5307815161414761,0.0

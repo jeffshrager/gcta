@@ -1,1 +1,24 @@
-\textcolor{red}{[Pending: hostile-world results.]}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Mean months lived (of 36) in hostile worlds, 16 histories. Bad data affect GCTA only.}\label{tab:hostile}
+\tab{hostile}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{hostile}
+\caption{Months of life gained by GCTA over each kind of trial in hostile worlds, 16 histories. Bars are 95\% intervals.}\label{fig:hostile}
+\end{figure}
+
+Here GCTA lost (Table~\ref{tab:hostile}, Figure~\ref{fig:hostile}).
+
+\paragraph{Misleading scans defeat it.} With 20\% of the drugs that are not good acting as mirages, full GCTA did worse than randomized trials with a survival endpoint by $0.9 \pm 0.7$ months, and with 40\% by $1.1 \pm 0.6$. It did no better than usual care, and its estimates were
+lower ($-0.4 \pm 1.0$ and $-0.7 \pm 0.8$ months). With every problem at once it did worse than usual care, by $0.8 \pm 0.5$ months. The reason is plain. An algorithm that acts at once on what scans show will move patients at once onto drugs that fool scans: each mirage was given to 163 patients in the 20\% world. The same responsiveness that helps GCTA when scans are honest hurts it here.
+
+Trials that relied on scans were fooled too. Randomized trials with a progression endpoint approved 61 of the 84 mirages they tested in these two worlds, and adaptive trials 86 of 87. Trials with a survival endpoint approved 3 of 87. What protects patients in these worlds is therefore the endpoint, not randomization alone.
+
+\paragraph{Wrong models and poor data matter less.} Either-or drugs, which the ADA cannot represent, and data that were late and often missing each cost full GCTA about 0.6 months. It still beat every kind of trial, by 1.7 to 2.7 months.
+
+\paragraph{Watching deaths repairs most of the damage.} With the death watch, GCTA gained $1.8 \pm 0.9$ and $1.4 \pm 0.6$ months over full GCTA in the two mirage worlds. That put it slightly ahead of survival-endpoint trials with 20\% mirages ($+0.9 \pm 0.9$) and level with them with 40\% ($+0.3 \pm 0.7$)
+and with everything wrong at once ($-0.3 \pm 0.5$). It was not free. Where scans were honest it cost $0.5 \pm 0.2$ months, since good drugs are sometimes blamed for deaths that happened by chance.
+
+\paragraph{The safety stop protects, but does not lengthen life on average.} It cut the number of patients given each harmful drug from 24 to 16 in the default world, but changed mean survival by no more than 0.1 months in any world.
