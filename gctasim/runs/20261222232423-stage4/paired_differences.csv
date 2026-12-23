@@ -1,0 +1,21 @@
+regime,versus,gain,plus_minus
+"GCTA, equal access",Randomized trials,1.5654884895874102,0.5840155635558525
+"GCTA, equal access",Adaptive trials,0.9304700258347924,0.6380181979520576
+"GCTA, equal access",GCTA 2: re-decide monthly,-0.6669855275828299,0.7897336664927058
+GCTA 2: re-decide monthly,Randomized trials,2.23247401717024,0.7769336180031036
+GCTA 2: re-decide monthly,Adaptive trials,1.5974555534176225,0.7907841774589189
+GCTA 3: + information gain,Randomized trials,1.8720510789516787,0.7622388867048502
+GCTA 3: + information gain,Adaptive trials,1.237032615199061,0.8300311891251143
+GCTA 3: + information gain,GCTA 2: re-decide monthly,-0.3604229382185615,0.18875861877988478
+GCTA 4: + randomize close calls,Randomized trials,1.7412299919924201,0.7519571284581845
+GCTA 4: + randomize close calls,Adaptive trials,1.1062115282398024,0.8010297321476902
+GCTA 4: + randomize close calls,GCTA 2: re-decide monthly,-0.49124402517782,0.1151302856834332
+GCTA 5: + surprise,Randomized trials,1.9222799619330744,0.757438358015811
+GCTA 5: + surprise,Adaptive trials,1.2872614981804564,0.7915235282318412
+GCTA 5: + surprise,GCTA 2: re-decide monthly,-0.31019405523716587,0.12831661111586523
+GCTA 6: + circle C,Randomized trials,2.42507958746683,0.8199257585370725
+GCTA 6: + circle C,Adaptive trials,1.7900611237142123,0.6951116280615757
+GCTA 6: + circle C,GCTA 2: re-decide monthly,0.19260557029658987,0.538115664134439
+GCTA 2 + surprise + circle C,Randomized trials,2.8700540734564983,0.7091761488581022
+GCTA 2 + surprise + circle C,Adaptive trials,2.235035609703881,0.562696411409454
+GCTA 2 + surprise + circle C,GCTA 2: re-decide monthly,0.6375800562862584,0.643469808631494

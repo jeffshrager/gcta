@@ -1,0 +1,26 @@
+                                       mean36  good_found  diagnosed_to_find  patients_per_dud  overrides
+regime                          hunch                                                                    
+Randomized trials               0.0     15.20         2.3             298.74             29.13       0.16
+GCTA 2: re-decide monthly       0.0     17.68         3.5             204.76             42.31       0.32
+GCTA 3: + information gain      0.0     17.52         3.6              57.65             74.34       0.45
+GCTA 4: + randomize close calls 0.0     17.44         3.6              87.08             75.90       0.44
+Randomized trials               0.5     15.22         2.6             355.10             25.59       0.23
+GCTA 2: re-decide monthly       0.5     17.46         3.4             150.93             42.14       0.79
+GCTA 3: + information gain      0.5     17.10         3.5              89.07             66.89       0.97
+GCTA 4: + randomize close calls 0.5     16.97         3.5             104.66             68.56       0.96
+Randomized trials               1.0     15.17         2.3             310.79             23.61       0.33
+GCTA 2: re-decide monthly       1.0     16.70         3.4             145.49             37.01       1.31
+GCTA 3: + information gain      1.0     16.40         3.6             102.03             60.14       1.47
+GCTA 4: + randomize close calls 1.0     16.38         3.4              75.37             61.36       1.45
+
+Months gained over randomized trials (95% interval)
+                         regime  hunch  gain  plus_minus
+      GCTA 2: re-decide monthly    0.0  2.48        0.62
+     GCTA 3: + information gain    0.0  2.33        0.67
+GCTA 4: + randomize close calls    0.0  2.24        0.74
+      GCTA 2: re-decide monthly    0.5  2.23        0.78
+     GCTA 3: + information gain    0.5  1.87        0.76
+GCTA 4: + randomize close calls    0.5  1.74        0.75
+      GCTA 2: re-decide monthly    1.0  1.53        0.44
+     GCTA 3: + information gain    1.0  1.23        0.59
+GCTA 4: + randomize close calls    1.0  1.21        0.54
