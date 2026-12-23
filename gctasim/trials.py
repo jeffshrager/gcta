@@ -310,3 +310,49 @@ class WatchedRCT(AdaptiveTrial):
     can be measured. The model has no say."""
     name = RCT.name
     assign, verdict = RCT.assign, RCT.verdict
+
+
+class SharedControl:
+    """A control patient on the platform, who counts in every comparison they were eligible for."""
+    phase = 2
+
+    def __init__(self, trials, pid, month):
+        self.trials, self.arm = trials, {pid: 0}
+        for tr in trials:
+            tr.arm[pid], tr.began[pid] = 0, month
+
+    def end(self, pid, month, event):
+        for tr in self.trials:
+            tr.end(pid, month, event)
+
+
+class PlatformTrial(WatchedRCT):
+    """One standing trial with a shared control group. A patient is randomized among control and
+    every open drug they are eligible for. With k drugs, control gets sqrt(k) shares to each
+    drug's one, since it serves k comparisons. Each drug is compared only with controls who could
+    have been given it at the time. Six drugs, of any phase, can be under test at once, against four
+    in separate trials: sharing the controls keeps the number of arms about the same."""
+    name = "Platform trials"
+
+    def __init__(self, settings=None):
+        super().__init__(replace(settings or TrialSettings(), max_running=5))
+
+    def enroll(self, n, pid, st, mk, obs):
+        if self.people and self.people.refuses_trials(pid):
+            return None
+        fit = [tr for tr in self.trials if self.matches(tr, pid, st, mk)]
+        first = [tr for tr in fit if tr.phase == 1 and len(tr.arm) < self.t.phase1_n]
+        later = [tr for tr in fit if tr.phase == 2 and len(tr.arm) < self.t.max_n]
+        if not first and later:
+            k = len(later)
+            pick = int(self.rng.random() * (k + np.sqrt(k)))
+            if pick >= k:
+                st["trial"] = SharedControl(later, pid, obs.month)
+                return self.care(st, mk, obs)
+            first = [later[pick]]
+        if not first:
+            return None
+        tr = first[0]
+        tr.arm[pid], tr.began[pid] = 1, obs.month
+        st["trial"] = tr
+        return tr.drug

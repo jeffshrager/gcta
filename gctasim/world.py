@@ -227,6 +227,10 @@ class World:
                                                   + p.hazard_tox * (tox + self.damage[i]))
         self.damage[i] += p.tox_lasting * tox
         fooled = ((s.drug_kind[drugs] == "mirage") & (drugs >= 0)).any(1)
+        if s.twists.mirage_targeted:
+            main = self.markers[i, np.argmax(self.size[i], 1)]
+            hit = np.stack([s.hits(main, drugs[:, k]) for k in range(p.max_drugs_at_once)], 1)
+            fooled = ((s.drug_kind[drugs] == "mirage") & (drugs >= 0) & hit).any(1)
         rate = s.twists.mirage_rate
         self.mask[i] = np.where(fooled, self.mask[i] + rate, np.maximum(self.mask[i] - rate, 0))
         self.tox_event[i] = s.u_tox[i, age] < 1 - np.exp(-tox)

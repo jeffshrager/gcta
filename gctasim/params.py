@@ -10,6 +10,7 @@ class Twists:
     """Ways to make the world hostile to GCTA. All off by default; the locked disease is untouched."""
     p_mirage: float = 0.0       # chance a new drug that is not good is a mirage: scans improve, the tumor does not
     mirage_rate: float = 0.35   # apparent shrinkage per month on a mirage, undone at the same rate afterwards
+    mirage_targeted: bool = False  # mirages fool the scan only if the main clone carries their target
     either_or: bool = False     # drugs work only on clones with exactly ONE of two markers
 
 
