@@ -1,0 +1,32 @@
+regime                Usual care  Randomized trials  Adaptive trials  GCTA, equal access  GCTA, monthly  GCTA, full  GCTA, full, single drugs
+mean36                     14.47              15.34            15.99               17.77          18.51       18.90                     18.91
+early                      14.46              14.74            15.30               16.73          17.24       17.63                     17.61
+late                       14.49              15.93            16.68               18.80          19.77       20.17                     20.20
+harmful_months              0.00               0.23             0.21                0.15           0.50        0.49                      0.48
+move_was_right               NaN               0.45             0.46                0.68           0.45        0.49                      0.49
+biopsies                    0.00               0.00             0.00                0.00           0.00      333.70                    333.40
+switches_per_year           1.69               1.76             1.60                1.57           1.53        1.58                      1.55
+short_courses               0.18               0.20             0.20                0.10           0.08        0.08                      0.08
+bounced_back                0.02               0.02             0.02                0.06           0.04        0.07                      0.06
+patients_per_dud            0.00              24.83            21.93               17.23          43.30       44.11                     42.18
+patients_per_harmful        0.00              10.33             9.72                7.14          22.45       21.15                     21.21
+reach_first_half            0.00               0.12             0.25                0.31           0.48        0.53                      0.50
+reach_second_half           0.00               0.24             0.39                0.45           0.56        0.57                      0.58
+good_drugs                   NaN               4.07             4.07                4.07           4.07        4.07                      4.07
+good_found                   NaN               2.50             2.43                2.90           3.87        4.00                      4.00
+treated_to_find              NaN              21.12            35.52               33.38          40.99       41.66                     39.84
+diagnosed_to_find            NaN             374.49           362.09              192.19         178.64      156.22                    162.11
+found_per_1000               NaN               2.63             2.56                3.05           4.05        4.20                      4.20
+
+                  regime            versus  gain  plus_minus  histories_better
+      GCTA, equal access Randomized trials  2.43        0.34              0.97
+           GCTA, monthly Randomized trials  3.17        0.41              1.00
+              GCTA, full Randomized trials  3.57        0.41              1.00
+GCTA, full, single drugs Randomized trials  3.57        0.40              1.00
+      GCTA, equal access   Adaptive trials  1.78        0.38              0.97
+           GCTA, monthly   Adaptive trials  2.52        0.38              1.00
+              GCTA, full   Adaptive trials  2.91        0.36              1.00
+GCTA, full, single drugs   Adaptive trials  2.92        0.35              1.00
+      GCTA, equal access     GCTA, monthly -0.74        0.23              0.13
+              GCTA, full     GCTA, monthly  0.39        0.20              0.87
+GCTA, full, single drugs     GCTA, monthly  0.40        0.19              0.90

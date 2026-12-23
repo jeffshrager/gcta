@@ -1,0 +1,12 @@
+condition,regime,versus,gain,plus_minus,histories_better
+Default,"GCTA, equal access",Randomized trials,2.430233548216885,0.3444399817720728,0.9666666666666667
+Default,"GCTA, monthly",Randomized trials,3.1740308798276393,0.4129727278422921,1.0
+Default,"GCTA, full",Randomized trials,3.5674311270119405,0.4090565141006071,1.0
+Default,"GCTA, full, single drugs",Randomized trials,3.573990650384879,0.3992700639871136,1.0
+Default,"GCTA, equal access",Adaptive trials,1.7763875700019782,0.384174262714218,0.9666666666666667
+Default,"GCTA, monthly",Adaptive trials,2.5201849016127316,0.3845699248985567,1.0
+Default,"GCTA, full",Adaptive trials,2.913585148797033,0.36091225713581265,1.0
+Default,"GCTA, full, single drugs",Adaptive trials,2.9201446721699713,0.3474677722194217,1.0
+Default,"GCTA, equal access","GCTA, monthly",-0.743797331610754,0.23036189022018635,0.13333333333333333
+Default,"GCTA, full","GCTA, monthly",0.39340024718430117,0.19588287682523936,0.8666666666666667
+Default,"GCTA, full, single drugs","GCTA, monthly",0.39995977055723947,0.18711211882397377,0.9

@@ -1,0 +1,16 @@
+condition,Usual care,Randomized trials,Adaptive trials,"GCTA, equal access","GCTA, full, single drugs"
+Default,,2.625,2.375,3.125,4.0
+Good drugs: 5%,,0.625,0.625,0.75,1.125
+Good drugs: 25%,,3.375,3.5,5.375,7.25
+Harmful drugs: 0%,,2.375,2.375,3.0,4.0
+Harmful drugs: 50%,,3.0,2.875,3.25,4.0
+Scan noise: halved,,2.375,2.375,3.125,4.0
+Scan noise: x2.5,,1.875,1.875,2.875,4.0
+Resistance: rare,,2.375,2.625,3.375,4.0
+Resistance: rapid,,2.75,2.625,3.0,3.875
+Permanent damage: none,,2.75,2.75,3.125,4.0
+Permanent damage: x5,,2.25,2.125,3.0,3.75
+Patients: 3 a month,,1.875,2.0,2.875,3.875
+Patients: 16 a month,,3.5,3.375,3.0,4.0
+"Trials: small, for big effects",,2.75,2.75,3.125,4.0
+"Trials: large, for small effects",,2.5,2.375,3.125,4.0

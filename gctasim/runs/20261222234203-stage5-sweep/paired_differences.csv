@@ -1,0 +1,181 @@
+condition,regime,versus,gain,plus_minus,histories_better
+Patients: 16 a month,"GCTA, equal access",Randomized trials,1.6866372999336503,1.1860320959606536,0.875
+Patients: 16 a month,"GCTA, full, single drugs",Randomized trials,3.2907356545102973,0.7443102614588778,1.0
+Patients: 16 a month,Usual care,Randomized trials,-1.9693891776559658,0.8893151600559579,0.0
+Patients: 16 a month,Adaptive trials,Randomized trials,0.349911626005575,0.4614197214220138,0.75
+Default,"GCTA, equal access",Randomized trials,2.0821493552878865,1.0527711793575227,0.875
+Default,"GCTA, full, single drugs",Randomized trials,3.736365053322003,0.769941540068418,1.0
+Good drugs: 5%,"GCTA, equal access",Randomized trials,0.9673345324750149,1.0994545652274894,0.875
+Good drugs: 5%,"GCTA, full, single drugs",Randomized trials,1.7212243932673064,1.005729962154902,1.0
+Good drugs: 25%,"GCTA, equal access",Randomized trials,2.5384066405177386,0.8958067498444577,1.0
+Good drugs: 25%,"GCTA, full, single drugs",Randomized trials,4.432937887320826,0.7971365065151349,1.0
+Harmful drugs: 0%,"GCTA, equal access",Randomized trials,2.125109339048202,1.2073816186126427,0.875
+Harmful drugs: 0%,"GCTA, full, single drugs",Randomized trials,3.85046200332824,0.7775641367933829,1.0
+Harmful drugs: 50%,"GCTA, equal access",Randomized trials,1.9542900103460814,0.9426433155882988,0.875
+Harmful drugs: 50%,"GCTA, full, single drugs",Randomized trials,3.3946264939154887,0.7112337203492075,1.0
+Scan noise: halved,"GCTA, equal access",Randomized trials,1.8398128200350794,1.0404989025852305,0.875
+Scan noise: halved,"GCTA, full, single drugs",Randomized trials,3.7779087187485985,1.0072661168196149,1.0
+Scan noise: x2.5,"GCTA, equal access",Randomized trials,2.8967765030111883,1.3366071249017755,0.875
+Scan noise: x2.5,"GCTA, full, single drugs",Randomized trials,4.295066388877955,0.64984321163785,1.0
+Resistance: rare,"GCTA, equal access",Randomized trials,2.072021708339062,1.2709462982974742,0.875
+Resistance: rare,"GCTA, full, single drugs",Randomized trials,3.764249982011754,0.9184975611668506,1.0
+Resistance: rapid,"GCTA, equal access",Randomized trials,1.9271583085957245,0.970538453369209,0.875
+Resistance: rapid,"GCTA, full, single drugs",Randomized trials,3.220003100059565,0.7950072094967178,1.0
+Permanent damage: none,"GCTA, equal access",Randomized trials,2.4397260751547885,1.0659831002025684,0.875
+Permanent damage: none,"GCTA, full, single drugs",Randomized trials,4.4593256771387235,0.8607904641444512,1.0
+Permanent damage: x5,"GCTA, equal access",Randomized trials,1.6016804481972617,0.8152438925059099,1.0
+Permanent damage: x5,"GCTA, full, single drugs",Randomized trials,2.3561913474085534,0.7448025445594706,1.0
+Patients: 3 a month,"GCTA, equal access",Randomized trials,1.9171715441433086,1.218166105683287,0.875
+Patients: 3 a month,"GCTA, full, single drugs",Randomized trials,3.8356252159254756,0.541019369414055,1.0
+"Trials: small, for big effects","GCTA, equal access",Randomized trials,1.9722932791552559,0.6334224250542945,1.0
+"Trials: small, for big effects","GCTA, full, single drugs",Randomized trials,3.6265089771893724,0.5280973785987259,1.0
+"Trials: large, for small effects","GCTA, equal access",Randomized trials,2.2509348392523965,1.3705773276029753,0.875
+"Trials: large, for small effects","GCTA, full, single drugs",Randomized trials,3.905150537286513,1.0913758197705195,1.0
+Default,Usual care,Randomized trials,-1.2106947756848454,0.8765534327442652,0.125
+Default,Adaptive trials,Randomized trials,0.6590255250485686,0.30485893686770477,1.0
+Good drugs: 5%,Usual care,Randomized trials,-0.3352249643737879,0.889738145443659,0.5
+Good drugs: 5%,Adaptive trials,Randomized trials,0.2851347600490013,0.3726065420489739,0.875
+Good drugs: 25%,Usual care,Randomized trials,-1.5942469228249554,0.8205809467532797,0.0
+Good drugs: 25%,Adaptive trials,Randomized trials,0.65328284351578,0.3588598743887026,1.0
+Harmful drugs: 0%,Usual care,Randomized trials,-1.1191770832769308,0.9346743335796159,0.125
+Harmful drugs: 0%,Adaptive trials,Randomized trials,0.6388157744083547,0.29033249408212664,1.0
+Harmful drugs: 50%,Usual care,Randomized trials,-1.4599829497859078,0.9773900968524519,0.125
+Harmful drugs: 50%,Adaptive trials,Randomized trials,0.6631677541353982,0.29913756430281346,1.0
+Scan noise: halved,Usual care,Randomized trials,-1.026092397331385,0.9307533631767538,0.125
+Scan noise: halved,Adaptive trials,Randomized trials,0.8013809016156992,0.47086963213300986,0.875
+Scan noise: x2.5,Usual care,Randomized trials,-0.7454769514464883,0.48739015374268163,0.0
+Scan noise: x2.5,Adaptive trials,Randomized trials,0.3221881383099219,0.44600779228322274,0.625
+Resistance: rare,Usual care,Randomized trials,-1.3347655316278442,0.842219719112511,0.0
+Resistance: rare,Adaptive trials,Randomized trials,0.7075248033359092,0.41779082607175877,0.875
+Resistance: rapid,Usual care,Randomized trials,-0.9633992290253135,0.8110898204217694,0.125
+Resistance: rapid,Adaptive trials,Randomized trials,0.7220188116806652,0.3718673788592342,1.0
+Permanent damage: none,Usual care,Randomized trials,-1.5166581225383142,1.1523227130168652,0.0
+Permanent damage: none,Adaptive trials,Randomized trials,1.0515106584478848,0.5916363653253597,1.0
+Permanent damage: x5,Usual care,Randomized trials,-0.5036834839764364,0.42488674205712934,0.0
+Permanent damage: x5,Adaptive trials,Randomized trials,0.29292432692275394,0.2842562125861484,0.875
+Patients: 3 a month,Usual care,Randomized trials,-0.5727457199755901,0.8364092299418062,0.5
+Patients: 3 a month,Adaptive trials,Randomized trials,0.6880030787680833,0.5298374508875516,0.875
+"Trials: small, for big effects",Usual care,Randomized trials,-1.3205508518174758,0.6286999114050555,0.0
+"Trials: small, for big effects",Adaptive trials,Randomized trials,0.6389127236870855,0.6788970304326537,0.875
+"Trials: large, for small effects",Usual care,Randomized trials,-1.0419092917203354,0.8890913941167586,0.125
+"Trials: large, for small effects",Adaptive trials,Randomized trials,0.8142308356031835,0.40784864331280224,1.0
+Patients: 16 a month,"GCTA, equal access",Adaptive trials,1.3367256739280753,0.9237913919043413,0.875
+Patients: 16 a month,"GCTA, full, single drugs",Adaptive trials,2.9408240285047222,0.6142138936155239,1.0
+Patients: 16 a month,Usual care,Adaptive trials,-2.319300803661541,0.8777786611555616,0.0
+Patients: 16 a month,Randomized trials,Adaptive trials,-0.349911626005575,0.4614197214220138,0.25
+Default,"GCTA, equal access",Adaptive trials,1.4231238302393177,1.067857384373975,0.875
+Default,"GCTA, full, single drugs",Adaptive trials,3.077339528273434,0.8425164197614542,1.0
+Good drugs: 5%,"GCTA, equal access",Adaptive trials,0.6821997724260136,1.2324361404639022,0.875
+Good drugs: 5%,"GCTA, full, single drugs",Adaptive trials,1.436089633218305,1.0013056532399238,1.0
+Good drugs: 25%,"GCTA, equal access",Adaptive trials,1.8851237970019585,0.9965805882099124,1.0
+Good drugs: 25%,"GCTA, full, single drugs",Adaptive trials,3.779655043805046,1.0270255078682498,1.0
+Harmful drugs: 0%,"GCTA, equal access",Adaptive trials,1.4862935646398472,1.282192667810546,0.875
+Harmful drugs: 0%,"GCTA, full, single drugs",Adaptive trials,3.2116462289198853,0.9120194947340338,1.0
+Harmful drugs: 50%,"GCTA, equal access",Adaptive trials,1.2911222562106832,0.8149559746066171,0.875
+Harmful drugs: 50%,"GCTA, full, single drugs",Adaptive trials,2.7314587397800905,0.6604233417284957,1.0
+Scan noise: halved,"GCTA, equal access",Adaptive trials,1.0384319184193802,0.9575133824505861,0.875
+Scan noise: halved,"GCTA, full, single drugs",Adaptive trials,2.9765278171328995,0.9706894718210703,1.0
+Scan noise: x2.5,"GCTA, equal access",Adaptive trials,2.574588364701266,1.3226175588408056,0.875
+Scan noise: x2.5,"GCTA, full, single drugs",Adaptive trials,3.972878250568033,0.84326838410201,1.0
+Resistance: rare,"GCTA, equal access",Adaptive trials,1.3644969050031528,1.1906468925351508,0.875
+Resistance: rare,"GCTA, full, single drugs",Adaptive trials,3.056725178675845,0.8616956087971124,1.0
+Resistance: rapid,"GCTA, equal access",Adaptive trials,1.2051394969150593,1.0058446003066714,0.875
+Resistance: rapid,"GCTA, full, single drugs",Adaptive trials,2.4979842883788996,0.8824932441988367,1.0
+Permanent damage: none,"GCTA, equal access",Adaptive trials,1.3882154167069038,1.1852487129667602,0.875
+Permanent damage: none,"GCTA, full, single drugs",Adaptive trials,3.4078150186908394,0.8776035302506405,1.0
+Permanent damage: x5,"GCTA, equal access",Adaptive trials,1.3087561212745078,0.8083671591404661,1.0
+Permanent damage: x5,"GCTA, full, single drugs",Adaptive trials,2.0632670204857995,0.8784419666602999,1.0
+Patients: 3 a month,"GCTA, equal access",Adaptive trials,1.2291684653752253,1.2112428305547072,0.75
+Patients: 3 a month,"GCTA, full, single drugs",Adaptive trials,3.1476221371573923,0.7779895701970342,1.0
+"Trials: small, for big effects","GCTA, equal access",Adaptive trials,1.3333805554681704,1.1979651481795766,0.875
+"Trials: small, for big effects","GCTA, full, single drugs",Adaptive trials,2.9875962535022866,0.9639636375489684,1.0
+"Trials: large, for small effects","GCTA, equal access",Adaptive trials,1.4367040036492127,1.0724874615576487,0.875
+"Trials: large, for small effects","GCTA, full, single drugs",Adaptive trials,3.090919701683329,0.8478391594909688,1.0
+Default,Usual care,Adaptive trials,-1.869720300733414,0.7876472997478131,0.0
+Default,Randomized trials,Adaptive trials,-0.6590255250485686,0.30485893686770477,0.0
+Good drugs: 5%,Usual care,Adaptive trials,-0.6203597244227892,1.1021049240899676,0.625
+Good drugs: 5%,Randomized trials,Adaptive trials,-0.2851347600490013,0.3726065420489739,0.125
+Good drugs: 25%,Usual care,Adaptive trials,-2.2475297663407354,0.871025395475736,0.0
+Good drugs: 25%,Randomized trials,Adaptive trials,-0.65328284351578,0.3588598743887026,0.0
+Harmful drugs: 0%,Usual care,Adaptive trials,-1.7579928576852855,0.8950216491114782,0.0
+Harmful drugs: 0%,Randomized trials,Adaptive trials,-0.6388157744083547,0.29033249408212664,0.0
+Harmful drugs: 50%,Usual care,Adaptive trials,-2.123150703921306,0.9090367958857193,0.0
+Harmful drugs: 50%,Randomized trials,Adaptive trials,-0.6631677541353982,0.29913756430281346,0.0
+Scan noise: halved,Usual care,Adaptive trials,-1.827473298947084,0.9606748423698496,0.125
+Scan noise: halved,Randomized trials,Adaptive trials,-0.8013809016156992,0.47086963213300986,0.125
+Scan noise: x2.5,Usual care,Adaptive trials,-1.0676650897564102,0.6587869613739444,0.0
+Scan noise: x2.5,Randomized trials,Adaptive trials,-0.3221881383099219,0.44600779228322274,0.375
+Resistance: rare,Usual care,Adaptive trials,-2.042290334963753,1.0008879769367791,0.0
+Resistance: rare,Randomized trials,Adaptive trials,-0.7075248033359092,0.41779082607175877,0.125
+Resistance: rapid,Usual care,Adaptive trials,-1.6854180407059787,0.7840728639384731,0.0
+Resistance: rapid,Randomized trials,Adaptive trials,-0.7220188116806652,0.3718673788592342,0.0
+Permanent damage: none,Usual care,Adaptive trials,-2.5681687809861993,0.9563691047010587,0.0
+Permanent damage: none,Randomized trials,Adaptive trials,-1.0515106584478848,0.5916363653253597,0.0
+Permanent damage: x5,Usual care,Adaptive trials,-0.7966078108991903,0.5476584735121557,0.125
+Permanent damage: x5,Randomized trials,Adaptive trials,-0.29292432692275394,0.2842562125861484,0.125
+Patients: 3 a month,Usual care,Adaptive trials,-1.2607487987436734,0.9639425982095413,0.25
+Patients: 3 a month,Randomized trials,Adaptive trials,-0.6880030787680833,0.5298374508875516,0.125
+"Trials: small, for big effects",Usual care,Adaptive trials,-1.9594635755045613,0.866385634370858,0.0
+"Trials: small, for big effects",Randomized trials,Adaptive trials,-0.6389127236870855,0.6788970304326537,0.125
+"Trials: large, for small effects",Usual care,Adaptive trials,-1.856140127323519,0.7936747095946504,0.0
+"Trials: large, for small effects",Randomized trials,Adaptive trials,-0.8142308356031835,0.40784864331280224,0.0
+Patients: 16 a month,"GCTA, equal access",Usual care,3.6560264775896165,1.2442791892405873,1.0
+Patients: 16 a month,"GCTA, full, single drugs",Usual care,5.260124832166262,0.6853770263219736,1.0
+Patients: 16 a month,Randomized trials,Usual care,1.9693891776559658,0.8893151600559579,1.0
+Patients: 16 a month,Adaptive trials,Usual care,2.319300803661541,0.8777786611555616,1.0
+Default,"GCTA, equal access",Usual care,3.292844130972732,0.8949829304360315,1.0
+Default,"GCTA, full, single drugs",Usual care,4.947059829006848,0.707608691376812,1.0
+Good drugs: 5%,"GCTA, equal access",Usual care,1.3025594968488028,0.856649741037671,1.0
+Good drugs: 5%,"GCTA, full, single drugs",Usual care,2.0564493576410943,1.3735076403185167,1.0
+Good drugs: 25%,"GCTA, equal access",Usual care,4.132653563342695,0.6478089585164053,1.0
+Good drugs: 25%,"GCTA, full, single drugs",Usual care,6.027184810145782,0.8203219494565818,1.0
+Harmful drugs: 0%,"GCTA, equal access",Usual care,3.244286422325133,0.9249511359971911,1.0
+Harmful drugs: 0%,"GCTA, full, single drugs",Usual care,4.969639086605171,0.6965215554061401,1.0
+Harmful drugs: 50%,"GCTA, equal access",Usual care,3.4142729601319894,0.863029728919895,1.0
+Harmful drugs: 50%,"GCTA, full, single drugs",Usual care,4.8546094437013965,0.7297130461898287,1.0
+Scan noise: halved,"GCTA, equal access",Usual care,2.865905217366464,0.748270643622793,1.0
+Scan noise: halved,"GCTA, full, single drugs",Usual care,4.804001116079983,0.6672276533111786,1.0
+Scan noise: x2.5,"GCTA, equal access",Usual care,3.6422534544576766,1.2767290822063946,1.0
+Scan noise: x2.5,"GCTA, full, single drugs",Usual care,5.040543340324444,0.7547739422932039,1.0
+Resistance: rare,"GCTA, equal access",Usual care,3.4067872399669064,0.946338544078986,1.0
+Resistance: rare,"GCTA, full, single drugs",Usual care,5.099015513639598,0.7888888744822263,1.0
+Resistance: rapid,"GCTA, equal access",Usual care,2.8905575376210377,0.8879252388582984,1.0
+Resistance: rapid,"GCTA, full, single drugs",Usual care,4.1834023290848785,0.7825241925801262,1.0
+Permanent damage: none,"GCTA, equal access",Usual care,3.9563841976931027,1.1540664383375925,1.0
+Permanent damage: none,"GCTA, full, single drugs",Usual care,5.975983799677039,0.8921469366740432,1.0
+Permanent damage: x5,"GCTA, equal access",Usual care,2.105363932173698,0.6900592525470489,1.0
+Permanent damage: x5,"GCTA, full, single drugs",Usual care,2.8598748313849898,0.5316638246764479,1.0
+Patients: 3 a month,"GCTA, equal access",Usual care,2.4899172641188985,1.14000313581081,1.0
+Patients: 3 a month,"GCTA, full, single drugs",Usual care,4.408370935901066,0.827333407310864,1.0
+"Trials: small, for big effects","GCTA, equal access",Usual care,3.292844130972732,0.8949829304360315,1.0
+"Trials: small, for big effects","GCTA, full, single drugs",Usual care,4.947059829006848,0.707608691376812,1.0
+"Trials: large, for small effects","GCTA, equal access",Usual care,3.292844130972732,0.8949829304360315,1.0
+"Trials: large, for small effects","GCTA, full, single drugs",Usual care,4.947059829006848,0.707608691376812,1.0
+Default,Randomized trials,Usual care,1.2106947756848454,0.8765534327442652,0.875
+Default,Adaptive trials,Usual care,1.869720300733414,0.7876472997478131,1.0
+Good drugs: 5%,Randomized trials,Usual care,0.3352249643737879,0.889738145443659,0.5
+Good drugs: 5%,Adaptive trials,Usual care,0.6203597244227892,1.1021049240899676,0.375
+Good drugs: 25%,Randomized trials,Usual care,1.5942469228249554,0.8205809467532797,1.0
+Good drugs: 25%,Adaptive trials,Usual care,2.2475297663407354,0.871025395475736,1.0
+Harmful drugs: 0%,Randomized trials,Usual care,1.1191770832769308,0.9346743335796159,0.875
+Harmful drugs: 0%,Adaptive trials,Usual care,1.7579928576852855,0.8950216491114782,1.0
+Harmful drugs: 50%,Randomized trials,Usual care,1.4599829497859078,0.9773900968524519,0.875
+Harmful drugs: 50%,Adaptive trials,Usual care,2.123150703921306,0.9090367958857193,1.0
+Scan noise: halved,Randomized trials,Usual care,1.026092397331385,0.9307533631767538,0.75
+Scan noise: halved,Adaptive trials,Usual care,1.827473298947084,0.9606748423698496,0.875
+Scan noise: x2.5,Randomized trials,Usual care,0.7454769514464883,0.48739015374268163,1.0
+Scan noise: x2.5,Adaptive trials,Usual care,1.0676650897564102,0.6587869613739444,1.0
+Resistance: rare,Randomized trials,Usual care,1.3347655316278442,0.842219719112511,1.0
+Resistance: rare,Adaptive trials,Usual care,2.042290334963753,1.0008879769367791,1.0
+Resistance: rapid,Randomized trials,Usual care,0.9633992290253135,0.8110898204217694,0.875
+Resistance: rapid,Adaptive trials,Usual care,1.6854180407059787,0.7840728639384731,1.0
+Permanent damage: none,Randomized trials,Usual care,1.5166581225383142,1.1523227130168652,1.0
+Permanent damage: none,Adaptive trials,Usual care,2.5681687809861993,0.9563691047010587,1.0
+Permanent damage: x5,Randomized trials,Usual care,0.5036834839764364,0.42488674205712934,1.0
+Permanent damage: x5,Adaptive trials,Usual care,0.7966078108991903,0.5476584735121557,0.875
+Patients: 3 a month,Randomized trials,Usual care,0.5727457199755901,0.8364092299418062,0.5
+Patients: 3 a month,Adaptive trials,Usual care,1.2607487987436734,0.9639425982095413,0.75
+"Trials: small, for big effects",Randomized trials,Usual care,1.3205508518174758,0.6286999114050555,1.0
+"Trials: small, for big effects",Adaptive trials,Usual care,1.9594635755045613,0.866385634370858,1.0
+"Trials: large, for small effects",Randomized trials,Usual care,1.0419092917203354,0.8890913941167586,0.875
+"Trials: large, for small effects",Adaptive trials,Usual care,1.856140127323519,0.7936747095946504,1.0
