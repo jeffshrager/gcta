@@ -44,6 +44,8 @@ class AdaSettings:
     exposure_sd: float = 0.03
     tox: tuple = (0.15, 0.15)       # prior mean, sd of a drug's monthly toxicity rate
     tox_marker_sd: float = 0.08
+    surprise_memory: float = 0.7    # share of past surprise carried into the next month
+    surprise_level: float = 3.0     # running total (in sd) that counts as a surprise
     pool_strength: float = 4.0      # starting guess is worth this many drugs
 
 
@@ -123,6 +125,8 @@ class ADA:
         self.last = None                              # (rows, markers, drugs) of last month's decision
         self.risk = np.array([-4.0, 1.0, np.log(0.03)])
         self.risk_rows, self.seen_markers, self.months = [], [], 0
+        self.running, self.alarm = np.zeros(0), {}    # surprise so far; this month's surprises, + = worse
+        self.react, self.hinted, self.n_alarms = False, set(), 0
         self.zz = [0.0, 0]                            # calibration check: squared surprises
 
     # ------------------------------------------------------------------ learning
@@ -199,10 +203,22 @@ class ADA:
                 pv = S + ((E @ self.load.cov) * E).sum(1)
                 self.zz[0] += ((e - E @ self.load.mean) ** 2 / pv).sum()
                 self.zz[1] += len(v)
+                z = (e - E @ self.load.mean) / np.sqrt(pv)
+                self.running[v] = a.surprise_memory * self.running[v] + z
             self.load.add(E / np.sqrt(S)[:, None], e / np.sqrt(S))
             self.m0[v] += K * e[:, None]
             self.Mb[v] -= K[:, :, None] * E[:, None, :]
             self.P[v] -= K[:, :, None] * self.P[v][:, None, 0, :]
+            self.alarm = {}
+            if self.react:
+                hit = v[np.abs(self.running[v]) > a.surprise_level]
+                who = dict(zip(rows, self.ids_last))
+                for row in hit:
+                    self.alarm[who[row]] = np.sign(self.running[row])
+                # this patient is not behaving as thought: trust their own scans more from here on
+                self.P[hit, 1, 1] += a.own_growth_sd ** 2
+                self.running[hit] = 0
+                self.n_alarms += len(hit)
             if self.months % 3 == 0:
                 k = a.pool_strength
                 self.load.pool(dict(average=k, marker=k * self.M, claimed=k, exposure=k))
@@ -211,6 +227,12 @@ class ADA:
             self.load.solve()
             self.toxm.solve()
         self._admit(obs)
+
+    def hint_fast_growth(self, pid):
+        """A doctor recorded that this tumor seems aggressive: expect faster growth."""
+        if pid in self.pt and pid not in self.hinted:
+            self.hinted.add(pid)
+            self.m0[self.pt[pid], 1] += self.a.own_growth_sd
 
     def forget(self, pid):
         """Stop following a patient. What was learned from them stays."""
@@ -231,6 +253,7 @@ class ADA:
             P = np.zeros((k, 2, 2))
             P[:, 0, 0], P[:, 1, 1] = self.pub.load_noise ** 2, self.a.own_growth_sd ** 2
             self.P = np.r_[self.P, P]
+            self.running = np.r_[self.running, np.zeros(k)]
             self.exposure = np.r_[self.exposure, np.zeros((k, self.D))]
 
     def _fit_risk(self):
@@ -314,9 +337,10 @@ class ADA:
         near = np.exp(-np.nansum(diff, 2) / self.a.similarity_scale).mean(1)
         return near * len(self.pt) / max(self.months, 1) * self.a.planning_months
 
-    def rank(self, obs, options=None, current=None, lam=None):
+    def rank(self, obs, options=None, current=None, lam=None, new_drugs_for=None):
         """Rank options (default: nothing, or any one drug) for every living patient.
-        current: what each is on now; a row of -2 means just diagnosed, so nothing to switch from."""
+        current: what each is on now; a row of -2 means just diagnosed, so nothing to switch from.
+        new_drugs_for: which patients may have non-standard drugs (default: all)."""
         lam = self.a.lam if lam is None else lam
         K = self.pub.max_drugs_at_once
         if options is None:
@@ -329,6 +353,9 @@ class ADA:
         if current is not None:
             same = (np.sort(options, 1)[None] == np.sort(current, 1)[:, None]).all(2)
             score = score - self.switching_cost(obs)[:, None] * (~same & (current[:, :1] > -2))
+        if new_drugs_for is not None:
+            novel = ~np.isin(options, [-1, *obs.standard]).all(1)
+            score = np.where(novel[None] & ~new_drugs_for[:, None], -np.inf, score)
         return Ranking(options, np.argsort(-score, 1, kind="stable"), score, benefit, bonus, drift, sd, tox)
 
     def switching_cost(self, obs):
@@ -337,6 +364,7 @@ class ADA:
         so it can still be left early."""
         on = np.array([self.course.get(i, (None, 0))[1] for i in obs.ids], float)
         new = np.maximum(0, 1 - on / self.a.settle_months) * (on > 0)
+        new = new * np.array([self.alarm.get(i, 0) <= 0 for i in obs.ids], float)   # doing badly: free to go
         return self.a.switch_cost + self.a.settle_cost * new
 
     def decided(self, obs, drugs):

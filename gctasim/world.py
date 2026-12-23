@@ -119,6 +119,8 @@ class World:
         self.damage = np.zeros(N)               # permanent toxicity so far
         self.last_test = np.zeros((N, s.params.n_markers), bool)
         self.just_died = np.zeros(0, int)
+        self.assay_month = s.assay_month.copy()     # circle C can bring a test forward
+        self.biopsies, self.proposed = [], []
         self.escapes = []                       # (patient, month, drug), for traces
         self.given = np.zeros((s.months, N, s.params.max_drugs_at_once), np.int16) - 1
 
@@ -148,7 +150,7 @@ class World:
             ok = np.isfinite(LL)
             self.last_test[retest[ok]] = seen[ok]
         markers = self.last_test[i].astype(float)
-        markers[:, s.assay_month > self.month] = np.nan
+        markers[:, self.assay_month > self.month] = np.nan
         load = np.maximum(np.maximum(L, -99) + p.load_noise * s.z_load[i, age], p.load_floor)
         ps = 90 - 12 * np.clip(L, 0, 6) - 25 * (self.last_tox[i] + self.damage[i]) - 8 * s.frailty[i] \
             + p.ps_noise * s.z_ps[i, age]

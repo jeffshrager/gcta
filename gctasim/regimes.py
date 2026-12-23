@@ -3,18 +3,27 @@ Oracle, which is handed the World because knowing the truth is its job."""
 import numpy as np
 
 
-def run(scenario, regime, judge=False):
+def run(scenario, regime, judge=False, people=None):
     """judge=True also records, for every move from a standard drug to a new one,
-    whether the new drug was truly better for that patient (world.moves)."""
+    whether the new drug was truly better for that patient (world.moves).
+    people: a People object if advice can be overridden; otherwise everyone complies."""
     from world import World
     w = World(scenario)
     w.moves = []
     if isinstance(regime, Oracle):
         regime.world = w
+    if regime.wants_lab:
+        from circle_c import Lab
+        regime.lab = Lab(w)
+    regime.people = people
     regime.start(scenario.params.public(), np.random.default_rng([scenario.seed, 12345]))
     for _ in range(scenario.months):
         obs = w.observe()
-        drugs = regime.decide(obs)
+        drugs, reasons = regime.decide(obs), {}
+        if people:
+            was = w.given[w.month - 1, obs.ids] if w.month else np.full(drugs.shape, -1)
+            drugs, reasons = people.choose(obs, was, drugs, regime.available(obs), regime.protected())
+        regime.given(obs, drugs, reasons)
         if judge and w.month:
             judge_moves(w, obs.ids, drugs)
         w.step(obs.ids, drugs)
@@ -34,6 +43,7 @@ def judge_moves(w, ids, drugs):
 
 class Regime:
     name = "?"
+    wants_lab = False
     watch = None        # optional onlooker, called with (ada, month) after each month's learning
 
     def start(self, params, rng):
@@ -41,6 +51,17 @@ class Regime:
 
     def decide(self, obs):
         raise NotImplementedError
+
+    def available(self, obs):
+        """What a patient going against advice could get."""
+        return obs.standard
+
+    def protected(self):
+        """Patients bound by a trial."""
+        return ()
+
+    def given(self, obs, drugs, reasons):
+        """Told what patients actually took."""
 
     def blank(self, obs):
         return np.full((len(obs.ids), self.p.max_drugs_at_once), -1)
@@ -75,6 +96,12 @@ class UsualCare(Regime):
             if st[0]:
                 out[n, 0] = st[0][0]
         return out
+
+    def given(self, obs, drugs, reasons):
+        for n, pid in enumerate(obs.ids):
+            left, d = self.state[pid][0], drugs[n, 0]
+            if d >= 0 and (not left or left[0] != d):
+                self.state[pid] = [[d] + [x for x in left if x != d], obs.load[n]]
 
 
 class RandomDrugs(Regime):
@@ -117,24 +144,54 @@ class GCTA(Regime):
     """Every patient, every drug, ranked from everyone's data. The ladder:
     redecide=False   choose at diagnosis, then again only on progression
     lam=0            ignore what a choice would teach
-    randomize=True   when a new choice is a close call, pick among the close options at random"""
+    randomize=True   when a new choice is a close call, pick among the close options at random
+    surprise=True    react when a patient departs from what was predicted
+    circle_c=True    study some patients in depth, improvise, and share what is learned
+    after_soc=True   equal access with trials: new drugs only after progressing on a standard one"""
 
-    def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None):
+    def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None,
+                 surprise=False, circle_c=False, after_soc=False):
         self.name, self.redecide, self.lam = name, redecide, lam
         self.randomize, self.close, self.settings = randomize, close, ada
+        self.surprise, self.wants_lab, self.after_soc = surprise, circle_c, after_soc
 
     def start(self, params, rng):
         super().start(params, rng)
         from ada import ADA
         self.ada, self.now, self.nadir = ADA(params, self.settings), {}, {}
+        self.ada.react = self.surprise
+        self.failed, self.course_low = set(), {}
+        if self.wants_lab:
+            from circle_c import CircleC
+            self.circle = CircleC(self.lab)
+
+    def available(self, obs):
+        if self.after_soc:
+            return obs.standard
+        return obs.drugs
+
+    def note_failures(self, obs):
+        for n, pid in enumerate(obs.ids):
+            low = self.course_low.get(pid, np.inf)
+            if obs.load[n] > low + self.p.progression_rise and set(self.now[pid]) & set(obs.standard):
+                self.failed.add(pid)
+            self.course_low[pid] = min(low, obs.load[n])
 
     def decide(self, obs):
+        if self.wants_lab:
+            from dataclasses import replace
+            routine, obs = obs, replace(obs, markers=self.circle.fill_in(obs))
+        self.seen = obs
         self.ada.learn(obs)
         if self.watch:
             self.watch(self.ada, obs.month)
         new = (-2,) * self.p.max_drugs_at_once              # a first treatment is not a switch
         current = np.array([self.now.get(i, new) for i in obs.ids]).reshape(-1, len(new))
-        rk = self.ada.rank(obs, current=current, lam=self.lam)
+        allowed = None
+        if self.after_soc:
+            self.note_failures(obs)
+            allowed = np.array([i in self.failed for i in obs.ids], bool)
+        rk = self.ada.rank(obs, current=current, lam=self.lam, new_drugs_for=allowed)
         out = rk.top()
         if self.randomize and len(out):
             best = np.take_along_axis(rk.score, rk.order[:, :1], 1)
@@ -150,9 +207,20 @@ class GCTA(Regime):
                     self.nadir[pid] = min(low, obs.load[n])
                 else:
                     self.nadir[pid] = obs.load[n]
-        self.ada.decided(obs, out)
-        self.now = {i: tuple(d) for i, d in zip(obs.ids, out)}
+        if self.wants_lab:
+            out = self.circle.work(self.ada, obs, out, rk.benefit, rk.options, self.rng, self.p.progression_rise,
+                                   routine.markers)
         return out
+
+    def given(self, obs, drugs, reasons):
+        self.ada.decided(self.seen, drugs)
+        for pid, d in zip(obs.ids, drugs):
+            if self.now.get(pid) != tuple(d):
+                self.course_low[pid] = obs.load[list(obs.ids).index(pid)] if self.after_soc else np.inf
+        self.now = {i: tuple(d) for i, d in zip(obs.ids, drugs)}
+        for pid, why in reasons.items():
+            if why == "aggressive":
+                self.ada.hint_fast_growth(pid)
 
 
 class Oracle(Regime):

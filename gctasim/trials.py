@@ -112,6 +112,8 @@ class RCT(Regime):
 
     def enroll(self, n, pid, st, mk, obs):
         """Returns the drug to give, or None if no trial takes this patient."""
+        if self.people and self.people.refuses_trials(pid):
+            return None
         fit = [tr for tr in self.trials if self.matches(tr, pid, st, mk)]
         first = [tr for tr in fit if tr.phase == 1 and len(tr.arm) < self.t.phase1_n]
         later = [tr for tr in fit if tr.phase == 2 and len(tr.arm) < self.t.max_n]
@@ -185,6 +187,11 @@ class RCT(Regime):
             tr = st["trial"]
             if tr and tr.phase == 1 and pid in tr.arm and obs.month - tr.began[pid] <= self.t.phase1_months:
                 tr.tox += obs.tox_event[n]; tr.tox_months += 1
+            if tr and self.people and self.people.drops_out(pid, obs.month, tr.arm.get(pid, 1)):
+                tr.end(pid, obs.month, False)               # counted up to now, then lost to the trial
+                self.leave(pid, st)
+                progressed.add(pid)
+                tr = None
             st["nadir"] = min(st["nadir"], load)
             if load > st["nadir"] + self.p.progression_rise:
                 progressed.add(pid)
@@ -210,6 +217,20 @@ class RCT(Regime):
             out[n, 0] = st["drug"]
         self.record(obs, out)
         return out
+
+    def available(self, obs):
+        return np.array([*obs.standard, *sorted(self.approved)], int)
+
+    def protected(self):
+        return {pid for pid, st in self.pt.items() if st["trial"]}
+
+    def given(self, obs, drugs, reasons):
+        for n, pid in enumerate(obs.ids):
+            st, d = self.pt[pid], drugs[n, 0]
+            if d != st["drug"]:
+                st["drug"], st["nadir"] = d, obs.load[n]
+                if d >= 0:
+                    st["tried"].add(d)
 
     def leave(self, pid, st):
         st["trial"] = None
