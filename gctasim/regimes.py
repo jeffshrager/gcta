@@ -95,6 +95,28 @@ class RandomDrugs(Regime):
         return out
 
 
+class GCTA(Regime):
+    """Every patient, every drug, re-ranked every month from everyone's data."""
+    name = "GCTA"
+
+    def __init__(self, ada=None):
+        self.settings = ada
+
+    def start(self, params, rng):
+        super().start(params, rng)
+        from ada import ADA
+        self.ada, self.now = ADA(params, self.settings), {}
+
+    def decide(self, obs):
+        self.ada.learn(obs)
+        new = (-2,) * self.p.max_drugs_at_once              # a first treatment is not a switch
+        current = np.array([self.now.get(i, new) for i in obs.ids]).reshape(-1, len(new))
+        out = self.ada.rank(obs, current=current).top()
+        self.ada.decided(obs, out)
+        self.now = {i: tuple(d) for i, d in zip(obs.ids, out)}
+        return out
+
+
 class Oracle(Regime):
     """Each month, tries every option on the true tumor for `horizon` months
     (expected escape included) and takes the one with the least total hazard.
@@ -138,7 +160,11 @@ class Oracle(Regime):
         if self.pairs:
             opts.append(np.nonzero(ok[:, :, None] & ok[:, None, :] & np.triu(np.ones((D, D), bool), 1)))
         r, a, b = [np.concatenate(x) for x in zip(*opts)]
-        cost = self.cost(size[r], g[r], HK[r, a] + HK[r, b], B[r, a] + B[r, b], T[r, a] + T[r, b],
+        start = np.ones((len(i), D + 1))                   # first month at reduced strength
+        for d in obs.drugs:
+            start[~w.continuing(i, np.full(len(i), d)), d] = p.first_month_effect
+        late = (1 - start)[:, :, None] * K                 # kill missed while a drug takes hold
+        cost = self.cost(size[r] + 0.0, late[r, a] + late[r, b], g[r], HK[r, a] + HK[r, b], B[r, a] + B[r, b], T[r, a] + T[r, b],
                          E[r, a], E[r, b], HK[r, a], HK[r, b])
         order = np.lexsort((cost, r))                      # stable: ties keep option order
         best = order[np.r_[True, np.diff(r[order]) > 0]]
@@ -146,18 +172,24 @@ class Oracle(Regime):
         out[r[best], 1] = np.where(b[best] < D, b[best], -1)
         return out
 
-    def cost(self, size, g, kill, fading, tox, Ea, Eb, HKa, HKb):
+    def cost(self, size, late, g, kill, fading, tox, Ea, Eb, HKa, HKb):
         p = self.world.s.params
         main = np.exp(size)
+        late = np.exp(late)
         ra, rb = np.zeros_like(main), np.zeros_like(main)      # escapees from drug a, drug b
         fm, fa, fb = np.exp(g - kill), np.exp(g - kill + HKa), np.exp(g - kill + HKb)
         h0, total = np.exp(p.hazard_a), self.horizon * p.hazard_tox * tox
+        # permanent damage builds up over the horizon, then stays
+        H = self.horizon
+        total = total + p.hazard_tox * p.tox_lasting * tox * (H * (H - 1) / 2 + H * H)
         before = main.sum(-1)
         for _ in range(self.horizon):
             f = np.exp(-fading)
             ra = (ra + p.escape_fraction * Ea * main) * fa * f
             rb = (rb + p.escape_fraction * Eb * main) * fb * f
             main = main * fm * f
+            if late is not None:
+                main, ra, rb, late = main * late, ra * late, rb * late, None
             fading = fading * (1 - p.standard_tolerance)
             after = (main + ra + rb).sum(-1)
             total = total + h0 * (before * after) ** (p.hazard_b / 2)

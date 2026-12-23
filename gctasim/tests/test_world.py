@@ -69,3 +69,23 @@ def test_regimes_get_public_settings_only():
         def start(self, params, rng): seen.update(vars(params)); super().start(params, rng)
     run(Scenario(P, 1), Spy())
     assert set(seen) <= set(Params.PUBLIC) and "good_effect" not in seen
+
+def test_some_toxicity_is_permanent():
+    s = Scenario(P, 1); w = World(s)
+    for m in range(4):
+        o = w.observe(); d = np.full((len(o.ids), 2), -1)
+        if m < 2: d[:, 0] = 0
+        w.step(o.ids, d)
+    i = np.flatnonzero((s.arrival == 0) & (w.death_month < 0))
+    tox = s.tox[0] + P.tox_marker_extra * s.clone_markers[i, 0, s.tox_marker[0]]
+    assert len(i) and np.allclose(w.damage[i], 2 * P.tox_lasting * tox) and (w.last_tox[i] == 0).all()
+
+def test_first_month_is_weaker():
+    q = Params(arrival_months=30, followup_months=36, first_month_effect=0.0, tox_mean=0, tox_marker_extra=0)
+    s = Scenario(q, 1); w, idle = World(s), World(s)
+    for m in range(2):
+        for x, drug in ((w, 0), (idle, -1)):
+            o = x.observe(); d = np.full((len(o.ids), 2), -1); d[:, 0] = drug; x.step(o.ids, d)
+        i = np.flatnonzero((s.arrival == 0) & np.isfinite(s.clone_size[:, 0]))
+        same = np.allclose(w.size[i, 0], idle.size[i, 0])
+        assert same if m == 0 else not same

@@ -116,6 +116,7 @@ class World:
         self.death_month = np.full(N, -1)
         self.tox_event = np.zeros(N, bool)
         self.last_tox = np.zeros(N)
+        self.damage = np.zeros(N)               # permanent toxicity so far
         self.last_test = np.zeros((N, s.params.n_markers), bool)
         self.just_died = np.zeros(0, int)
         self.escapes = []                       # (patient, month, drug), for traces
@@ -123,6 +124,12 @@ class World:
 
     def alive(self):
         return np.flatnonzero((self.s.arrival <= self.month) & (self.death_month < 0))
+
+    def continuing(self, i, d):
+        """Was patient i[n] already on drug d[n] last month?"""
+        if self.month == 0:
+            return np.zeros(len(i), bool)
+        return (self.given[self.month - 1, i] == np.asarray(d)[:, None]).any(1)
 
     def existing_drugs(self):
         return np.flatnonzero(self.s.drug_month <= self.month)
@@ -143,7 +150,7 @@ class World:
         markers = self.last_test[i].astype(float)
         markers[:, s.assay_month > self.month] = np.nan
         load = np.maximum(np.maximum(L, -99) + p.load_noise * s.z_load[i, age], p.load_floor)
-        ps = 90 - 12 * np.clip(L, 0, 6) - 25 * self.last_tox[i] - 8 * s.frailty[i] \
+        ps = 90 - 12 * np.clip(L, 0, 6) - 25 * (self.last_tox[i] + self.damage[i]) - 8 * s.frailty[i] \
             + p.ps_noise * s.z_ps[i, age]
         return Observation(self.month, i, age, markers, load, np.clip(ps, 0, 100),
                            self.tox_event[i].copy(), self.just_died.copy(),
@@ -168,10 +175,11 @@ class World:
         for k in range(p.max_drugs_at_once):
             d = drugs[:, k]
             on = d >= 0
+            strength = np.where(self.continuing(i, d), 1.0, p.first_month_effect)[:, None]
             hit = self.markers[i][np.arange(len(i)), :, s.target[d]] & (s.target[d] >= 0)[:, None]
             std = np.flatnonzero(on & (d < p.n_standard_drugs))
-            kill += on[:, None] * s.target_kill[d][:, None] * hit
-            kill[std] += s.base_kill[d[std]][:, None] * self.std_sens[i[std], :, d[std]]
+            kill += on[:, None] * s.target_kill[d][:, None] * hit * strength
+            kill[std] += strength[std] * s.base_kill[d[std]][:, None] * self.std_sens[i[std], :, d[std]]
             self.std_sens[i[std], :, d[std]] *= 1 - p.standard_tolerance
             tox += on * (s.tox[d] + p.tox_marker_extra * bulk[np.arange(len(i)), s.tox_marker[d]])
             # Escape: a hit clone throws off a copy lacking the target
@@ -189,13 +197,14 @@ class World:
                     self.std_sens[pid, f] = self.std_sens[pid, c]
                     self.escapes.append((pid, self.month, d[row]))
                     # an escapee starts out growing free of this drug only
-                    kill[row, f] = kill[row, c] - s.target_kill[d[row]]
+                    kill[row, f] = kill[row, c] - s.target_kill[d[row]] * strength[row, 0]
         self.size[i] += self.growth[i] - kill
         self.size[i] = np.where(self.size[i] < p.cure_log_size, -np.inf, self.size[i])
 
         mid = (np.maximum(start_load, -99) + np.maximum(log_load(self.size[i]), -99)) / 2
         self.cumhaz[i] += np.exp(s.frailty[i]) * (np.exp(p.hazard_a + p.hazard_b * mid)
-                                                  + p.hazard_tox * tox)
+                                                  + p.hazard_tox * (tox + self.damage[i]))
+        self.damage[i] += p.tox_lasting * tox
         self.tox_event[i] = s.u_tox[i, age] < 1 - np.exp(-tox)
         self.last_tox[i] = tox
         dead = i[self.cumhaz[i] > s.death_threshold[i]]

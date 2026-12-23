@@ -14,7 +14,7 @@ from regimes import run, RandomDrugs
 from runs import Run
 
 CLEAN = dict(max_founder_clones=1, resist_low=1e-12, resist_high=1e-11, standard_tolerance=0.0,
-             n_assayable_at_start=12)
+             n_assayable_at_start=12, first_month_effect=1.0)
 WORLDS = {"Simplified tumors": (CLEAN, "fixed"), "Full world": ({}, "fixed"),
           "Full world, switch on bad scans": ({}, "progression"),
           "Full world, no claimed targets": (dict(p_claim_right=0.0), "fixed")}

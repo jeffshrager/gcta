@@ -8,7 +8,7 @@ LOAD MODEL. For each patient, month to month:
     seen load  = true load + scan noise
 Drug effects are shared by all patients: the typical drug's effect, and for each drug
 its departure from typical, one adjustment per marker, and a drift with months of
-exposure. The typical effect is learned, and is where a new drug starts. Differencing noisy
+exposure. There is also a one-time cost of starting any drug. The typical effect is learned, and is where a new drug starts. Differencing noisy
 scans would make a drug look good merely because it was started after an unlucky
 scan. Instead each patient gets a Kalman filter, run on the scans AND on the drug
 covariates (de Jong's augmented filter). What comes out is an ordinary Bayesian
@@ -28,12 +28,15 @@ class AdaSettings:
     lam: float = 0.1                # months of life per (nat learned x similar future patient)
     planning_months: int = 60       # how far ahead future patients are counted
     similarity_scale: float = 2.0   # marker mismatches over which similarity fades
-    switch_cost: float = 0.25       # months
+    switch_cost: float = 0.25       # months of expected benefit a switch must gain, at any time
+    settle_cost: float = 1.0        # extra gain needed right after starting a course ...
+    settle_months: int = 3          # ... fading to nothing over this many months
     new_drug_prior: str = "pooled"  # or "best": as good as the current best contender
     typical_prevalence: float = 0.3 # markers are centered here; unknown markers count as average
     growth: tuple = (0.10, 0.10)    # prior mean, sd of average growth
     own_growth_sd: float = 0.05     # patients differ
     shock_sd: float = 0.03
+    starting: tuple = (0.0, 0.10)   # prior mean, sd of the load cost of a drug's first month
     typical: tuple = (0.0, 0.10)    # prior mean, sd of the typical drug's effect
     effect_sd: float = 0.10         # starting guesses; then pooled across drugs
     marker_sd: float = 0.10
@@ -99,20 +102,21 @@ class Regression:
 
 
 class ADA:
-    S = 2                               # shared load columns: growth, number of drugs being taken
+    S = 3                               # shared load columns: growth, drugs being taken, drugs just started
 
     def __init__(self, public, settings=None):
         self.pub, self.a = public, settings or AdaSettings()
         a, M = self.a, public.n_markers
         self.M, self.B, self.D = M, M + 2, 0          # block: average, markers, exposure
-        self.load = Regression(["growth", "typical"], dict(
-            growth=a.growth, typical=a.typical, average=(0.0, a.effect_sd), marker=(0.0, a.marker_sd),
+        self.load = Regression(["growth", "typical", "starting"], dict(
+            growth=a.growth, starting=a.starting, typical=a.typical, average=(0.0, a.effect_sd), marker=(0.0, a.marker_sd),
             claimed=a.claimed, exposure=(0.0, a.exposure_sd)))
         self.toxm = Regression([], dict(average=a.tox, marker=(0.0, a.tox_marker_sd)))
         self.tox_noise = 0.35                         # sd of a yes/no event near these rates
+        self.course = {}                              # patient id -> (drugs, months on them)
         self.pt = {}                                  # patient id -> row in the arrays below
         self.m0 = np.zeros((0, 2))                    # filter: (load, own growth), covariates zero
-        self.Mb = np.zeros((0, 2, 2))                 # ... and its dependence on the coefficients
+        self.Mb = np.zeros((0, 2, self.S))                 # ... and its dependence on the coefficients
         self.P = np.zeros((0, 2, 2))
         self.exposure = np.zeros((0, 0))
         self.last = None                              # (rows, markers, drugs) of last month's decision
@@ -157,10 +161,10 @@ class ADA:
         self._grow(obs.claimed)                    # drugs are numbered in order of appearance
         self.months += 1
         if self.last is not None:
-            rows, xm, drugs, tau = self.last
+            rows, xm, drugs, tau, started = self.last
             n = len(rows)
             X, XT = np.zeros((n, self.load.n)), np.zeros((n, self.toxm.n))
-            X[:, 0], X[:, 1] = 1, (drugs >= 0).sum(1)
+            X[:, 0], X[:, 1], X[:, 2] = 1, (drugs >= 0).sum(1), started
             for k in range(drugs.shape[1]):
                 on = np.flatnonzero(drugs[:, k] >= 0)
                 d = drugs[on, k]
@@ -191,7 +195,7 @@ class ADA:
             e = obs.load[now[vis]] - self.m0[v, 0]
             E = self.Mb[v, 0].copy()
             if len(v):
-                pv = S + np.einsum("ij,jk,ik->i", E, self.load.cov, E)
+                pv = S + ((E @ self.load.cov) * E).sum(1)
                 self.zz[0] += ((e - E @ self.load.mean) ** 2 / pv).sum()
                 self.zz[1] += len(v)
             self.load.add(E / np.sqrt(S)[:, None], e / np.sqrt(S))
@@ -241,7 +245,7 @@ class ADA:
         """Current load: mean and variance."""
         Mb = self.Mb[rows, 0]
         return (self.m0[rows, 0] + Mb @ self.load.mean,
-                self.P[rows, 0, 0] + np.einsum("ij,jk,ik->i", Mb, self.load.cov, Mb))
+                self.P[rows, 0, 0] + ((Mb @ self.load.cov) * Mb).sum(1))
 
     def predict(self, obs, options):
         """Monthly drift in load (mean, sd), toxicity, and information, patients x options."""
@@ -274,19 +278,28 @@ class ADA:
         info = 0.5 * np.log1p(own / S[:, None])               # nats, from one patient-month
         return drift, np.sqrt(np.maximum(var + own, 1e-12)), tox, info
 
-    def _survival(self, obs, drift, sd, tox):
+    def _survival(self, obs, drift, sd, tox, starting):
         """Expected months lived within the horizon, averaging over uncertainty in the drift."""
         rows = np.array([self.pt[i] for i in obs.ids], int)
-        L = self._load_now(rows)[0][:, None]
+        L = self._load_now(rows)[0][:, None] + starting * max(self.load.mean[2], 0)
         a, b, c = self.risk[0], self.risk[1], np.exp(self.risk[2])
         z, wt = np.polynomial.hermite_e.hermegauss(5)
         total = np.zeros_like(drift)
         for zk, wk in zip(z, wt / wt.sum()):
-            H = 0
+            step = b * (drift + zk * sd)
+            h, up, H = np.exp(np.minimum(a + b * L + step / 2, 5)), np.exp(np.minimum(step, 5)), 0
             for t in range(1, self.a.horizon + 1):
-                H = H + np.exp(np.clip(a + b * (L + (drift + zk * sd) * (t - .5)), -30, 5)) + c * tox
+                H = H + h + c * tox
                 total += wk * np.exp(-H)
+                h = np.minimum(h * up, 150)
         return total
+
+    def _starts(self, ids, options):
+        """How many drugs each patient would be newly starting under each option."""
+        nothing = (-1,) * options.shape[1]
+        on = np.array([self.course.get(i, (nothing, 0))[0] for i in ids]).reshape(-1, options.shape[1])
+        new = ~(options[None, :, :, None] == on[:, None, None, :]).any(3)
+        return ((options >= 0)[None] & new).sum(2)
 
     def similar_future_patients(self, obs):
         past = np.array(self.seen_markers[-200:])
@@ -295,20 +308,29 @@ class ADA:
         return near * len(self.pt) / max(self.months, 1) * self.a.planning_months
 
     def rank(self, obs, options=None, current=None, lam=None):
-        """Rank options (default: nothing, or any one drug) for every living patient."""
+        """Rank options (default: nothing, or any one drug) for every living patient.
+        current: what each is on now; a row of -2 means just diagnosed, so nothing to switch from."""
         lam = self.a.lam if lam is None else lam
         K = self.pub.max_drugs_at_once
         if options is None:
             options = np.full((len(obs.drugs) + 1, K), -1)
             options[1:, 0] = obs.drugs
         drift, sd, tox, info = self.predict(obs, options)
-        benefit = self._survival(obs, drift, sd, tox)
+        benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options))
         bonus = lam * info * self.similar_future_patients(obs)[:, None]
         score = benefit + bonus
         if current is not None:
             same = (np.sort(options, 1)[None] == np.sort(current, 1)[:, None]).all(2)
-            score = score - self.a.switch_cost * ~same
+            score = score - self.switching_cost(obs)[:, None] * (~same & (current[:, :1] > -2))
         return Ranking(options, np.argsort(-score, 1, kind="stable"), score, benefit, bonus, drift, sd, tox)
+
+    def switching_cost(self, obs):
+        """Guards against thrashing: a new course gets time to show what it does, unless
+        the case for leaving is strong. A failing or toxic drug loses expected benefit,
+        so it can still be left early."""
+        on = np.array([self.course.get(i, (None, 0))[1] for i in obs.ids], float)
+        new = np.maximum(0, 1 - on / self.a.settle_months) * (on > 0)
+        return self.a.switch_cost + self.a.settle_cost * new
 
     def decided(self, obs, drugs):
         """Record what patients actually got (not necessarily what was recommended)."""
@@ -320,7 +342,13 @@ class ADA:
             on = np.flatnonzero(drugs[:, k] >= 0)
             cols = drugs[on, k][:, None] * (self.M + 1) + np.arange(self.M + 1)
             tau[on] += -np.log1p(-np.clip((XT[on] * self.toxm.mean[cols]).sum(1), 0, 0.95))
-        self.last, self.ids_last = (rows, xm, np.array(drugs), tau), obs.ids.copy()
+        nothing = (-1,) * drugs.shape[1]
+        on = np.array([self.course.get(i, (nothing, 0))[0] for i in obs.ids]).reshape(-1, drugs.shape[1])
+        started = ((drugs >= 0) & ~(drugs[:, :, None] == on[:, None, :]).any(2)).sum(1)
+        self.last, self.ids_last = (rows, xm, np.array(drugs), tau, started), obs.ids.copy()
+        for pid, ds in zip(obs.ids, np.sort(drugs, 1)):
+            was, n = self.course.get(pid, (None, 0))
+            self.course[pid] = (tuple(ds), n + 1 if was == tuple(ds) else 1)
 
     # ------------------------------------------------------------------ what it believes
     def marker_effects(self):

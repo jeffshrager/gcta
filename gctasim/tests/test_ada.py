@@ -7,7 +7,7 @@ from ada import ADA, AdaSettings
 
 # A world that matches the ADA's assumptions: one clone, no escape, no wearing off, all markers tested
 CLEAN = dict(max_founder_clones=1, resist_low=1e-12, resist_high=1e-11, standard_tolerance=0.0,
-             n_assayable_at_start=12, arrival_months=60, followup_months=12)
+             n_assayable_at_start=12, first_month_effect=1.0, arrival_months=60, followup_months=12)
 
 
 def true_effects(s):
@@ -37,6 +37,7 @@ def test_matches_brute_force_posterior():
                 ys.append(o.load[k])
                 d = w.given[o.month, pid, 0]
                 x = np.zeros(n); x[:2] = 1
+                x[2] = o.month == 0 or w.given[o.month - 1, pid, 0] != d
                 c = ada.S + d * ada.B
                 x[c], x[c + 1:c + 1 + ada.M], x[c + ada.M + 1] = 1, o.markers[k] - a.typical_prevalence, np.log1p(exp[d])
                 exp[d] += 1
@@ -197,3 +198,19 @@ def test_survives_everyone_dying():
     p = Params(arrival_months=6, followup_months=40, hazard_a=-1.5)
     run(Scenario(p, 0), RandomDrugs(watch=watch))
     assert empty and set(empty) == {0}
+
+
+def test_settling_in_reduces_thrashing_but_allows_escape():
+    from regimes import GCTA
+    from metrics import switching
+    s = Scenario(Params(arrival_months=40, followup_months=12), 0)
+    loose = switching(run(s, GCTA(AdaSettings(switch_cost=0, settle_cost=0))))
+    firm = switching(run(s, GCTA(AdaSettings(switch_cost=0.25, settle_cost=1.0))))
+    assert 0 < firm["switches_per_year"] < loose["switches_per_year"]
+    assert firm["short_courses"] < loose["short_courses"]
+
+
+def test_learns_that_starting_a_drug_costs():
+    r = RandomDrugs(every=2, p_none=0.15)
+    run(Scenario(Params(first_month_effect=0.0, standard_effect=0.3, mediocre_effect=0.3), 0), r)
+    assert r.ada.load.mean[2] > 3 * np.sqrt(r.ada.load.cov[2, 2])

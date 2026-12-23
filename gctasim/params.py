@@ -41,12 +41,14 @@ class Params:
     tox_mean: float = 0.12           # baseline toxicity intensity per month
     tox_harmful: float = 0.60
     tox_marker_extra: float = 0.30   # added when the hidden toxicity marker is present
+    tox_lasting: float = 0.10        # share of each month's toxicity that becomes permanent
     resist_low: float = 0.01         # monthly chance a treated clone throws off an escapee
     resist_high: float = 0.20
     escape_fraction: float = 0.02    # size of an escapee relative to its parent
+    first_month_effect: float = 0.5  # share of its kill a drug delivers in the month it is (re)started
     max_drugs_at_once: int = 2
 
-    # --- Death: monthly hazard = exp(frailty) * (exp(a + b*logload) + c*toxicity)
+    # --- Death: monthly hazard = exp(frailty) * (exp(a + b*logload) + c*(toxicity + permanent damage))
     hazard_a: float = -4.5
     hazard_b: float = 1.3
     hazard_tox: float = 0.05
