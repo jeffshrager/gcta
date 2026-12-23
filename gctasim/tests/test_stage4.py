@@ -88,3 +88,9 @@ def test_dropout_is_not_random():
     leave = lambda who, treated: np.mean([ppl.drops_out(i, s.arrival[i] + m, treated) for i in who for m in range(10)])
     fit, frail = np.flatnonzero(~ppl.frail), np.flatnonzero(ppl.frail)
     assert leave(fit, 0) > 1.5 * leave(fit, 1) and leave(frail, 1) > 1.5 * leave(fit, 1)
+
+
+def test_circle_c_can_be_limited_to_single_drugs():
+    s = Scenario(P, 1)
+    w = run(s, GCTA(lam=0, surprise=True, circle_c=True, pairs=False))
+    assert len(w.biopsies) and (w.given[:, :, 1] == -1).all()

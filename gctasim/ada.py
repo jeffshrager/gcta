@@ -348,7 +348,7 @@ class ADA:
             options[1:, 0] = obs.drugs
         drift, sd, tox, info = self.predict(obs, options)
         benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options))
-        bonus = lam * info * self.similar_future_patients(obs)[:, None]
+        bonus = lam * info * self.similar_future_patients(obs)[:, None] if lam else 0 * info
         score = benefit + bonus
         if current is not None:
             same = (np.sort(options, 1)[None] == np.sort(current, 1)[:, None]).all(2)

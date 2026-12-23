@@ -150,10 +150,11 @@ class GCTA(Regime):
     after_soc=True   equal access with trials: new drugs only after progressing on a standard one"""
 
     def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None,
-                 surprise=False, circle_c=False, after_soc=False):
+                 surprise=False, circle_c=False, after_soc=False, pairs=True):
         self.name, self.redecide, self.lam = name, redecide, lam
         self.randomize, self.close, self.settings = randomize, close, ada
         self.surprise, self.wants_lab, self.after_soc = surprise, circle_c, after_soc
+        self.pairs = pairs
 
     def start(self, params, rng):
         super().start(params, rng)
@@ -162,8 +163,8 @@ class GCTA(Regime):
         self.ada.react = self.surprise
         self.failed, self.course_low = set(), {}
         if self.wants_lab:
-            from circle_c import CircleC
-            self.circle = CircleC(self.lab)
+            from circle_c import CircleC, CircleSettings
+            self.circle = CircleC(self.lab, CircleSettings(pairs=self.pairs))
 
     def available(self, obs):
         if self.after_soc:

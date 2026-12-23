@@ -15,6 +15,7 @@ class CircleSettings:
     again_after: int = 6          # months before the same patient can be studied again
     hopeless: float = 0.1         # "no acceptable option": the best drug gains less than this (months)
     plan_months: int = 6          # an improvised plan is kept this long unless it fails
+    pairs: bool = True            # may an improvised plan combine two drugs?
     gain: float = 0.25            # months an improvised plan must add over the usual advice
     test_effect: float = -0.10    # an untested marker is proposed as a test when a drug's
     test_z: float = 2.0           # effect on it is at least this large and this certain
@@ -64,7 +65,8 @@ class CircleC:
         T = ada.toxm.mean.reshape(D, ada.M + 1)
         tox = -np.log1p(-np.clip(T[:, 0] + T[:, 1:] @ xc[0], 0, .95))
         eff, tox = np.vstack([eff, 0 * eff[:1]]), np.r_[tox, 0]     # last row = no drug
-        pairs = [(d, D) for d in obs.drugs] + [(d, e) for i, d in enumerate(obs.drugs) for e in obs.drugs[i + 1:]]
+        pairs = [(d, D) for d in obs.drugs] + [(d, e) for i, d in enumerate(obs.drugs) for e in obs.drugs[i + 1:]
+                                             if self.a.pairs]
         now = tuple(d if d >= 0 else D for d in advice)
         P = np.array([now, *pairs])
         on = set(ada.course.get(obs.ids[n], ((), 0))[0])
