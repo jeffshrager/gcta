@@ -89,3 +89,10 @@ def test_first_month_is_weaker():
         i = np.flatnonzero((s.arrival == 0) & np.isfinite(s.clone_size[:, 0]))
         same = np.allclose(w.size[i, 0], idle.size[i, 0])
         assert same if m == 0 else not same
+
+def test_disease_is_locked():
+    """The defaults were fixed before regimes were compared, so the world can't be tuned
+    until one wins. Vary parameters in sweeps (Params(x=...)), not here."""
+    import json, pathlib
+    locked = json.loads((pathlib.Path(__file__).parents[1] / "locked.json").read_text())
+    assert Params().asdict() == locked["params"]
