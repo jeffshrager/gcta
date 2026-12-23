@@ -204,8 +204,8 @@ def test_settling_in_reduces_thrashing_but_allows_escape():
     from regimes import GCTA
     from metrics import switching
     s = Scenario(Params(arrival_months=40, followup_months=12), 0)
-    loose = switching(run(s, GCTA(AdaSettings(switch_cost=0, settle_cost=0))))
-    firm = switching(run(s, GCTA(AdaSettings(switch_cost=0.25, settle_cost=1.0))))
+    loose = switching(run(s, GCTA(ada=AdaSettings(switch_cost=0, settle_cost=0))))
+    firm = switching(run(s, GCTA(ada=AdaSettings(switch_cost=0.25, settle_cost=1.0))))
     assert 0 < firm["switches_per_year"] < loose["switches_per_year"]
     assert firm["short_courses"] < loose["short_courses"]
 

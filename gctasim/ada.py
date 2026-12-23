@@ -113,6 +113,7 @@ class ADA:
             claimed=a.claimed, exposure=(0.0, a.exposure_sd)))
         self.toxm = Regression([], dict(average=a.tox, marker=(0.0, a.tox_marker_sd)))
         self.tox_noise = 0.35                         # sd of a yes/no event near these rates
+        self.seen_at = {}                             # patient id -> markers when first seen
         self.course = {}                              # patient id -> (drugs, months on them)
         self.pt = {}                                  # patient id -> row in the arrays below
         self.m0 = np.zeros((0, 2))                    # filter: (load, own growth), covariates zero
@@ -211,11 +212,17 @@ class ADA:
             self.toxm.solve()
         self._admit(obs)
 
+    def forget(self, pid):
+        """Stop following a patient. What was learned from them stays."""
+        self.pt.pop(pid, None)
+        self.course.pop(pid, None)
+
     def _admit(self, obs):
         new = [n for n, pid in enumerate(obs.ids) if pid not in self.pt]
         for n in new:
-            self.pt[obs.ids[n]] = len(self.pt)
+            self.pt[obs.ids[n]] = len(self.seen_markers)
             self.seen_markers.append(obs.markers[n])
+            self.seen_at[obs.ids[n]] = obs.markers[n]
         k = len(new)
         if k:
             m = np.zeros((k, 2)); m[:, 0] = obs.load[new]
@@ -351,6 +358,19 @@ class ADA:
             self.course[pid] = (tuple(ds), n + 1 if was == tuple(ds) else 1)
 
     # ------------------------------------------------------------------ what it believes
+    def versus(self, drugs, markers, standard):
+        """Contrast vectors, drugs x patients x coefficients: each drug's monthly effect on load
+        minus the average standard drug's, a few months into treatment. Negative = better."""
+        xm = self._centered(np.atleast_2d(markers))
+        V = np.zeros((len(drugs), len(xm), self.load.n))
+        for k, d in enumerate(drugs):
+            for e, wt in [(d, 1.0)] + [(s, -1.0 / len(standard)) for s in standard]:
+                c = self.S + e * self.B
+                V[k, :, c] += wt
+                V[k, :, c + 1:c + 1 + self.M] += wt * xm
+                V[k, :, c + self.M + 1] += wt * np.log1p(3)
+        return V
+
     def marker_effects(self):
         """Posterior mean and sd of each marker's effect on load, drugs x markers."""
         c = self.S + np.arange(self.D)[:, None] * self.B + 1 + np.arange(self.M)

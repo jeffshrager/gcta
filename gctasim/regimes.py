@@ -3,20 +3,38 @@ Oracle, which is handed the World because knowing the truth is its job."""
 import numpy as np
 
 
-def run(scenario, regime):
+def run(scenario, regime, judge=False):
+    """judge=True also records, for every move from a standard drug to a new one,
+    whether the new drug was truly better for that patient (world.moves)."""
     from world import World
     w = World(scenario)
+    w.moves = []
     if isinstance(regime, Oracle):
         regime.world = w
     regime.start(scenario.params.public(), np.random.default_rng([scenario.seed, 12345]))
     for _ in range(scenario.months):
         obs = w.observe()
-        w.step(obs.ids, regime.decide(obs))
+        drugs = regime.decide(obs)
+        if judge and w.month:
+            judge_moves(w, obs.ids, drugs)
+        w.step(obs.ids, drugs)
     return w
+
+
+def judge_moves(w, ids, drugs):
+    was, now = w.given[w.month - 1, ids], np.asarray(drugs)
+    S, D = w.s.params.n_standard_drugs, w.s.n_drugs
+    rows = np.flatnonzero((was[:, 0] >= 0) & (was < S).all(1) & (now >= S).any(1))
+    if len(rows):
+        cost = Oracle().true_cost(w, ids)
+        new = cost(rows, now[rows, 0] % (D + 1), now[rows, 1] % (D + 1))
+        old = cost(rows, was[rows, 0] % (D + 1), was[rows, 1] % (D + 1))
+        w.moves += list(new < old)
 
 
 class Regime:
     name = "?"
+    watch = None        # optional onlooker, called with (ada, month) after each month's learning
 
     def start(self, params, rng):
         self.p, self.rng = params, rng
@@ -96,22 +114,42 @@ class RandomDrugs(Regime):
 
 
 class GCTA(Regime):
-    """Every patient, every drug, re-ranked every month from everyone's data."""
-    name = "GCTA"
+    """Every patient, every drug, ranked from everyone's data. The ladder:
+    redecide=False   choose at diagnosis, then again only on progression
+    lam=0            ignore what a choice would teach
+    randomize=True   when a new choice is a close call, pick among the close options at random"""
 
-    def __init__(self, ada=None):
-        self.settings = ada
+    def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None):
+        self.name, self.redecide, self.lam = name, redecide, lam
+        self.randomize, self.close, self.settings = randomize, close, ada
 
     def start(self, params, rng):
         super().start(params, rng)
         from ada import ADA
-        self.ada, self.now = ADA(params, self.settings), {}
+        self.ada, self.now, self.nadir = ADA(params, self.settings), {}, {}
 
     def decide(self, obs):
         self.ada.learn(obs)
+        if self.watch:
+            self.watch(self.ada, obs.month)
         new = (-2,) * self.p.max_drugs_at_once              # a first treatment is not a switch
         current = np.array([self.now.get(i, new) for i in obs.ids]).reshape(-1, len(new))
-        out = self.ada.rank(obs, current=current).top()
+        rk = self.ada.rank(obs, current=current, lam=self.lam)
+        out = rk.top()
+        if self.randomize and len(out):
+            best = np.take_along_axis(rk.score, rk.order[:, :1], 1)
+            near = rk.score >= best - self.close
+            pick = rk.options[(self.rng.random(near.shape) * near).argmax(1)]
+            moving = (out != current).any(1)
+            out = np.where(moving[:, None], pick, out)
+        if not self.redecide:
+            for n, pid in enumerate(obs.ids):
+                low = self.nadir.get(pid, np.inf)
+                if pid in self.now and obs.load[n] <= low + self.p.progression_rise:
+                    out[n] = self.now[pid]
+                    self.nadir[pid] = min(low, obs.load[n])
+                else:
+                    self.nadir[pid] = obs.load[n]
         self.ada.decided(obs, out)
         self.now = {i: tuple(d) for i, d in zip(obs.ids, out)}
         return out
@@ -128,15 +166,12 @@ class Oracle(Regime):
         self.pairs, self.horizon, self.prune = pairs, horizon, prune
         self.name = "Oracle" if pairs else "Oracle, one drug at a time"
 
-    def decide(self, obs):
-        w, s = self.world, self.world.s
-        p = s.params
-        out = self.blank(obs)
-        i, D = obs.ids, s.n_drugs
-        if not len(i):
-            return out
+    def true_cost(self, w, i):
+        """Returns cost(rows, a, b): the true hazard ahead for patients i[rows] on drugs a and b,
+        where drug number D means none. Also leaves the kill and toxicity tables on self."""
+        s, p = w.s, w.s.params
+        D = s.n_drugs
         size, mk, g = w.size[i], w.markers[i], w.growth[i]
-        there = np.isfinite(size)
         # Per patient, drug and clone. The extra last drug means "no drug".
         hit = mk[:, :, s.target].transpose(0, 2, 1) & (s.target >= 0)[None, :, None]
         pad = lambda x: np.concatenate([x, np.zeros_like(x[:, :1])], 1)
@@ -147,11 +182,25 @@ class Oracle(Regime):
         K = HK + B
         E = pad(s.resist[None, :, None] * hit)
         T = pad(s.tox + p.tox_marker_extra * mk[:, 0][:, s.tox_marker])
+        start = np.ones((len(i), D + 1))                   # first month at reduced strength
+        for d in w.existing_drugs():
+            start[~w.continuing(i, np.full(len(i), d)), d] = p.first_month_effect
+        late = (1 - start)[:, :, None] * K                 # kill missed while a drug takes hold
+        self.world, self.K, self.T = w, K, T
+        return lambda r, a, b: self.cost(size[r], late[r, a] + late[r, b], g[r], HK[r, a] + HK[r, b],
+                                         B[r, a] + B[r, b], T[r, a] + T[r, b],
+                                         E[r, a], E[r, b], HK[r, a], HK[r, b])
 
+    def decide(self, obs):
+        w, out, i, D = self.world, self.blank(obs), obs.ids, self.world.s.n_drugs
+        if not len(i):
+            return out
+        cost = self.true_cost(w, i)
+        there = np.isfinite(w.size[i])
         ok = np.zeros((len(i), D), bool)
         ok[:, obs.drugs] = True
         if self.prune:
-            ok &= ((K[:, :D] > 0) & there[:, None]).any(-1) | (T[:, :D] <= 0)
+            ok &= ((self.K[:, :D] > 0) & there[:, None]).any(-1) | (self.T[:, :D] <= 0)
             ok &= there.any(1)[:, None]
         # Every (patient, option) as one row; "no drug" first so that it wins ties
         opts = [(np.arange(len(i)), np.full(len(i), D), np.full(len(i), D))]
@@ -160,13 +209,8 @@ class Oracle(Regime):
         if self.pairs:
             opts.append(np.nonzero(ok[:, :, None] & ok[:, None, :] & np.triu(np.ones((D, D), bool), 1)))
         r, a, b = [np.concatenate(x) for x in zip(*opts)]
-        start = np.ones((len(i), D + 1))                   # first month at reduced strength
-        for d in obs.drugs:
-            start[~w.continuing(i, np.full(len(i), d)), d] = p.first_month_effect
-        late = (1 - start)[:, :, None] * K                 # kill missed while a drug takes hold
-        cost = self.cost(size[r] + 0.0, late[r, a] + late[r, b], g[r], HK[r, a] + HK[r, b], B[r, a] + B[r, b], T[r, a] + T[r, b],
-                         E[r, a], E[r, b], HK[r, a], HK[r, b])
-        order = np.lexsort((cost, r))                      # stable: ties keep option order
+        c = cost(r, a, b)
+        order = np.lexsort((c, r))                         # stable: ties keep option order
         best = order[np.r_[True, np.diff(r[order]) > 0]]
         out[r[best], 0] = np.where(a[best] < D, a[best], -1)
         out[r[best], 1] = np.where(b[best] < D, b[best], -1)

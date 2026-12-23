@@ -19,7 +19,7 @@ def one(job):
     rule, seed = job
     if rule in RULES:
         a, b = RULES[rule]
-        r = GCTA(AdaSettings(switch_cost=a, settle_cost=b))
+        r = GCTA(ada=AdaSettings(switch_cost=a, settle_cost=b))
     else:
         r = UsualCare() if rule == "usual care" else Oracle(pairs=False)
     w = run(Scenario(Params(), seed), r)
