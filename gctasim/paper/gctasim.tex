@@ -144,7 +144,8 @@ The switching cost guards against \emph{thrashing}, changing treatment too fast 
 \toprule
 Usual care & Standard drugs in random order, changing on progression, then supportive care. \\
 Randomized trials & Usual care, plus trials. After progression on a standard drug a patient may enter phase 1 (15 patients), then a randomized phase 2/3 against usual care. Approved drugs become available to all. \\
-Adaptive trials & The same pipeline, but the ADA, learning from trial patients only, assigns arms by Thompson sampling (at least 25\% to control) and decides when a drug has won. \\
+Adaptive trials & The same pipeline, but the ADA, learning from trial patients only, assigns arms by Thompson sampling (at least 25\% to control) and decides when a drug has won. It pools what it learns, controls included, across all open drugs. \\
+Platform trials & Randomized trials that share one control group. Tested in Section~\ref{sec:platform}. \\
 \midrule
 GCTA, equal access & The ADA ranks options for everyone each month, but new drugs only after progression on a standard drug, as in the trials. \\
 GCTA, monthly & The same, with every drug available from diagnosis. $\lambda = 0$. \\
@@ -189,7 +190,7 @@ patients who have its target. The same standard applies to every regime. For ran
 
 Differences are paired by history, with 95\% $t$ intervals across histories. They are not adjusted for multiple comparisons. They describe variation between simulated histories only, not uncertainty about whether the model is right.
 
-Development went in stages. A first set of ten histories (seeds 0--9) was used to examine GCTA's components. The main comparison and the sweeps used histories not seen before (from seed 100), as did the hostile worlds (from seed 200) and the test of how misleading scans must be (from seed 300).
+Development went in stages. A first set of ten histories (seeds 0--9) was used to examine GCTA's components. The main comparison and the sweeps used histories not seen before (from seed 100), as did the hostile worlds (from seed 200), the test of how misleading scans must be (from seed 300), and the comparison with platform trials (from seed 400).
 
 \section{Results}
 
@@ -287,6 +288,8 @@ These sweeps failed to find a condition in which GCTA loses. That may say as muc
 
 \input{tipping_results}
 
+\input{platform_results}
+
 \section{Discussion}
 
 \input{discussion_main}
@@ -319,9 +322,9 @@ Table~\ref{tab:issues} takes the original proposal's ten issues in turn.
 \begin{itemize}\itemsep2pt
 \item \textbf{The disease is invented.} The size of GCTA's advantage in months has no direct meaning for any real cancer. Only the comparisons, and how they change with conditions, are informative.
 \item \textbf{The ADA knows a good deal.} Outside the hostile worlds, its model has nearly the same form as the disease, and it is told the noise in the scans.
-\item \textbf{One team built both sides.} We chose the disease, the trials, and GCTA. Someone who runs trials might design better ones. Ours are typical rather than optimal, and we did not simulate platform trials with a shared control arm.
+\item \textbf{One team built both sides.} We chose the disease, the trials, and GCTA. Someone who runs trials might design better ones. Our platform trial is a plain one, with fixed randomization and either progression or survival as its endpoint. A platform that used scans and survival together might do better.
 \item \textbf{Confounding took one form.} Doctors sensed frailty and aggressiveness, with fixed strength. Real reasons for overriding advice are more varied.
-\item \textbf{Mirages are crude.} They fool scans in every patient, while a good drug works only in those with its target, so a mirage is easier to fall for than its strength alone suggests. How common and how strong such drugs are in practice we do not know.
+\item \textbf{We do not know how common misleading drugs are.} The results depend strongly on how many there are, how convincing they are, and whether they mislead in all patients or only some.
 \item \textbf{Nothing has a price.} Drugs, biopsies, and data collection are free, and manufacturers supply unproven drugs to all.
 \item \textbf{``Proven'' is judged by the ADA.} This gives every regime the same standard, but a regulator might not accept it.
 \item \textbf{The benchmark is not a true upper bound.} It knows the tumor and drugs, but looks only a year ahead.
@@ -387,12 +390,12 @@ Surprise carried to next month & 0.7 & Starting cost $\sigma$ & 0 (0.10) \\
 
 \section{Checks on the model}
 
-An automated suite of 66 tests covers the simulation. The checks that bear most on the conclusions are these.
+An automated suite of 70 tests covers the simulation. The checks that bear most on the conclusions are these.
 
 \begin{itemize}\itemsep2pt
 \item Regimes run on one seed meet identical patients, drugs, and luck, and are given only public settings.
 \item With treatments assigned at random and changed on a fixed schedule, the ADA's average error in drug effects over 60 histories was 0.0020 per month (standard error 0.0006), and 0.0006 (0.0007) when treatment changed on progression, against typical effects of about 0.04. Its 90\% intervals contained the truth 97--98\% of the time, so it is somewhat overcautious.
-\item On useless drugs, randomized trials approved 1.8\% ($n = 924$) and adaptive trials 2.4\% ($n = 254$). The adaptive threshold was set to match the randomized error rate.
+\item On useless drugs, randomized trials approved 1.8\% ($n = 924$) and adaptive trials 2.4\% ($n = 254$). Platform trials approved 2.7\% ($n = 377$) with a progression endpoint and 0.9\% ($n = 323$) with a survival endpoint. The adaptive threshold was set to match the randomized error rate.
 \item With every added feature switched off, the code reproduces earlier results exactly.
 \end{itemize}
 

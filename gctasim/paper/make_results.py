@@ -139,6 +139,12 @@ table("tipping", "World & GCTA, full & + death watch & + joint model",
       [[c, *[pm(*g.loc[(c, r)][["gain", "plus_minus"]]) for r in ("GCTA", "GCTA + death watch", "GCTA + joint model")]]
        for c in m.index], "lrrr")
 
+# ---- Platform trials
+m = read("stage8", "mean36").set_index("regime")
+two = lambda c: c if c == "Honest" else c.split(",")[0].replace(" at ", ", ").replace("%", r"\%")
+table("platform", r" & & \multicolumn{2}{c}{Fool everyone} & \multicolumn{4}{c}{Fool carriers only} \\" + "\nRegime & "
+      + " & ".join(map(two, m.columns)), [[r, *[num(v) for v in m.loc[r]]] for r in m.index], "l" + "r" * len(m.columns))
+
 # ---- Hostile worlds
 if glob.glob(os.path.join(latest("stage6"), "paired_differences.csv")):
     m = read("stage6", "mean36").set_index("regime"); W = list(m.columns)

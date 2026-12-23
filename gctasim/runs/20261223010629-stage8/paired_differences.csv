@@ -1,0 +1,449 @@
+condition,regime,versus,gain,plus_minus,histories_better
+Honest,"GCTA, equal access",Usual care,2.8263519266205264,0.6330108865841543,1.0
+Honest,GCTA,Usual care,3.2694840526269573,0.6823034194590536,1.0
+Honest,GCTA + death watch,Usual care,2.7145024125304307,0.7136471305333214,1.0
+"40% at 50%, everyone","GCTA, equal access",Usual care,0.44691531266497686,0.7584243903001431,0.4375
+"40% at 50%, everyone",GCTA,Usual care,-0.2759254960094263,0.9449586226821481,0.375
+"40% at 50%, everyone",GCTA + death watch,Usual care,1.18544865724351,0.9860429464062175,0.6875
+"40% at 100%, everyone","GCTA, equal access",Usual care,-0.5927718318829909,0.4235062657050877,0.125
+"40% at 100%, everyone",GCTA,Usual care,-1.819516838413982,0.410799133672012,0.0
+"40% at 100%, everyone",GCTA + death watch,Usual care,-0.3871918525094705,0.9766581036718787,0.3125
+"20% at 50%, carriers","GCTA, equal access",Usual care,2.2476804690556724,0.7115845388515758,1.0
+"20% at 50%, carriers",GCTA,Usual care,2.349278053707261,0.7438682353181291,1.0
+"20% at 50%, carriers",GCTA + death watch,Usual care,2.471485572272039,0.8020972810064068,0.9375
+"20% at 100%, carriers","GCTA, equal access",Usual care,1.6066600743676247,0.766319656714495,0.9375
+"20% at 100%, carriers",GCTA,Usual care,1.0813495587688489,0.733374440474801,0.8125
+"20% at 100%, carriers",GCTA + death watch,Usual care,1.9672613934356928,0.7525383979164691,0.9375
+"40% at 50%, carriers","GCTA, equal access",Usual care,1.8934116305400948,0.7115178856428953,1.0
+"40% at 50%, carriers",GCTA,Usual care,1.803554056534213,0.7875319130609928,0.9375
+"40% at 50%, carriers",GCTA + death watch,Usual care,2.2408759824664664,0.7920825444525111,0.9375
+"40% at 100%, carriers","GCTA, equal access",Usual care,1.0759231734134103,0.7893357594102033,0.875
+"40% at 100%, carriers",GCTA,Usual care,0.36235805865185167,0.6918156670289161,0.625
+"40% at 100%, carriers",GCTA + death watch,Usual care,1.4042173537994334,0.7832778342252517,0.875
+Honest,"Trials, progression",Usual care,0.48722328477207066,0.42462163596320474,0.6875
+Honest,"Trials, survival",Usual care,0.2558397466201726,0.3728094547471616,0.5625
+Honest,Adaptive trials,Usual care,0.8457171001237239,0.49191270611650806,0.75
+Honest,"Platform, progression",Usual care,0.7131730036164652,0.473393704155375,0.8125
+Honest,"Platform, survival",Usual care,0.28567854336778686,0.4165674456035661,0.5
+"40% at 50%, everyone","Trials, progression",Usual care,-0.6336684654832035,0.5231687379638748,0.25
+"40% at 50%, everyone","Trials, survival",Usual care,0.0303003792425528,0.31768892764802487,0.3125
+"40% at 50%, everyone",Adaptive trials,Usual care,-0.5155950131853567,0.6970630314709476,0.3125
+"40% at 50%, everyone","Platform, progression",Usual care,-0.6940297342606879,0.6362568910026964,0.1875
+"40% at 50%, everyone","Platform, survival",Usual care,0.21906756336127164,0.4676557725216742,0.5
+"40% at 100%, everyone","Trials, progression",Usual care,-1.0115051088944704,0.469425633526383,0.125
+"40% at 100%, everyone","Trials, survival",Usual care,-0.017468674018078834,0.2650650990398045,0.3125
+"40% at 100%, everyone",Adaptive trials,Usual care,-0.8492588340422302,0.639359487274155,0.1875
+"40% at 100%, everyone","Platform, progression",Usual care,-0.9985660867544867,0.6302678699574149,0.25
+"40% at 100%, everyone","Platform, survival",Usual care,0.04872446361055682,0.3889723437317751,0.375
+"20% at 50%, carriers","Trials, progression",Usual care,0.2738512960987096,0.4328001932637771,0.5625
+"20% at 50%, carriers","Trials, survival",Usual care,0.21486989683106328,0.32750020638982985,0.5625
+"20% at 50%, carriers",Adaptive trials,Usual care,0.4835439263338087,0.5940539133575689,0.6875
+"20% at 50%, carriers","Platform, progression",Usual care,0.5913677250248782,0.514953240982875,0.75
+"20% at 50%, carriers","Platform, survival",Usual care,0.12303529838662763,0.37153813933987545,0.5
+"20% at 100%, carriers","Trials, progression",Usual care,0.36330434027742786,0.3696550123143578,0.6875
+"20% at 100%, carriers","Trials, survival",Usual care,0.24688960634074042,0.3619991699138858,0.5
+"20% at 100%, carriers",Adaptive trials,Usual care,0.3447313172450325,0.5777016016614306,0.6875
+"20% at 100%, carriers","Platform, progression",Usual care,0.42078150624512456,0.41173307793552605,0.75
+"20% at 100%, carriers","Platform, survival",Usual care,0.3210100377520968,0.4119485176269367,0.625
+"40% at 50%, carriers","Trials, progression",Usual care,0.22683150613642455,0.37932920548601734,0.5625
+"40% at 50%, carriers","Trials, survival",Usual care,0.1461563973004476,0.31824223525300466,0.4375
+"40% at 50%, carriers",Adaptive trials,Usual care,0.21290603254492724,0.6076800046436799,0.5625
+"40% at 50%, carriers","Platform, progression",Usual care,0.37972641589566214,0.5381621367169724,0.625
+"40% at 50%, carriers","Platform, survival",Usual care,0.25301374310490676,0.4008548080423915,0.625
+"40% at 100%, carriers","Trials, progression",Usual care,0.18952367639694856,0.3683139846518292,0.5
+"40% at 100%, carriers","Trials, survival",Usual care,0.2076764461798809,0.3646019960106335,0.4375
+"40% at 100%, carriers",Adaptive trials,Usual care,-0.028905403416378705,0.619712637863862,0.5
+"40% at 100%, carriers","Platform, progression",Usual care,0.2301700361270611,0.5465537503381621,0.5625
+"40% at 100%, carriers","Platform, survival",Usual care,0.2558487813663657,0.4504305932396615,0.4375
+Honest,"GCTA, equal access","Trials, progression",2.339128641848456,0.39812408960521234,1.0
+Honest,GCTA,"Trials, progression",2.7822607678548863,0.43264964188305055,1.0
+Honest,GCTA + death watch,"Trials, progression",2.2272791277583597,0.4594229741554796,1.0
+"40% at 50%, everyone","GCTA, equal access","Trials, progression",1.0805837781481804,0.6473811632660899,0.8125
+"40% at 50%, everyone",GCTA,"Trials, progression",0.35774296947377726,0.6754944314965547,0.5625
+"40% at 50%, everyone",GCTA + death watch,"Trials, progression",1.8191171227267136,0.7725706751447267,0.875
+"40% at 100%, everyone","GCTA, equal access","Trials, progression",0.41873327701147955,0.6432536973295556,0.5625
+"40% at 100%, everyone",GCTA,"Trials, progression",-0.8080117295195115,0.3758360443708262,0.125
+"40% at 100%, everyone",GCTA + death watch,"Trials, progression",0.6243132563849999,0.8945004537125016,0.6875
+"20% at 50%, carriers","GCTA, equal access","Trials, progression",1.973829172956963,0.5210968614267294,1.0
+"20% at 50%, carriers",GCTA,"Trials, progression",2.075426757608551,0.5331168952463741,1.0
+"20% at 50%, carriers",GCTA + death watch,"Trials, progression",2.1976342761733294,0.5811869556445232,1.0
+"20% at 100%, carriers","GCTA, equal access","Trials, progression",1.2433557340901968,0.5439505599408929,1.0
+"20% at 100%, carriers",GCTA,"Trials, progression",0.718045218491421,0.48568099765569533,0.875
+"20% at 100%, carriers",GCTA + death watch,"Trials, progression",1.6039570531582648,0.5764083251231651,0.9375
+"40% at 50%, carriers","GCTA, equal access","Trials, progression",1.6665801244036702,0.45806715405945897,1.0
+"40% at 50%, carriers",GCTA,"Trials, progression",1.5767225503977884,0.4743795667108756,1.0
+"40% at 50%, carriers",GCTA + death watch,"Trials, progression",2.014044476330042,0.5298255399043953,1.0
+"40% at 100%, carriers","GCTA, equal access","Trials, progression",0.8863994970164616,0.5954317626221273,0.9375
+"40% at 100%, carriers",GCTA,"Trials, progression",0.1728343822549031,0.4134030544012619,0.625
+"40% at 100%, carriers",GCTA + death watch,"Trials, progression",1.2146936774024848,0.5939275760949181,0.875
+Honest,Usual care,"Trials, progression",-0.48722328477207066,0.42462163596320474,0.3125
+Honest,"Trials, survival","Trials, progression",-0.23138353815189805,0.13545721355027301,0.125
+Honest,Adaptive trials,"Trials, progression",0.35849381535165326,0.20339094521661225,0.9375
+Honest,"Platform, progression","Trials, progression",0.22594971884439452,0.1282986292596229,0.8125
+Honest,"Platform, survival","Trials, progression",-0.2015447414042838,0.15901372546911913,0.125
+"40% at 50%, everyone",Usual care,"Trials, progression",0.6336684654832035,0.5231687379638748,0.75
+"40% at 50%, everyone","Trials, survival","Trials, progression",0.6639688447257563,0.37978525207043656,0.8125
+"40% at 50%, everyone",Adaptive trials,"Trials, progression",0.11807345229784683,0.3680684250174376,0.625
+"40% at 50%, everyone","Platform, progression","Trials, progression",-0.06036126877748438,0.29235133170251176,0.375
+"40% at 50%, everyone","Platform, survival","Trials, progression",0.8527360288444752,0.3725700911215891,0.9375
+"40% at 100%, everyone",Usual care,"Trials, progression",1.0115051088944704,0.469425633526383,0.875
+"40% at 100%, everyone","Trials, survival","Trials, progression",0.9940364348763916,0.459228220140256,0.875
+"40% at 100%, everyone",Adaptive trials,"Trials, progression",0.1622462748522402,0.4142902886900081,0.3125
+"40% at 100%, everyone","Platform, progression","Trials, progression",0.012939022139983769,0.3378531726765755,0.4375
+"40% at 100%, everyone","Platform, survival","Trials, progression",1.0602295725050273,0.3736234287559681,1.0
+"20% at 50%, carriers",Usual care,"Trials, progression",-0.2738512960987096,0.4328001932637771,0.4375
+"20% at 50%, carriers","Trials, survival","Trials, progression",-0.05898139926764634,0.2386376161249185,0.5625
+"20% at 50%, carriers",Adaptive trials,"Trials, progression",0.2096926302350991,0.38800105344269237,0.5625
+"20% at 50%, carriers","Platform, progression","Trials, progression",0.3175164289261686,0.2888315380949295,0.75
+"20% at 50%, carriers","Platform, survival","Trials, progression",-0.15081599771208198,0.31862029322940333,0.3125
+"20% at 100%, carriers",Usual care,"Trials, progression",-0.36330434027742786,0.3696550123143578,0.3125
+"20% at 100%, carriers","Trials, survival","Trials, progression",-0.11641473393668744,0.21306118977350696,0.5625
+"20% at 100%, carriers",Adaptive trials,"Trials, progression",-0.018573023032395386,0.318330088317718,0.4375
+"20% at 100%, carriers","Platform, progression","Trials, progression",0.0574771659676967,0.26386974289770354,0.5625
+"20% at 100%, carriers","Platform, survival","Trials, progression",-0.04229430252533106,0.28789315600713494,0.5
+"40% at 50%, carriers",Usual care,"Trials, progression",-0.22683150613642455,0.37932920548601734,0.4375
+"40% at 50%, carriers","Trials, survival","Trials, progression",-0.08067510883597695,0.16197075055583401,0.4375
+"40% at 50%, carriers",Adaptive trials,"Trials, progression",-0.013925473591497317,0.32404638880902126,0.4375
+"40% at 50%, carriers","Platform, progression","Trials, progression",0.15289490975923758,0.24330779135435363,0.625
+"40% at 50%, carriers","Platform, survival","Trials, progression",0.02618223696848221,0.20439061917620419,0.625
+"40% at 100%, carriers",Usual care,"Trials, progression",-0.18952367639694856,0.3683139846518292,0.5
+"40% at 100%, carriers","Trials, survival","Trials, progression",0.018152769782932343,0.23587264368143002,0.6875
+"40% at 100%, carriers",Adaptive trials,"Trials, progression",-0.21842907981332726,0.37575056865091444,0.1875
+"40% at 100%, carriers","Platform, progression","Trials, progression",0.04064635973011255,0.35562759138260214,0.5625
+"40% at 100%, carriers","Platform, survival","Trials, progression",0.06632510496941713,0.31521640165584774,0.6875
+Honest,"GCTA, equal access","Trials, survival",2.5705121800003536,0.4182440333013324,1.0
+Honest,GCTA,"Trials, survival",3.0136443060067846,0.4347604164590009,1.0
+Honest,GCTA + death watch,"Trials, survival",2.458662665910258,0.47008804138771326,1.0
+"40% at 50%, everyone","GCTA, equal access","Trials, survival",0.41661493342242406,0.5551256577443254,0.5
+"40% at 50%, everyone",GCTA,"Trials, survival",-0.3062258752519791,0.6861572161714459,0.375
+"40% at 50%, everyone",GCTA + death watch,"Trials, survival",1.155148278000957,0.7601202588225617,0.75
+"40% at 100%, everyone","GCTA, equal access","Trials, survival",-0.575303157864912,0.32107461792163,0.125
+"40% at 100%, everyone",GCTA,"Trials, survival",-1.8020481643959032,0.3206095867360649,0.0
+"40% at 100%, everyone",GCTA + death watch,"Trials, survival",-0.3697231784913917,0.7776321405510597,0.3125
+"20% at 50%, carriers","GCTA, equal access","Trials, survival",2.032810572224609,0.5217630133312036,1.0
+"20% at 50%, carriers",GCTA,"Trials, survival",2.1344081568761974,0.5394935161552301,1.0
+"20% at 50%, carriers",GCTA + death watch,"Trials, survival",2.256615675440976,0.6086306168574174,1.0
+"20% at 100%, carriers","GCTA, equal access","Trials, survival",1.359770468026884,0.5663130647138402,1.0
+"20% at 100%, carriers",GCTA,"Trials, survival",0.8344599524281084,0.5182012827382497,0.875
+"20% at 100%, carriers",GCTA + death watch,"Trials, survival",1.7203717870949524,0.5367421623454165,0.9375
+"40% at 50%, carriers","GCTA, equal access","Trials, survival",1.7472552332396472,0.4990522923183815,1.0
+"40% at 50%, carriers",GCTA,"Trials, survival",1.6573976592337654,0.5536673530800799,0.9375
+"40% at 50%, carriers",GCTA + death watch,"Trials, survival",2.0947195851660187,0.6071957186031605,1.0
+"40% at 100%, carriers","GCTA, equal access","Trials, survival",0.8682467272335292,0.5643915642803972,0.875
+"40% at 100%, carriers",GCTA,"Trials, survival",0.15468161247197076,0.4448075897922317,0.6875
+"40% at 100%, carriers",GCTA + death watch,"Trials, survival",1.1965409076195523,0.5981457408054398,0.8125
+Honest,Usual care,"Trials, survival",-0.2558397466201726,0.3728094547471616,0.4375
+Honest,"Trials, progression","Trials, survival",0.23138353815189805,0.13545721355027301,0.875
+Honest,Adaptive trials,"Trials, survival",0.5898773535035513,0.2416129958686248,0.9375
+Honest,"Platform, progression","Trials, survival",0.45733325699629257,0.20540726829933903,0.9375
+Honest,"Platform, survival","Trials, survival",0.02983879674761425,0.1688171223905513,0.5625
+"40% at 50%, everyone",Usual care,"Trials, survival",-0.0303003792425528,0.31768892764802487,0.6875
+"40% at 50%, everyone","Trials, progression","Trials, survival",-0.6639688447257563,0.37978525207043656,0.1875
+"40% at 50%, everyone",Adaptive trials,"Trials, survival",-0.5458953924279095,0.5116809409287912,0.3125
+"40% at 50%, everyone","Platform, progression","Trials, survival",-0.7243301135032407,0.4258771694935366,0.125
+"40% at 50%, everyone","Platform, survival","Trials, survival",0.18876718411871884,0.23745713289206652,0.625
+"40% at 100%, everyone",Usual care,"Trials, survival",0.017468674018078834,0.2650650990398045,0.6875
+"40% at 100%, everyone","Trials, progression","Trials, survival",-0.9940364348763916,0.459228220140256,0.125
+"40% at 100%, everyone",Adaptive trials,"Trials, survival",-0.8317901600241514,0.5125615748555048,0.3125
+"40% at 100%, everyone","Platform, progression","Trials, survival",-0.9810974127364078,0.4832305462087358,0.25
+"40% at 100%, everyone","Platform, survival","Trials, survival",0.06619313762863566,0.2047005062444624,0.5625
+"20% at 50%, carriers",Usual care,"Trials, survival",-0.21486989683106328,0.32750020638982985,0.4375
+"20% at 50%, carriers","Trials, progression","Trials, survival",0.05898139926764634,0.2386376161249185,0.4375
+"20% at 50%, carriers",Adaptive trials,"Trials, survival",0.26867402950274544,0.37794136746364954,0.625
+"20% at 50%, carriers","Platform, progression","Trials, survival",0.37649782819381494,0.27610215124848364,0.75
+"20% at 50%, carriers","Platform, survival","Trials, survival",-0.09183459844443564,0.21329942727536833,0.375
+"20% at 100%, carriers",Usual care,"Trials, survival",-0.24688960634074042,0.3619991699138858,0.5
+"20% at 100%, carriers","Trials, progression","Trials, survival",0.11641473393668744,0.21306118977350696,0.4375
+"20% at 100%, carriers",Adaptive trials,"Trials, survival",0.09784171090429206,0.33796432522232334,0.5625
+"20% at 100%, carriers","Platform, progression","Trials, survival",0.17389189990438414,0.20297029095901656,0.625
+"20% at 100%, carriers","Platform, survival","Trials, survival",0.07412043141135638,0.20184633561800278,0.5
+"40% at 50%, carriers",Usual care,"Trials, survival",-0.1461563973004476,0.31824223525300466,0.5625
+"40% at 50%, carriers","Trials, progression","Trials, survival",0.08067510883597695,0.16197075055583401,0.5625
+"40% at 50%, carriers",Adaptive trials,"Trials, survival",0.06674963524447963,0.4119579414701401,0.5
+"40% at 50%, carriers","Platform, progression","Trials, survival",0.23357001859521453,0.32969787730931505,0.625
+"40% at 50%, carriers","Platform, survival","Trials, survival",0.10685734580445916,0.20148199237064593,0.5
+"40% at 100%, carriers",Usual care,"Trials, survival",-0.2076764461798809,0.3646019960106335,0.5625
+"40% at 100%, carriers","Trials, progression","Trials, survival",-0.018152769782932343,0.23587264368143002,0.3125
+"40% at 100%, carriers",Adaptive trials,"Trials, survival",-0.2365818495962596,0.41648776835316903,0.3125
+"40% at 100%, carriers","Platform, progression","Trials, survival",0.022493589947180204,0.3402207806800232,0.5
+"40% at 100%, carriers","Platform, survival","Trials, survival",0.04817233518648478,0.2127883856329483,0.375
+Honest,"GCTA, equal access",Adaptive trials,1.9806348264968023,0.3101912589463327,1.0
+Honest,GCTA,Adaptive trials,2.4237669525032333,0.3416628355698634,1.0
+Honest,GCTA + death watch,Adaptive trials,1.8687853124067066,0.39688114818891734,1.0
+"40% at 50%, everyone","GCTA, equal access",Adaptive trials,0.9625103258503336,0.6359935435697096,0.6875
+"40% at 50%, everyone",GCTA,Adaptive trials,0.23966951717593044,0.6321091980982777,0.5625
+"40% at 50%, everyone",GCTA + death watch,Adaptive trials,1.7010436704288665,0.7340177776896776,0.875
+"40% at 100%, everyone","GCTA, equal access",Adaptive trials,0.25648700215923936,0.6682463787903417,0.5
+"40% at 100%, everyone",GCTA,Adaptive trials,-0.9702580043717517,0.5159798921664684,0.1875
+"40% at 100%, everyone",GCTA + death watch,Adaptive trials,0.4620669815327597,0.8181950900372285,0.625
+"20% at 50%, carriers","GCTA, equal access",Adaptive trials,1.7641365427218638,0.4129085143966492,1.0
+"20% at 50%, carriers",GCTA,Adaptive trials,1.865734127373452,0.3324986432173309,1.0
+"20% at 50%, carriers",GCTA + death watch,Adaptive trials,1.9879416459382302,0.3746519614052463,1.0
+"20% at 100%, carriers","GCTA, equal access",Adaptive trials,1.2619287571225921,0.41160130583437565,1.0
+"20% at 100%, carriers",GCTA,Adaptive trials,0.7366182415238164,0.41034941156895294,0.8125
+"20% at 100%, carriers",GCTA + death watch,Adaptive trials,1.6225300761906603,0.4871908397210217,0.9375
+"40% at 50%, carriers","GCTA, equal access",Adaptive trials,1.6805055979951675,0.3611238077480714,1.0
+"40% at 50%, carriers",GCTA,Adaptive trials,1.5906480239892857,0.28927973281174213,1.0
+"40% at 50%, carriers",GCTA + death watch,Adaptive trials,2.0279699499215393,0.365690900527945,1.0
+"40% at 100%, carriers","GCTA, equal access",Adaptive trials,1.1048285768297887,0.5543004923509435,0.875
+"40% at 100%, carriers",GCTA,Adaptive trials,0.39126346206823037,0.49768737952385256,0.8125
+"40% at 100%, carriers",GCTA + death watch,Adaptive trials,1.4331227572158118,0.45892788203752927,1.0
+Honest,Usual care,Adaptive trials,-0.8457171001237239,0.49191270611650806,0.25
+Honest,"Trials, progression",Adaptive trials,-0.35849381535165326,0.20339094521661225,0.0625
+Honest,"Trials, survival",Adaptive trials,-0.5898773535035513,0.2416129958686248,0.0625
+Honest,"Platform, progression",Adaptive trials,-0.13254409650725874,0.23389287566450936,0.3125
+Honest,"Platform, survival",Adaptive trials,-0.5600385567559371,0.23472431637861574,0.0625
+"40% at 50%, everyone",Usual care,Adaptive trials,0.5155950131853567,0.6970630314709476,0.6875
+"40% at 50%, everyone","Trials, progression",Adaptive trials,-0.11807345229784683,0.3680684250174376,0.375
+"40% at 50%, everyone","Trials, survival",Adaptive trials,0.5458953924279095,0.5116809409287912,0.6875
+"40% at 50%, everyone","Platform, progression",Adaptive trials,-0.1784347210753312,0.3783860757200624,0.4375
+"40% at 50%, everyone","Platform, survival",Adaptive trials,0.7346625765466284,0.4427181585973263,0.875
+"40% at 100%, everyone",Usual care,Adaptive trials,0.8492588340422302,0.639359487274155,0.8125
+"40% at 100%, everyone","Trials, progression",Adaptive trials,-0.1622462748522402,0.4142902886900081,0.6875
+"40% at 100%, everyone","Trials, survival",Adaptive trials,0.8317901600241514,0.5125615748555048,0.6875
+"40% at 100%, everyone","Platform, progression",Adaptive trials,-0.14930725271225642,0.351909719751173,0.5625
+"40% at 100%, everyone","Platform, survival",Adaptive trials,0.8979832976527871,0.41065006985163943,0.875
+"20% at 50%, carriers",Usual care,Adaptive trials,-0.4835439263338087,0.5940539133575689,0.3125
+"20% at 50%, carriers","Trials, progression",Adaptive trials,-0.2096926302350991,0.38800105344269237,0.4375
+"20% at 50%, carriers","Trials, survival",Adaptive trials,-0.26867402950274544,0.37794136746364954,0.375
+"20% at 50%, carriers","Platform, progression",Adaptive trials,0.1078237986910695,0.1925812327399356,0.5625
+"20% at 50%, carriers","Platform, survival",Adaptive trials,-0.3605086279471811,0.356982293108125,0.375
+"20% at 100%, carriers",Usual care,Adaptive trials,-0.3447313172450325,0.5777016016614306,0.3125
+"20% at 100%, carriers","Trials, progression",Adaptive trials,0.018573023032395386,0.318330088317718,0.5625
+"20% at 100%, carriers","Trials, survival",Adaptive trials,-0.09784171090429206,0.33796432522232334,0.4375
+"20% at 100%, carriers","Platform, progression",Adaptive trials,0.07605018900009208,0.2878680878683025,0.5
+"20% at 100%, carriers","Platform, survival",Adaptive trials,-0.023721279492935676,0.2883912131459487,0.4375
+"40% at 50%, carriers",Usual care,Adaptive trials,-0.21290603254492724,0.6076800046436799,0.4375
+"40% at 50%, carriers","Trials, progression",Adaptive trials,0.013925473591497317,0.32404638880902126,0.5625
+"40% at 50%, carriers","Trials, survival",Adaptive trials,-0.06674963524447963,0.4119579414701401,0.5
+"40% at 50%, carriers","Platform, progression",Adaptive trials,0.1668203833507349,0.18589633228709818,0.6875
+"40% at 50%, carriers","Platform, survival",Adaptive trials,0.040107710559979526,0.362880483725226,0.625
+"40% at 100%, carriers",Usual care,Adaptive trials,0.028905403416378705,0.619712637863862,0.5
+"40% at 100%, carriers","Trials, progression",Adaptive trials,0.21842907981332726,0.37575056865091444,0.8125
+"40% at 100%, carriers","Trials, survival",Adaptive trials,0.2365818495962596,0.41648776835316903,0.6875
+"40% at 100%, carriers","Platform, progression",Adaptive trials,0.2590754395434398,0.31567032447876153,0.75
+"40% at 100%, carriers","Platform, survival",Adaptive trials,0.2847541847827444,0.38516337461104727,0.6875
+Honest,"GCTA, equal access","Platform, progression",2.113178923004061,0.366387434759023,1.0
+Honest,GCTA,"Platform, progression",2.5563110490104917,0.4122724152170628,1.0
+Honest,GCTA + death watch,"Platform, progression",2.0013294089139655,0.43421177169780345,1.0
+"40% at 50%, everyone","GCTA, equal access","Platform, progression",1.1409450469256648,0.5550539947598034,0.9375
+"40% at 50%, everyone",GCTA,"Platform, progression",0.41810423825126164,0.494585258371926,0.5625
+"40% at 50%, everyone",GCTA + death watch,"Platform, progression",1.8794783915041977,0.595890985517137,0.9375
+"40% at 100%, everyone","GCTA, equal access","Platform, progression",0.4057942548714958,0.6325773562480583,0.6875
+"40% at 100%, everyone",GCTA,"Platform, progression",-0.8209507516594953,0.38216082180667243,0.125
+"40% at 100%, everyone",GCTA + death watch,"Platform, progression",0.6113742342450161,0.722931362126837,0.875
+"20% at 50%, carriers","GCTA, equal access","Platform, progression",1.6563127440307943,0.34992012374989173,1.0
+"20% at 50%, carriers",GCTA,"Platform, progression",1.7579103286823825,0.37473703008129733,1.0
+"20% at 50%, carriers",GCTA + death watch,"Platform, progression",1.8801178472471607,0.41683898918338064,1.0
+"20% at 100%, carriers","GCTA, equal access","Platform, progression",1.1858785681225,0.4465336601520548,1.0
+"20% at 100%, carriers",GCTA,"Platform, progression",0.6605680525237243,0.44211725450645634,0.8125
+"20% at 100%, carriers",GCTA + death watch,"Platform, progression",1.5464798871905683,0.42104962064001233,0.9375
+"40% at 50%, carriers","GCTA, equal access","Platform, progression",1.5136852146444326,0.3991675635732432,1.0
+"40% at 50%, carriers",GCTA,"Platform, progression",1.4238276406385508,0.32719697598728126,1.0
+"40% at 50%, carriers",GCTA + death watch,"Platform, progression",1.8611495665708042,0.40664046913518587,1.0
+"40% at 100%, carriers","GCTA, equal access","Platform, progression",0.845753137286349,0.49388458971128935,0.8125
+"40% at 100%, carriers",GCTA,"Platform, progression",0.13218802252479056,0.43670096710818085,0.5
+"40% at 100%, carriers",GCTA + death watch,"Platform, progression",1.1740473176723722,0.44221071750305746,0.875
+Honest,Usual care,"Platform, progression",-0.7131730036164652,0.473393704155375,0.1875
+Honest,"Trials, progression","Platform, progression",-0.22594971884439452,0.1282986292596229,0.1875
+Honest,"Trials, survival","Platform, progression",-0.45733325699629257,0.20540726829933903,0.0625
+Honest,Adaptive trials,"Platform, progression",0.13254409650725874,0.23389287566450936,0.6875
+Honest,"Platform, survival","Platform, progression",-0.4274944602486783,0.15807127865679046,0.0625
+"40% at 50%, everyone",Usual care,"Platform, progression",0.6940297342606879,0.6362568910026964,0.8125
+"40% at 50%, everyone","Trials, progression","Platform, progression",0.06036126877748438,0.29235133170251176,0.625
+"40% at 50%, everyone","Trials, survival","Platform, progression",0.7243301135032407,0.4258771694935366,0.875
+"40% at 50%, everyone",Adaptive trials,"Platform, progression",0.1784347210753312,0.3783860757200624,0.5625
+"40% at 50%, everyone","Platform, survival","Platform, progression",0.9130972976219596,0.32911691966933343,1.0
+"40% at 100%, everyone",Usual care,"Platform, progression",0.9985660867544867,0.6302678699574149,0.75
+"40% at 100%, everyone","Trials, progression","Platform, progression",-0.012939022139983769,0.3378531726765755,0.5625
+"40% at 100%, everyone","Trials, survival","Platform, progression",0.9810974127364078,0.4832305462087358,0.75
+"40% at 100%, everyone",Adaptive trials,"Platform, progression",0.14930725271225642,0.351909719751173,0.4375
+"40% at 100%, everyone","Platform, survival","Platform, progression",1.0472905503650436,0.33556412854760315,0.9375
+"20% at 50%, carriers",Usual care,"Platform, progression",-0.5913677250248782,0.514953240982875,0.25
+"20% at 50%, carriers","Trials, progression","Platform, progression",-0.3175164289261686,0.2888315380949295,0.25
+"20% at 50%, carriers","Trials, survival","Platform, progression",-0.37649782819381494,0.27610215124848364,0.25
+"20% at 50%, carriers",Adaptive trials,"Platform, progression",-0.1078237986910695,0.1925812327399356,0.4375
+"20% at 50%, carriers","Platform, survival","Platform, progression",-0.4683324266382506,0.27753638465539804,0.3125
+"20% at 100%, carriers",Usual care,"Platform, progression",-0.42078150624512456,0.41173307793552605,0.25
+"20% at 100%, carriers","Trials, progression","Platform, progression",-0.0574771659676967,0.26386974289770354,0.4375
+"20% at 100%, carriers","Trials, survival","Platform, progression",-0.17389189990438414,0.20297029095901656,0.375
+"20% at 100%, carriers",Adaptive trials,"Platform, progression",-0.07605018900009208,0.2878680878683025,0.5
+"20% at 100%, carriers","Platform, survival","Platform, progression",-0.09977146849302776,0.19068772082178564,0.4375
+"40% at 50%, carriers",Usual care,"Platform, progression",-0.37972641589566214,0.5381621367169724,0.375
+"40% at 50%, carriers","Trials, progression","Platform, progression",-0.15289490975923758,0.24330779135435363,0.375
+"40% at 50%, carriers","Trials, survival","Platform, progression",-0.23357001859521453,0.32969787730931505,0.375
+"40% at 50%, carriers",Adaptive trials,"Platform, progression",-0.1668203833507349,0.18589633228709818,0.3125
+"40% at 50%, carriers","Platform, survival","Platform, progression",-0.12671267279075538,0.2628051875486535,0.375
+"40% at 100%, carriers",Usual care,"Platform, progression",-0.2301700361270611,0.5465537503381621,0.4375
+"40% at 100%, carriers","Trials, progression","Platform, progression",-0.04064635973011255,0.35562759138260214,0.4375
+"40% at 100%, carriers","Trials, survival","Platform, progression",-0.022493589947180204,0.3402207806800232,0.5
+"40% at 100%, carriers",Adaptive trials,"Platform, progression",-0.2590754395434398,0.31567032447876153,0.25
+"40% at 100%, carriers","Platform, survival","Platform, progression",0.02567874523930458,0.20951982483826737,0.5625
+Honest,"GCTA, equal access","Platform, survival",2.5406733832527397,0.4046258961691352,1.0
+Honest,GCTA,"Platform, survival",2.98380550925917,0.4124218044133801,1.0
+Honest,GCTA + death watch,"Platform, survival",2.4288238691626436,0.45933919382231175,1.0
+"40% at 50%, everyone","GCTA, equal access","Platform, survival",0.22784774930370522,0.48454829494787405,0.625
+"40% at 50%, everyone",GCTA,"Platform, survival",-0.49499305937069793,0.5382782529429692,0.25
+"40% at 50%, everyone",GCTA + death watch,"Platform, survival",0.9663810938822383,0.6975565426626138,0.6875
+"40% at 100%, everyone","GCTA, equal access","Platform, survival",-0.6414962954935477,0.40822686961571547,0.0625
+"40% at 100%, everyone",GCTA,"Platform, survival",-1.8682413020245388,0.23538717233777154,0.0
+"40% at 100%, everyone",GCTA + death watch,"Platform, survival",-0.43591631612002735,0.6775046494547616,0.3125
+"20% at 50%, carriers","GCTA, equal access","Platform, survival",2.124645170669045,0.48523786530663,1.0
+"20% at 50%, carriers",GCTA,"Platform, survival",2.2262427553206328,0.4666915246760027,1.0
+"20% at 50%, carriers",GCTA + death watch,"Platform, survival",2.3484502738854114,0.5466216197656025,1.0
+"20% at 100%, carriers","GCTA, equal access","Platform, survival",1.285650036615528,0.49287239759376283,1.0
+"20% at 100%, carriers",GCTA,"Platform, survival",0.7603395210167521,0.5314702553448081,0.8125
+"20% at 100%, carriers",GCTA + death watch,"Platform, survival",1.646251355683596,0.4749082176398666,0.9375
+"40% at 50%, carriers","GCTA, equal access","Platform, survival",1.640397887435188,0.4601136099387824,1.0
+"40% at 50%, carriers",GCTA,"Platform, survival",1.5505403134293063,0.5171691442137022,0.9375
+"40% at 50%, carriers",GCTA + death watch,"Platform, survival",1.9878622393615597,0.5438142395151051,1.0
+"40% at 100%, carriers","GCTA, equal access","Platform, survival",0.8200743920470445,0.47006901008665425,0.8125
+"40% at 100%, carriers",GCTA,"Platform, survival",0.10650927728548598,0.4306946572700762,0.5625
+"40% at 100%, carriers",GCTA + death watch,"Platform, survival",1.1483685724330677,0.5394552208494885,0.8125
+Honest,Usual care,"Platform, survival",-0.28567854336778686,0.4165674456035661,0.5
+Honest,"Trials, progression","Platform, survival",0.2015447414042838,0.15901372546911913,0.875
+Honest,"Trials, survival","Platform, survival",-0.02983879674761425,0.1688171223905513,0.4375
+Honest,Adaptive trials,"Platform, survival",0.5600385567559371,0.23472431637861574,0.9375
+Honest,"Platform, progression","Platform, survival",0.4274944602486783,0.15807127865679046,0.9375
+"40% at 50%, everyone",Usual care,"Platform, survival",-0.21906756336127164,0.4676557725216742,0.5
+"40% at 50%, everyone","Trials, progression","Platform, survival",-0.8527360288444752,0.3725700911215891,0.0625
+"40% at 50%, everyone","Trials, survival","Platform, survival",-0.18876718411871884,0.23745713289206652,0.375
+"40% at 50%, everyone",Adaptive trials,"Platform, survival",-0.7346625765466284,0.4427181585973263,0.125
+"40% at 50%, everyone","Platform, progression","Platform, survival",-0.9130972976219596,0.32911691966933343,0.0
+"40% at 100%, everyone",Usual care,"Platform, survival",-0.04872446361055682,0.3889723437317751,0.625
+"40% at 100%, everyone","Trials, progression","Platform, survival",-1.0602295725050273,0.3736234287559681,0.0
+"40% at 100%, everyone","Trials, survival","Platform, survival",-0.06619313762863566,0.2047005062444624,0.4375
+"40% at 100%, everyone",Adaptive trials,"Platform, survival",-0.8979832976527871,0.41065006985163943,0.125
+"40% at 100%, everyone","Platform, progression","Platform, survival",-1.0472905503650436,0.33556412854760315,0.0625
+"20% at 50%, carriers",Usual care,"Platform, survival",-0.12303529838662763,0.37153813933987545,0.5
+"20% at 50%, carriers","Trials, progression","Platform, survival",0.15081599771208198,0.31862029322940333,0.6875
+"20% at 50%, carriers","Trials, survival","Platform, survival",0.09183459844443564,0.21329942727536833,0.625
+"20% at 50%, carriers",Adaptive trials,"Platform, survival",0.3605086279471811,0.356982293108125,0.625
+"20% at 50%, carriers","Platform, progression","Platform, survival",0.4683324266382506,0.27753638465539804,0.6875
+"20% at 100%, carriers",Usual care,"Platform, survival",-0.3210100377520968,0.4119485176269367,0.375
+"20% at 100%, carriers","Trials, progression","Platform, survival",0.04229430252533106,0.28789315600713494,0.5
+"20% at 100%, carriers","Trials, survival","Platform, survival",-0.07412043141135638,0.20184633561800278,0.5
+"20% at 100%, carriers",Adaptive trials,"Platform, survival",0.023721279492935676,0.2883912131459487,0.5625
+"20% at 100%, carriers","Platform, progression","Platform, survival",0.09977146849302776,0.19068772082178564,0.5625
+"40% at 50%, carriers",Usual care,"Platform, survival",-0.25301374310490676,0.4008548080423915,0.375
+"40% at 50%, carriers","Trials, progression","Platform, survival",-0.02618223696848221,0.20439061917620419,0.375
+"40% at 50%, carriers","Trials, survival","Platform, survival",-0.10685734580445916,0.20148199237064593,0.5
+"40% at 50%, carriers",Adaptive trials,"Platform, survival",-0.040107710559979526,0.362880483725226,0.375
+"40% at 50%, carriers","Platform, progression","Platform, survival",0.12671267279075538,0.2628051875486535,0.625
+"40% at 100%, carriers",Usual care,"Platform, survival",-0.2558487813663657,0.4504305932396615,0.5625
+"40% at 100%, carriers","Trials, progression","Platform, survival",-0.06632510496941713,0.31521640165584774,0.3125
+"40% at 100%, carriers","Trials, survival","Platform, survival",-0.04817233518648478,0.2127883856329483,0.625
+"40% at 100%, carriers",Adaptive trials,"Platform, survival",-0.2847541847827444,0.38516337461104727,0.3125
+"40% at 100%, carriers","Platform, progression","Platform, survival",-0.02567874523930458,0.20951982483826737,0.4375
+Honest,"GCTA, equal access",GCTA,-0.4431321260064305,0.23270452491296242,0.0625
+Honest,GCTA + death watch,GCTA,-0.5549816400965264,0.21671576130574166,0.0625
+"40% at 50%, everyone","GCTA, equal access",GCTA,0.7228408086744031,0.5441649558446231,0.8125
+"40% at 50%, everyone",GCTA + death watch,GCTA,1.4613741532529363,0.528994777259708,0.9375
+"40% at 100%, everyone","GCTA, equal access",GCTA,1.226745006530991,0.39646864422365924,0.9375
+"40% at 100%, everyone",GCTA + death watch,GCTA,1.4323249859045113,0.753776919886667,0.9375
+"20% at 50%, carriers","GCTA, equal access",GCTA,-0.10159758465158819,0.3151772451193496,0.5625
+"20% at 50%, carriers",GCTA + death watch,GCTA,0.1222075185647783,0.2682347893523382,0.6875
+"20% at 100%, carriers","GCTA, equal access",GCTA,0.5253105155987757,0.4896534841812206,0.75
+"20% at 100%, carriers",GCTA + death watch,GCTA,0.885911834666844,0.49225524673078325,0.75
+"40% at 50%, carriers","GCTA, equal access",GCTA,0.08985757400588179,0.3917822945664292,0.5625
+"40% at 50%, carriers",GCTA + death watch,GCTA,0.4373219259322534,0.26572817080576966,0.9375
+"40% at 100%, carriers","GCTA, equal access",GCTA,0.7135651147615585,0.5115100417295764,0.8125
+"40% at 100%, carriers",GCTA + death watch,GCTA,1.0418592951475816,0.5304472002999293,0.875
+Honest,Usual care,GCTA,-3.2694840526269573,0.6823034194590536,0.0
+Honest,"Trials, progression",GCTA,-2.7822607678548863,0.43264964188305055,0.0
+Honest,"Trials, survival",GCTA,-3.0136443060067846,0.4347604164590009,0.0
+Honest,Adaptive trials,GCTA,-2.4237669525032333,0.3416628355698634,0.0
+Honest,"Platform, progression",GCTA,-2.5563110490104917,0.4122724152170628,0.0
+Honest,"Platform, survival",GCTA,-2.98380550925917,0.4124218044133801,0.0
+"40% at 50%, everyone",Usual care,GCTA,0.2759254960094263,0.9449586226821481,0.625
+"40% at 50%, everyone","Trials, progression",GCTA,-0.35774296947377726,0.6754944314965547,0.4375
+"40% at 50%, everyone","Trials, survival",GCTA,0.3062258752519791,0.6861572161714459,0.625
+"40% at 50%, everyone",Adaptive trials,GCTA,-0.23966951717593044,0.6321091980982777,0.4375
+"40% at 50%, everyone","Platform, progression",GCTA,-0.41810423825126164,0.494585258371926,0.4375
+"40% at 50%, everyone","Platform, survival",GCTA,0.49499305937069793,0.5382782529429692,0.75
+"40% at 100%, everyone",Usual care,GCTA,1.819516838413982,0.410799133672012,1.0
+"40% at 100%, everyone","Trials, progression",GCTA,0.8080117295195115,0.3758360443708262,0.875
+"40% at 100%, everyone","Trials, survival",GCTA,1.8020481643959032,0.3206095867360649,1.0
+"40% at 100%, everyone",Adaptive trials,GCTA,0.9702580043717517,0.5159798921664684,0.8125
+"40% at 100%, everyone","Platform, progression",GCTA,0.8209507516594953,0.38216082180667243,0.875
+"40% at 100%, everyone","Platform, survival",GCTA,1.8682413020245388,0.23538717233777154,1.0
+"20% at 50%, carriers",Usual care,GCTA,-2.349278053707261,0.7438682353181291,0.0
+"20% at 50%, carriers","Trials, progression",GCTA,-2.075426757608551,0.5331168952463741,0.0
+"20% at 50%, carriers","Trials, survival",GCTA,-2.1344081568761974,0.5394935161552301,0.0
+"20% at 50%, carriers",Adaptive trials,GCTA,-1.865734127373452,0.3324986432173309,0.0
+"20% at 50%, carriers","Platform, progression",GCTA,-1.7579103286823825,0.37473703008129733,0.0
+"20% at 50%, carriers","Platform, survival",GCTA,-2.2262427553206328,0.4666915246760027,0.0
+"20% at 100%, carriers",Usual care,GCTA,-1.0813495587688489,0.733374440474801,0.1875
+"20% at 100%, carriers","Trials, progression",GCTA,-0.718045218491421,0.48568099765569533,0.125
+"20% at 100%, carriers","Trials, survival",GCTA,-0.8344599524281084,0.5182012827382497,0.125
+"20% at 100%, carriers",Adaptive trials,GCTA,-0.7366182415238164,0.41034941156895294,0.1875
+"20% at 100%, carriers","Platform, progression",GCTA,-0.6605680525237243,0.44211725450645634,0.1875
+"20% at 100%, carriers","Platform, survival",GCTA,-0.7603395210167521,0.5314702553448081,0.1875
+"40% at 50%, carriers",Usual care,GCTA,-1.803554056534213,0.7875319130609928,0.0625
+"40% at 50%, carriers","Trials, progression",GCTA,-1.5767225503977884,0.4743795667108756,0.0
+"40% at 50%, carriers","Trials, survival",GCTA,-1.6573976592337654,0.5536673530800799,0.0625
+"40% at 50%, carriers",Adaptive trials,GCTA,-1.5906480239892857,0.28927973281174213,0.0
+"40% at 50%, carriers","Platform, progression",GCTA,-1.4238276406385508,0.32719697598728126,0.0
+"40% at 50%, carriers","Platform, survival",GCTA,-1.5505403134293063,0.5171691442137022,0.0625
+"40% at 100%, carriers",Usual care,GCTA,-0.36235805865185167,0.6918156670289161,0.375
+"40% at 100%, carriers","Trials, progression",GCTA,-0.1728343822549031,0.4134030544012619,0.375
+"40% at 100%, carriers","Trials, survival",GCTA,-0.15468161247197076,0.4448075897922317,0.3125
+"40% at 100%, carriers",Adaptive trials,GCTA,-0.39126346206823037,0.49768737952385256,0.1875
+"40% at 100%, carriers","Platform, progression",GCTA,-0.13218802252479056,0.43670096710818085,0.5
+"40% at 100%, carriers","Platform, survival",GCTA,-0.10650927728548598,0.4306946572700762,0.4375
+Honest,"GCTA, equal access",GCTA + death watch,0.11184951409009591,0.2724992595906926,0.625
+Honest,GCTA,GCTA + death watch,0.5549816400965264,0.21671576130574166,0.9375
+"40% at 50%, everyone","GCTA, equal access",GCTA + death watch,-0.738533344578533,0.7475164862946668,0.3125
+"40% at 50%, everyone",GCTA,GCTA + death watch,-1.4613741532529363,0.528994777259708,0.0625
+"40% at 100%, everyone","GCTA, equal access",GCTA + death watch,-0.20557997937352035,0.877166869980386,0.5625
+"40% at 100%, everyone",GCTA,GCTA + death watch,-1.4323249859045113,0.753776919886667,0.0625
+"20% at 50%, carriers","GCTA, equal access",GCTA + death watch,-0.22380510321636649,0.4131273164447616,0.375
+"20% at 50%, carriers",GCTA,GCTA + death watch,-0.1222075185647783,0.2682347893523382,0.3125
+"20% at 100%, carriers","GCTA, equal access",GCTA + death watch,-0.36060131906806825,0.36296630165132066,0.25
+"20% at 100%, carriers",GCTA,GCTA + death watch,-0.885911834666844,0.49225524673078325,0.25
+"40% at 50%, carriers","GCTA, equal access",GCTA + death watch,-0.3474643519263716,0.445221678152437,0.375
+"40% at 50%, carriers",GCTA,GCTA + death watch,-0.4373219259322534,0.26572817080576966,0.0625
+"40% at 100%, carriers","GCTA, equal access",GCTA + death watch,-0.3282941803860231,0.6130801391178649,0.375
+"40% at 100%, carriers",GCTA,GCTA + death watch,-1.0418592951475816,0.5304472002999293,0.125
+Honest,Usual care,GCTA + death watch,-2.7145024125304307,0.7136471305333214,0.0
+Honest,"Trials, progression",GCTA + death watch,-2.2272791277583597,0.4594229741554796,0.0
+Honest,"Trials, survival",GCTA + death watch,-2.458662665910258,0.47008804138771326,0.0
+Honest,Adaptive trials,GCTA + death watch,-1.8687853124067066,0.39688114818891734,0.0
+Honest,"Platform, progression",GCTA + death watch,-2.0013294089139655,0.43421177169780345,0.0
+Honest,"Platform, survival",GCTA + death watch,-2.4288238691626436,0.45933919382231175,0.0
+"40% at 50%, everyone",Usual care,GCTA + death watch,-1.18544865724351,0.9860429464062175,0.3125
+"40% at 50%, everyone","Trials, progression",GCTA + death watch,-1.8191171227267136,0.7725706751447267,0.125
+"40% at 50%, everyone","Trials, survival",GCTA + death watch,-1.155148278000957,0.7601202588225617,0.25
+"40% at 50%, everyone",Adaptive trials,GCTA + death watch,-1.7010436704288665,0.7340177776896776,0.125
+"40% at 50%, everyone","Platform, progression",GCTA + death watch,-1.8794783915041977,0.595890985517137,0.0625
+"40% at 50%, everyone","Platform, survival",GCTA + death watch,-0.9663810938822383,0.6975565426626138,0.3125
+"40% at 100%, everyone",Usual care,GCTA + death watch,0.3871918525094705,0.9766581036718787,0.6875
+"40% at 100%, everyone","Trials, progression",GCTA + death watch,-0.6243132563849999,0.8945004537125016,0.3125
+"40% at 100%, everyone","Trials, survival",GCTA + death watch,0.3697231784913917,0.7776321405510597,0.6875
+"40% at 100%, everyone",Adaptive trials,GCTA + death watch,-0.4620669815327597,0.8181950900372285,0.375
+"40% at 100%, everyone","Platform, progression",GCTA + death watch,-0.6113742342450161,0.722931362126837,0.125
+"40% at 100%, everyone","Platform, survival",GCTA + death watch,0.43591631612002735,0.6775046494547616,0.6875
+"20% at 50%, carriers",Usual care,GCTA + death watch,-2.471485572272039,0.8020972810064068,0.0625
+"20% at 50%, carriers","Trials, progression",GCTA + death watch,-2.1976342761733294,0.5811869556445232,0.0
+"20% at 50%, carriers","Trials, survival",GCTA + death watch,-2.256615675440976,0.6086306168574174,0.0
+"20% at 50%, carriers",Adaptive trials,GCTA + death watch,-1.9879416459382302,0.3746519614052463,0.0
+"20% at 50%, carriers","Platform, progression",GCTA + death watch,-1.8801178472471607,0.41683898918338064,0.0
+"20% at 50%, carriers","Platform, survival",GCTA + death watch,-2.3484502738854114,0.5466216197656025,0.0
+"20% at 100%, carriers",Usual care,GCTA + death watch,-1.9672613934356928,0.7525383979164691,0.0625
+"20% at 100%, carriers","Trials, progression",GCTA + death watch,-1.6039570531582648,0.5764083251231651,0.0625
+"20% at 100%, carriers","Trials, survival",GCTA + death watch,-1.7203717870949524,0.5367421623454165,0.0625
+"20% at 100%, carriers",Adaptive trials,GCTA + death watch,-1.6225300761906603,0.4871908397210217,0.0625
+"20% at 100%, carriers","Platform, progression",GCTA + death watch,-1.5464798871905683,0.42104962064001233,0.0625
+"20% at 100%, carriers","Platform, survival",GCTA + death watch,-1.646251355683596,0.4749082176398666,0.0625
+"40% at 50%, carriers",Usual care,GCTA + death watch,-2.2408759824664664,0.7920825444525111,0.0625
+"40% at 50%, carriers","Trials, progression",GCTA + death watch,-2.014044476330042,0.5298255399043953,0.0
+"40% at 50%, carriers","Trials, survival",GCTA + death watch,-2.0947195851660187,0.6071957186031605,0.0
+"40% at 50%, carriers",Adaptive trials,GCTA + death watch,-2.0279699499215393,0.365690900527945,0.0
+"40% at 50%, carriers","Platform, progression",GCTA + death watch,-1.8611495665708042,0.40664046913518587,0.0
+"40% at 50%, carriers","Platform, survival",GCTA + death watch,-1.9878622393615597,0.5438142395151051,0.0
+"40% at 100%, carriers",Usual care,GCTA + death watch,-1.4042173537994334,0.7832778342252517,0.125
+"40% at 100%, carriers","Trials, progression",GCTA + death watch,-1.2146936774024848,0.5939275760949181,0.125
+"40% at 100%, carriers","Trials, survival",GCTA + death watch,-1.1965409076195523,0.5981457408054398,0.1875
+"40% at 100%, carriers",Adaptive trials,GCTA + death watch,-1.4331227572158118,0.45892788203752927,0.0
+"40% at 100%, carriers","Platform, progression",GCTA + death watch,-1.1740473176723722,0.44221071750305746,0.125
+"40% at 100%, carriers","Platform, survival",GCTA + death watch,-1.1483685724330677,0.5394552208494885,0.1875

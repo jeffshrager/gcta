@@ -106,6 +106,7 @@ A patient may enroll once a standard drug has failed, whenever a new treatment i
 \item[Phase 2/3, randomized.] Assignment is 1:1, up to 150 patients. A logrank test is made at half of the 121 planned events, approving if $z>2.96$ and stopping for futility if $z<0$. The final test, at 121 events, after 48 months, or when all patients have finished, approves if $z>1.97$. Dropouts are censored.
 \item[Survival endpoint.] As above, with death as the event and up to 60 months. Patients count in their assigned arm until death, even after progression or dropout.
 \item[Phase 2/3, adaptive.] With probability 0.25 a patient is assigned to control. Otherwise the effect of each open drug relative to the average standard drug is drawn from the ADA's posterior for that patient's markers, and the patient gets the best drug if it beats control in that draw, or control if not. After 20 treated patients, a drug is approved when the probability that it beats the average standard drug passes 0.975, and dropped when it falls below 0.05, at 150 patients, or at 48 months. The ADA here learns only from patients while they are enrolled.
+\item[Platform.] A patient eligible for $k$ open phase 2/3 drugs is assigned to control with probability $\sqrt{k}/(k+\sqrt{k})$, and otherwise to one of the drugs at random. A control counts in the comparison for each drug they could have been given, and cannot later be enrolled in the trials of those drugs. Each drug's comparison then follows the rules for randomized trials above. Up to six drugs of any phase may be under test, rather than four, since sharing controls keeps the number of arms about the same.
 \end{description}
 
 \subsection{The informed benchmark}
@@ -114,7 +115,7 @@ Each month the benchmark simulates every drug and pair on the true tumor for 12 
 
 \subsection{Hostile worlds and safeguards}
 
-\paragraph{Mirages.} Each drug that is neither standard nor good becomes a mirage with the stated probability, keeping its own kill rate and toxicity. While a patient takes one, $\mathrm{mask}_i$ grows by 0.35 a month, or in Section~\ref{sec:tipping} by the stated share of a good drug's typical kill, 0.32. Afterwards it shrinks by the same amount each month, to zero.
+\paragraph{Mirages.} Each drug that is neither standard nor good becomes a mirage with the stated probability, keeping its own kill rate and toxicity. While a patient takes one, $\mathrm{mask}_i$ grows by 0.35 a month, or in Section~\ref{sec:tipping} by the stated share of a good drug's typical kill, 0.32. Afterwards it shrinks by the same amount each month, to zero. In the targeted version (Section~\ref{sec:platform}) it grows only while the patient's largest clone carries the drug's target.
 
 \paragraph{Either-or drugs.} Each new drug is given a second marker, and acts on clones carrying exactly one of the two. Escapees lack both.
 
