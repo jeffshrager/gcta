@@ -145,6 +145,29 @@ two = lambda c: c if c == "Honest" else c.split(",")[0].replace(" at ", ", ").re
 table("platform", r" & & \multicolumn{2}{c}{Fool everyone} & \multicolumn{4}{c}{Fool carriers only} \\" + "\nRegime & "
       + " & ".join(map(two, m.columns)), [[r, *[num(v) for v in m.loc[r]]] for r in m.index], "l" + "r" * len(m.columns))
 
+# ---- When does seeking information pay?
+def info_gains(tag, rules):
+    g = read(tag, "paired_differences"); g = g[g.patients == "mean36"].set_index(["condition", "regime"])
+    return lambda c: [pm(*g.loc[(c, r)][["gain", "plus_minus"]]) for r in rules]
+
+
+for name, tag, rules, heads in (
+        ("infoexplore", "stage9-explore", ["Equipoise 0.25", "Equipoise 1.0", "Bonus 0.03", "Bonus 0.1", "Value 0.1", "Value 1", "Told everything"],
+         ["Equipoise 0.25", "Equipoise 1", "Bonus 0.03", "Bonus 0.1", "Value 0.1", "Value 1", "Told everything"]),
+        ("infofew", "stage9-few", ["Equipoise 0.25", "Equipoise 0.25, value", "New choices, value 0.03", "New choices, value 0.3", "Bonus 0.03", "Told everything"],
+         ["Equipoise 0.25", "\\quad by value", "Value 0.03, new", "Value 0.3, new", "Bonus 0.03", "Told everything"])):
+    f = info_gains(tag, rules)
+    table(name, "World & " + " & ".join(heads), [[c, *f(c)] for c in read(tag, "mean36").condition], "l" + "r" * len(rules))
+rules, rows = ["New choices, value 0.03", "Equipoise 0.25"], []
+for tag, c, label in (("stage9-confirm", "3 a month, all comply", "3 a month, all comply (main test)"),
+                      ("stage9-confirm", "3 a month", "3 a month, overrides"),
+                      ("stage9-confirm", "8 a month, all comply", "8 a month, all comply"),
+                      ("stage9-default", "Default", "8 a month, overrides (default)"),
+                      ("stage9-confirm", "1 a month, all comply", "1 a month, all comply"),
+                      ("stage9-confirm", "1 a month, drugs at start", "1 a month, overrides, all drugs at start")):
+    rows.append([label, num(read(tag, "good_found").set_index("condition").Selfish[c]), *info_gains(tag, rules)(c)])
+table("infoconfirm", "World & Proven, selfish & Value 0.03, new choices & Equipoise 0.25", rows, "lrrr")
+
 # ---- Hostile worlds
 if glob.glob(os.path.join(latest("stage6"), "paired_differences.csv")):
     m = read("stage6", "mean36").set_index("regime"); W = list(m.columns)

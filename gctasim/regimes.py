@@ -148,16 +148,21 @@ class GCTA(Regime):
     randomize=True   when a new choice is a close call, pick among the close options at random
     surprise=True    react when a patient departs from what was predicted
     circle_c=True    study some patients in depth, improvise, and share what is learned
+    equipoise=x      when a new choice is needed and several options are within x months of the best,
+                     take the one that teaches most (teach="value": whose lesson is worth most to later patients)
+    weigh=w          when a new choice is needed, add w times that worth to each option's score
     safety_stop=True once a drug is confidently harmful, nobody can get it, even by override
     after_soc=True   equal access with trials: new drugs only after progressing on a standard one"""
 
     def __init__(self, name="GCTA", redecide=True, lam=None, randomize=False, close=0.25, ada=None,
                  surprise=False, circle_c=False, after_soc=False, pairs=True,
-                 safety_stop=False):
+                 safety_stop=False, equipoise=None, teach="info", weigh=0.0):
         self.name, self.redecide, self.lam = name, redecide, lam
         self.randomize, self.close, self.settings = randomize, close, ada
         self.surprise, self.wants_lab, self.after_soc = surprise, circle_c, after_soc
-        self.pairs, self.safety_stop = pairs, safety_stop
+        self.pairs, self.safety_stop, self.equipoise = pairs, safety_stop, equipoise
+        self.teach, self.weigh = teach, weigh
+        self.choices = self.open_choices = self.changed = 0      # new choices; those in equipoise; those information decided
 
     def start(self, params, rng):
         super().start(params, rng)
@@ -206,6 +211,20 @@ class GCTA(Regime):
             pick = rk.options[(self.rng.random(near.shape) * near).argmax(1)]
             moving = (out != current).any(1)
             out = np.where(moving[:, None], pick, out)
+        if (self.equipoise is not None or self.weigh) and len(out):
+            best = np.take_along_axis(rk.score, rk.order[:, :1], 1)
+            near = rk.score >= best - (np.inf if self.equipoise is None else self.equipoise)
+            near &= np.isfinite(rk.score)
+            worth = self.ada.predict(obs, rk.options)[3] if self.teach == "info" and not self.weigh else \
+                self.ada.value_of_information(obs, rk.options, rk.benefit)
+            if self.weigh:
+                worth = rk.score + self.weigh * worth
+            k = np.where(near, worth, -np.inf).argmax(1)
+            moving = (out != current).any(1)
+            self.choices += moving.sum()
+            self.open_choices += (moving & (near.sum(1) > 1)).sum()
+            self.changed += (moving & (k != rk.order[:, 0])).sum()
+            out = np.where(moving[:, None], rk.options[k], out)
         if not self.redecide:
             for n, pid in enumerate(obs.ids):
                 low = self.nadir.get(pid, np.inf)

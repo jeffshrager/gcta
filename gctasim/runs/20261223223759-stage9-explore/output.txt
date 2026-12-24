@@ -1,0 +1,144 @@
+
+Mean months lived (of 36)
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                          18.16              17.69           17.90          17.49          15.93       18.14      17.81      17.61    16.47            19.13
+Good standard care               20.19              19.75           19.99          19.43          17.58       20.19      19.61      19.32    17.85            21.01
+No claimed targets               17.85              17.63           17.91          17.26          15.81       18.12      17.83      17.54    16.36            19.11
+Patients alike                   19.56              18.69           19.07          18.24          16.51       18.50      17.44      18.06    17.19            20.37
+Few patients                     17.59              17.25           17.70          17.24          15.83       17.81      17.79      17.64    16.37            19.31
+All drugs at start               19.04              18.77           18.93          18.34          16.55       19.22      19.05      18.73    18.00            20.29
+Good drugs rare                  16.70              16.49           16.73          16.25          14.75       16.84      16.51      16.29    15.27            17.63
+Good drugs modest                16.96              16.69           16.82          16.27          14.67       17.00      16.80      16.47    15.42            17.92
+Good care + no claims            20.13              19.68           19.84          19.41          17.48       20.22      19.53      19.39    17.93            21.01
+Good care + alike                20.30              19.46           19.59          18.79          16.61       18.86      17.83      18.55    17.69            20.94
+Good care + no claims + burst    20.78              20.27           20.58          19.96          17.78       20.90      20.61      20.39    19.46            21.93
+Good care + no claims + alike    20.27              19.24           19.55          18.87          16.66       19.07      17.76      18.58    17.60            21.01
+
+Patients per dud
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                          41.60              56.05           56.59          74.97         116.70       49.86      70.88      80.81   114.02            21.77
+Good standard care               40.60              53.56           54.25          69.90         104.12       51.52      73.19      79.51   110.32            21.75
+No claimed targets               42.86              57.50           53.82          78.54         115.53       47.91      69.76      86.47   116.46            21.76
+Patients alike                   35.54              52.41           49.95          70.95         114.41       74.65     102.23      89.31   110.12            23.98
+Few patients                     15.10              21.89           20.19          29.10          45.50       17.85      21.93      28.81    41.62             8.02
+All drugs at start               53.48              75.39           66.88          93.63         152.40       59.05      78.10      93.71   114.42            22.43
+Good drugs rare                  40.23              56.85           52.55          67.95         113.00       49.90      68.66      80.47   113.35            24.38
+Good drugs modest                35.33              44.40           46.14          63.45         102.15       41.14      56.33      73.45   100.55            20.66
+Good care + no claims            40.12              54.65           54.04          70.26         106.52       45.76      73.46      81.03   109.52            21.88
+Good care + alike                35.58              51.13           49.95          71.51         119.99       77.62     101.52      92.36   105.45            24.50
+Good care + no claims + burst    42.70              65.91           59.83          79.64         131.36       51.09      72.71      78.91   105.32            24.87
+Good care + no claims + alike    35.29              50.17           47.90          66.35         114.30       74.24     100.08      88.34   106.37            25.19
+
+Good drugs proven
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                            3.4                3.4             3.6            3.6            3.5         3.6        3.6        3.6      3.5              3.7
+Good standard care                 3.4                3.4             3.4            3.3            3.5         3.3        3.5        3.6      3.4              3.7
+No claimed targets                 3.4                3.6             3.5            3.6            3.6         3.4        3.6        3.6      3.5              3.7
+Patients alike                     3.7                3.7             3.7            3.7            3.7         3.7        3.7        3.7      3.7              3.7
+Few patients                       2.8                3.4             3.3            3.5            3.6         3.4        3.5        3.5      3.6              3.7
+All drugs at start                 4.3                4.7             4.3            4.7            4.7         4.6        4.5        4.5      4.5              4.8
+Good drugs rare                    1.6                1.6             1.5            1.5            1.6         1.5        1.6        1.5      1.5              1.6
+Good drugs modest                  3.4                3.5             3.3            3.3            3.4         3.4        3.2        3.3      3.3              3.6
+Good care + no claims              3.3                3.2             3.2            3.4            3.3         3.4        3.4        3.4      3.3              3.6
+Good care + alike                  3.5                3.7             3.7            3.6            3.6         3.7        3.5        3.5      3.5              3.7
+Good care + no claims + burst      3.5                4.0             4.2            3.9            4.1         3.9        4.1        3.9      4.1              4.8
+Good care + no claims + alike      3.5                3.6             3.6            3.6            3.7         3.4        3.6        3.7      3.5              3.7
+
+Patients diagnosed before proof
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                         121.12             107.74          110.68          89.10          60.63       88.30      70.93      72.98    87.63            34.27
+Good standard care              178.53             155.30          168.15         172.21         134.94      138.13     107.59     131.69   100.78            72.70
+No claimed targets              164.08             130.12          139.76          85.03          72.91      102.57      70.04      91.47    73.41            34.12
+Patients alike                   74.03              64.82           47.75          48.36          34.13       34.97      32.11      33.46    35.65            13.71
+Few patients                     86.95              75.61           69.97          60.20          38.23       66.57      53.57      64.58    45.15            15.69
+All drugs at start              323.53             315.32          297.45         315.65         225.67      329.30     227.81     241.20   287.40           171.11
+Good drugs rare                 117.55              94.80           65.55          76.70          54.50       68.30      60.50      64.35    66.45             7.60
+Good drugs modest               189.61             157.46          176.64         146.31          93.66      205.03     125.62     148.94   132.65            90.92
+Good care + no claims           222.61             222.45          222.94         144.71         112.86      167.23     194.87     140.79   114.64            66.46
+Good care + alike                80.74              87.58           58.80          59.78          55.47       74.93      39.33      52.26    49.83            23.83
+Good care + no claims + burst   468.13             400.48          418.10         343.53         320.28      403.90     361.61     355.47   321.80           263.49
+Good care + no claims + alike   100.09              84.22           87.78          76.52          63.43       40.03      59.08      80.38    73.00            28.92
+
+Share of new choices in equipoise
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                            0.0                0.0            0.66           0.83           0.95         0.0        0.0        0.0      0.0              0.0
+Good standard care                 0.0                0.0            0.67           0.85           0.96         0.0        0.0        0.0      0.0              0.0
+No claimed targets                 0.0                0.0            0.65           0.83           0.95         0.0        0.0        0.0      0.0              0.0
+Patients alike                     0.0                0.0            0.73           0.88           0.97         0.0        0.0        0.0      0.0              0.0
+Few patients                       0.0                0.0            0.62           0.82           0.94         0.0        0.0        0.0      0.0              0.0
+All drugs at start                 0.0                0.0            0.64           0.81           0.93         0.0        0.0        0.0      0.0              0.0
+Good drugs rare                    0.0                0.0            0.64           0.80           0.95         0.0        0.0        0.0      0.0              0.0
+Good drugs modest                  0.0                0.0            0.66           0.86           0.97         0.0        0.0        0.0      0.0              0.0
+Good care + no claims              0.0                0.0            0.68           0.84           0.96         0.0        0.0        0.0      0.0              0.0
+Good care + alike                  0.0                0.0            0.75           0.90           0.98         0.0        0.0        0.0      0.0              0.0
+Good care + no claims + burst      0.0                0.0            0.70           0.86           0.96         0.0        0.0        0.0      0.0              0.0
+Good care + no claims + alike      0.0                0.0            0.74           0.89           0.98         0.0        0.0        0.0      0.0              0.0
+
+Share decided by information
+regime                         Selfish  Random within 0.5  Equipoise 0.25  Equipoise 0.5  Equipoise 1.0  Bonus 0.03  Bonus 0.1  Value 0.1  Value 1  Told everything
+condition                                                                                                                                                          
+Default                            0.0                0.0            0.50           0.71           0.90         0.0        0.0        0.0      0.0              0.0
+Good standard care                 0.0                0.0            0.49           0.72           0.89         0.0        0.0        0.0      0.0              0.0
+No claimed targets                 0.0                0.0            0.49           0.72           0.90         0.0        0.0        0.0      0.0              0.0
+Patients alike                     0.0                0.0            0.60           0.79           0.92         0.0        0.0        0.0      0.0              0.0
+Few patients                       0.0                0.0            0.46           0.68           0.89         0.0        0.0        0.0      0.0              0.0
+All drugs at start                 0.0                0.0            0.51           0.73           0.89         0.0        0.0        0.0      0.0              0.0
+Good drugs rare                    0.0                0.0            0.48           0.69           0.91         0.0        0.0        0.0      0.0              0.0
+Good drugs modest                  0.0                0.0            0.48           0.74           0.93         0.0        0.0        0.0      0.0              0.0
+Good care + no claims              0.0                0.0            0.49           0.70           0.90         0.0        0.0        0.0      0.0              0.0
+Good care + alike                  0.0                0.0            0.61           0.82           0.94         0.0        0.0        0.0      0.0              0.0
+Good care + no claims + burst      0.0                0.0            0.54           0.74           0.91         0.0        0.0        0.0      0.0              0.0
+Good care + no claims + alike      0.0                0.0            0.61           0.80           0.94         0.0        0.0        0.0      0.0              0.0
+
+Months gained over Selfish, all patients
+regime                        Random within 0.5 Equipoise 0.25 Equipoise 0.5 Equipoise 1.0 Bonus 0.03  Bonus 0.1  Value 0.1    Value 1 Told everything
+condition                                                                                                                                             
+Default                               -0.5 ±0.2      -0.3 ±0.2     -0.7 ±0.2     -2.2 ±0.3  -0.0 ±0.2  -0.3 ±0.2  -0.6 ±0.2  -1.7 ±0.3       +1.0 ±0.3
+Good standard care                    -0.4 ±0.2      -0.2 ±0.2     -0.8 ±0.2     -2.6 ±0.3  -0.0 ±0.2  -0.6 ±0.3  -0.9 ±0.3  -2.3 ±0.4       +0.8 ±0.2
+No claimed targets                    -0.2 ±0.3      +0.1 ±0.3     -0.6 ±0.2     -2.0 ±0.3  +0.3 ±0.3  -0.0 ±0.4  -0.3 ±0.2  -1.5 ±0.3       +1.3 ±0.4
+Patients alike                        -0.9 ±0.4      -0.5 ±0.2     -1.3 ±0.4     -3.1 ±0.6  -1.1 ±0.3  -2.1 ±0.6  -1.5 ±0.4  -2.4 ±0.4       +0.8 ±0.3
+Few patients                          -0.3 ±0.3      +0.1 ±0.4     -0.4 ±0.4     -1.8 ±0.4  +0.2 ±0.3  +0.2 ±0.4  +0.1 ±0.3  -1.2 ±0.3       +1.7 ±0.4
+All drugs at start                    -0.3 ±0.1      -0.1 ±0.2     -0.7 ±0.2     -2.5 ±0.2  +0.2 ±0.3  +0.0 ±0.3  -0.3 ±0.3  -1.0 ±0.2       +1.3 ±0.4
+Good drugs rare                       -0.2 ±0.4      +0.0 ±0.3     -0.5 ±0.4     -2.0 ±0.5  +0.1 ±0.3  -0.2 ±0.4  -0.4 ±0.3  -1.4 ±0.4       +0.9 ±0.4
+Good drugs modest                     -0.3 ±0.2      -0.1 ±0.2     -0.7 ±0.2     -2.3 ±0.2  +0.0 ±0.2  -0.2 ±0.2  -0.5 ±0.3  -1.5 ±0.2       +1.0 ±0.3
+Good care + no claims                 -0.5 ±0.3      -0.3 ±0.2     -0.7 ±0.3     -2.6 ±0.3  +0.1 ±0.2  -0.6 ±0.3  -0.7 ±0.3  -2.2 ±0.4       +0.9 ±0.3
+Good care + alike                     -0.8 ±0.3      -0.7 ±0.3     -1.5 ±0.4     -3.7 ±0.4  -1.4 ±0.5  -2.5 ±0.5  -1.8 ±0.4  -2.6 ±0.4       +0.6 ±0.3
+Good care + no claims + burst         -0.5 ±0.2      -0.2 ±0.2     -0.8 ±0.2     -3.0 ±0.4  +0.1 ±0.2  -0.2 ±0.2  -0.4 ±0.2  -1.3 ±0.3       +1.2 ±0.3
+Good care + no claims + alike         -1.0 ±0.5      -0.7 ±0.3     -1.4 ±0.6     -3.6 ±0.5  -1.2 ±0.4  -2.5 ±0.6  -1.7 ±0.4  -2.7 ±0.5       +0.7 ±0.2
+
+Months gained over Selfish, first half
+regime                        Random within 0.5 Equipoise 0.25 Equipoise 0.5 Equipoise 1.0 Bonus 0.03  Bonus 0.1  Value 0.1    Value 1 Told everything
+condition                                                                                                                                             
+Default                               -0.4 ±0.2      -0.3 ±0.2     -0.5 ±0.1     -1.7 ±0.3  -0.2 ±0.2  -0.4 ±0.3  -0.7 ±0.2  -1.7 ±0.3       +1.1 ±0.5
+Good standard care                    -0.3 ±0.2      -0.1 ±0.3     -0.6 ±0.3     -2.1 ±0.4  -0.0 ±0.2  -0.7 ±0.4  -1.1 ±0.4  -2.5 ±0.5       +1.0 ±0.4
+No claimed targets                    +0.2 ±0.5      +0.3 ±0.5     -0.2 ±0.4     -1.2 ±0.5  +0.4 ±0.5  +0.1 ±0.5  -0.2 ±0.4  -1.3 ±0.3       +1.7 ±0.7
+Patients alike                        -0.8 ±0.4      -0.5 ±0.2     -1.1 ±0.3     -2.8 ±0.7  -1.3 ±0.4  -2.3 ±0.7  -1.8 ±0.4  -2.6 ±0.6       +0.8 ±0.3
+Few patients                          -0.1 ±0.5      +0.4 ±0.4     -0.0 ±0.5     -1.1 ±0.5  +0.3 ±0.3  +0.2 ±0.4  +0.2 ±0.4  -1.0 ±0.4       +2.0 ±0.4
+All drugs at start                    +0.0 ±0.3      +0.1 ±0.3     -0.3 ±0.5     -1.9 ±0.6  +0.4 ±0.4  +0.2 ±0.5  -0.2 ±0.5  -1.4 ±0.4       +1.9 ±0.7
+Good drugs rare                       -0.0 ±0.7      +0.1 ±0.6     -0.2 ±0.6     -1.6 ±0.7  +0.2 ±0.6  -0.3 ±0.7  -0.5 ±0.6  -1.4 ±0.6       +1.1 ±0.7
+Good drugs modest                     -0.1 ±0.3      -0.0 ±0.4     -0.4 ±0.4     -1.6 ±0.4  +0.1 ±0.2  -0.2 ±0.3  -0.6 ±0.4  -1.5 ±0.1       +1.2 ±0.5
+Good care + no claims                 -0.2 ±0.3      -0.2 ±0.3     -0.5 ±0.4     -2.0 ±0.2  +0.1 ±0.2  -0.7 ±0.4  -0.9 ±0.4  -2.4 ±0.6       +1.1 ±0.4
+Good care + alike                     -0.6 ±0.3      -0.6 ±0.3     -1.3 ±0.4     -3.3 ±0.4  -1.5 ±0.4  -2.6 ±0.6  -1.9 ±0.5  -2.7 ±0.5       +0.8 ±0.4
+Good care + no claims + burst         -0.3 ±0.3      -0.1 ±0.2     -0.5 ±0.4     -2.3 ±0.5  +0.2 ±0.3  -0.3 ±0.4  -0.7 ±0.4  -1.8 ±0.5       +1.6 ±0.5
+Good care + no claims + alike         -1.1 ±0.6      -0.6 ±0.2     -1.3 ±0.5     -3.4 ±0.7  -1.4 ±0.5  -2.8 ±0.7  -2.1 ±0.6  -2.9 ±0.6       +0.7 ±0.3
+
+Months gained over Selfish, second half
+regime                        Random within 0.5 Equipoise 0.25 Equipoise 0.5 Equipoise 1.0 Bonus 0.03  Bonus 0.1  Value 0.1    Value 1 Told everything
+condition                                                                                                                                             
+Default                               -0.6 ±0.2      -0.3 ±0.3     -0.8 ±0.4     -2.7 ±0.5  +0.1 ±0.2  -0.2 ±0.2  -0.4 ±0.4  -1.6 ±0.4       +0.8 ±0.2
+Good standard care                    -0.6 ±0.2      -0.3 ±0.2     -1.0 ±0.3     -3.1 ±0.3  +0.0 ±0.2  -0.4 ±0.2  -0.6 ±0.2  -2.1 ±0.3       +0.6 ±0.2
+No claimed targets                    -0.6 ±0.2      -0.2 ±0.2     -1.0 ±0.3     -2.8 ±0.4  +0.2 ±0.2  -0.1 ±0.3  -0.4 ±0.2  -1.7 ±0.4       +0.8 ±0.3
+Patients alike                        -1.0 ±0.5      -0.5 ±0.3     -1.5 ±0.6     -3.3 ±0.7  -0.9 ±0.4  -1.9 ±0.7  -1.2 ±0.5  -2.2 ±0.6       +0.8 ±0.4
+Few patients                          -0.5 ±0.4      -0.1 ±0.5     -0.7 ±0.6     -2.4 ±0.7  +0.1 ±0.5  +0.2 ±0.5  -0.1 ±0.5  -1.4 ±0.4       +1.5 ±0.6
+All drugs at start                    -0.6 ±0.2      -0.4 ±0.2     -1.1 ±0.2     -3.1 ±0.3  +0.0 ±0.2  -0.2 ±0.1  -0.4 ±0.2  -0.7 ±0.1       +0.6 ±0.2
+Good drugs rare                       -0.4 ±0.2      -0.1 ±0.1     -0.7 ±0.3     -2.3 ±0.5  +0.1 ±0.2  -0.1 ±0.2  -0.4 ±0.2  -1.4 ±0.3       +0.7 ±0.2
+Good drugs modest                     -0.4 ±0.2      -0.3 ±0.1     -0.9 ±0.3     -2.9 ±0.3  +0.0 ±0.2  -0.1 ±0.3  -0.4 ±0.3  -1.6 ±0.3       +0.8 ±0.3
+Good care + no claims                 -0.7 ±0.3      -0.4 ±0.2     -1.0 ±0.4     -3.3 ±0.5  +0.1 ±0.2  -0.5 ±0.4  -0.5 ±0.2  -2.0 ±0.3       +0.6 ±0.2
+Good care + alike                     -1.1 ±0.3      -0.8 ±0.4     -1.7 ±0.5     -4.1 ±0.5  -1.4 ±0.6  -2.3 ±0.7  -1.6 ±0.5  -2.5 ±0.6       +0.4 ±0.3
+Good care + no claims + burst         -0.7 ±0.3      -0.3 ±0.3     -1.2 ±0.2     -3.7 ±0.4  +0.1 ±0.3  -0.0 ±0.2  -0.1 ±0.1  -0.8 ±0.3       +0.7 ±0.3
+Good care + no claims + alike         -0.9 ±0.5      -0.8 ±0.5     -1.5 ±0.8     -3.8 ±0.6  -1.0 ±0.5  -2.3 ±0.9  -1.3 ±0.5  -2.4 ±0.7       +0.8 ±0.3

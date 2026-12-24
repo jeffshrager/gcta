@@ -1,0 +1,51 @@
+\section{When does seeking information pay?}\label{app:info}
+
+In the main study a bonus for information cost patients life. Was that a fault of the idea, or of the way we had put it into practice? We tried other rules and other worlds, twice to explore and then once on fresh histories to confirm. All versions here are GCTA with monthly re-ranking, without surprise detection or circle C, and differences are from the \emph{selfish} version, $\lambda = 0$.
+
+\subsection{Rules}
+
+\begin{description}\itemsep2pt
+\item[Bonus.] The rule of the main text: $\lambda$ times the information, in nats, times the number of similar future patients. It pays for certainty about anything, including a drug already known to be poor, and it can move a patient off a treatment that is working.
+\item[Equipoise.] When a patient needs a new treatment, consider the options scoring within a fixed margin of the best, and take the one that teaches most. The patient gives up at most the margin in expected benefit. A variant takes the option whose lesson is worth most, in the sense of the next rule.
+\item[Value.] Credit an option with the months that later patients are expected to gain because this patient's experience may change which option looks best (the \emph{knowledge gradient}). If $B_i(o)$ is the option's expected benefit, $\Delta$ its distance from the best other option, and $s$ the standard deviation of the change in $B_i(o)$ that six months of one patient's scans would bring about, the value is
+\begin{align}
+W_i(o) &= N_i\, s\,\bigl[\varphi(\Delta/s) - (\Delta/s)\,\Phi(-\Delta/s)\bigr], \\
+s &= \kappa_i\, \frac{v_{io}}{\sqrt{v_{io} + \nu^2}}, \qquad \nu^2 = 0.05^2 + \frac{0.03^2}{6} + \frac{12 \times 0.2^2}{6^3},
+\end{align}
+where $\kappa_i$ converts monthly change in load to months of life. It vanishes for a drug already understood, and for one that no plausible result would make the choice. A weight multiplies $W$. In the \emph{new choices only} form it is counted only when the selfish rule would start or change a treatment.
+\item[Told everything.] The selfish rule, told each drug's target, strength, and toxicity when the drug appears. Its lead indicates how much there is to gain from learning faster.
+\end{description}
+
+\subsection{Two explorations}
+
+\begin{table}[p]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{First exploration, 10 histories (seeds 500--509). Months of life gained over the selfish version, with 95\% intervals. Numbers after a rule are its margin in months or its weight. Overrides occur as in the main study.}\label{tab:infoexplore}
+\resizebox{\textwidth}{!}{\tab{infoexplore}}
+\end{table}
+
+\begin{table}[p]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Second exploration, 24 histories (seeds 500--523), of diseases with few patients. Columns as in Table~\ref{tab:infoexplore}.}\label{tab:infofew}
+\resizebox{\textwidth}{!}{\tab{infofew}}
+\end{table}
+
+We expected information to pay where standard drugs are good, where nothing is claimed about a new drug's target, or where patients are few and alike. The first exploration did not bear this out (Table~\ref{tab:infoexplore}). Of 96 comparisons of the selfish rule with one that explores, including some not shown, only one favored exploring by more than its interval, and that barely ($0.3 \pm 0.3$), which is no more than chance would give. Wide margins and large weights did real harm. Alike patients made matters worse, not better: the bonus at 0.1 then cost $2.1 \pm 0.6$ months. There was also less to win than we had supposed. In the default world, even being told everything about the drugs was worth only $1.0 \pm 0.3$ months.
+
+The most to be won was where patients were few, so the second exploration looked there, and counted value only at new choices (Table~\ref{tab:infofew}). Few patients were not enough. With one patient a month no rule clearly gained, and with three the best gained $0.3 \pm 0.3$. There were larger gains at one patient a month when all drugs were there from the start, up to $0.9 \pm 0.6$. But what stood out was compliance. When everybody followed the advice, all five rules came out ahead, the value rule at weight 0.03 by $1.1 \pm 0.6$ months.
+
+\subsection{Confirmation}
+
+\begin{table}[t]
+\centering\small
+\caption{Confirmation, 40 fresh histories (seeds 600--639). Good drugs proven by the selfish version, and months of life gained over it, with 95\% intervals.}\label{tab:infoconfirm}
+\tab{infoconfirm}
+\end{table}
+
+That gain was the best of many, so we tested it again. Before running any new history we fixed the main comparison: the value rule, at new choices only and weight 0.03, against the selfish rule, with three patients a month and full compliance. Patients gained $0.7 \pm 0.5$ months (Table~\ref{tab:infoconfirm}), less than in the exploration, as one expects of a result chosen for its size. The equipoise rule, named second, gained $0.4 \pm 0.4$. The other rows are supporting evidence. With one patient a month neither rule clearly gained under full compliance, though the equipoise rule gained $0.5 \pm 0.3$ when all drugs were there from the start. The default world was added after the rest.
+
+\paragraph{Overrides do part of the exploring.} At eight patients a month the value rule gained $0.4 \pm 0.2$ months when everyone complied and nothing when they did not, a difference of $0.4 \pm 0.2$. At three a month the difference was $0.5 \pm 0.5$. The selfish version also proved fewer good drugs when its advice was always followed, by 0.8 at either rate. People who go against advice try drugs that the algorithm would have passed over, and everyone learns from the result. An algorithm that is always obeyed has to do this for itself.
+
+\paragraph{How information is valued matters.} In the default world the original bonus again lost $0.4 \pm 0.1$ months, on 40 histories it had not seen, while the value rule cost nothing. The equipoise rule lost $0.2 \pm 0.1$ there.
+
+\paragraph{Limits.} The gains are modest. The weight of 0.03 was the better of two tried in this form. The rule counts each patient's lesson as if no one else were about to supply it, which is probably why a weight of 1, the natural one, explores far too much. Full compliance is an idealization, and we did not test degrees of it.

@@ -132,7 +132,7 @@ Each month the ADA scores every option $o$ (one drug, or none) for every living 
 \mathrm{score}_i(o) = \underbrace{\mathrm{E}\sum_{t=1}^{12} e^{-H_{io}(t)}}_{\text{expected months lived in the next year}}
  + \;\lambda\, \underbrace{\tfrac12\log\Bigl(1 + \frac{v_{io}}{S_i}\Bigr)}_{\text{information}} N_i \;-\; \underbrace{C_i\,[o \neq \text{current}]}_{\text{cost of switching}},
 \end{equation}
-where $H_{io}$ is the predicted cumulative hazard, $v_{io}$ the uncertainty in the option's effect, $S_i$ the noise in one month's observation, and $N_i$ the expected number of similar future patients.
+where $H_{io}$ is the predicted cumulative hazard, $v_{io}$ the uncertainty in the option's effect, $S_i$ the noise in one month's observation, and $N_i$ the expected number of similar future patients. Other ways of valuing information are compared in Appendix~\ref{app:info}.
 The switching cost guards against \emph{thrashing}, changing treatment too fast to benefit from it or learn from it. It is 0.25 months, plus up to 1 month early in a course.
 
 \subsection{Regimes}
@@ -190,7 +190,7 @@ patients who have its target. The same standard applies to every regime. For ran
 
 Differences are paired by history, with 95\% $t$ intervals across histories. They are not adjusted for multiple comparisons. They describe variation between simulated histories only, not uncertainty about whether the model is right.
 
-Development went in stages. A first set of ten histories (seeds 0--9) was used to examine GCTA's components. The main comparison and the sweeps used histories not seen before (from seed 100), as did the hostile worlds (from seed 200), the test of how misleading scans must be (from seed 300), and the comparison with platform trials (from seed 400).
+Development went in stages. A first set of ten histories (seeds 0--9) was used to examine GCTA's components. The main comparison and the sweeps used histories not seen before (from seed 100), as did the hostile worlds (from seed 200), the test of how misleading scans must be (from seed 300), the comparison with platform trials (from seed 400), and the study of information gain (from seed 500, confirmed from seed 600).
 
 \section{Results}
 
@@ -249,8 +249,9 @@ compliance made little difference: these were mostly the ADA's own choices, and 
 
 Most of the benefit came from the simplest version: rank every option for every patient each month, and pick the best for that patient (Table~\ref{tab:ladder}).
 
-\paragraph{Information gain did not pay.} The original proposal gives information gain a central role. At the weight we had chosen in advance, it proved drugs sooner, but cost $0.4 \pm 0.2$ months of life relative to the selfish version and put more patients on each dud.
-With around eight patients arriving each month, differing in their markers and not always taking advice, there seems to be enough variety to learn from without paying for more. We tested only one weight, and this may not hold where patients are few and alike.
+\paragraph{Information gain, as first tried, did not pay.} The original proposal gives information gain a central role. At the weight we had chosen in advance, it proved drugs sooner, but cost $0.4 \pm 0.2$ months of life relative to the selfish version and put more patients on each dud.
+We looked further into why (Appendix~\ref{app:info}). The bonus pays for any information, useful or not. A rule that counts only what a patient's experience is expected to be worth to later patients, and only when that patient needs a new treatment anyway, cost nothing in the default world.
+When everyone followed advice it gained $0.4 \pm 0.2$ months with eight patients a month and $0.7 \pm 0.5$ with three. Overrides seem to do part of the exploring that the algorithm would otherwise have to do for itself.
 
 \paragraph{Randomizing close calls did not help.} We expected that choosing at random among options scored within 0.25 months of the best would protect against confounding. It made no detectable difference.
 
@@ -308,7 +309,7 @@ These sweeps failed to find a condition in which GCTA loses. That may say as muc
 5 & Complex treatment over time & Partly. Drug effects vary with exposure; scheduling is not modeled. \\
 6 & Expert opinion and other categorical knowledge & Not modeled, except for each drug's claimed target. \\
 7 & Weighting unlike sources of evidence & Not modeled. \\
-8 & Choices that contradict the advice & Modeled. They reduce the benefit, and account for most exposure to harmful drugs. \\
+8 & Choices that contradict the advice & Modeled. They reduce the benefit, and account for most exposure to harmful drugs, but also do some of the exploring (Appendix~\ref{app:info}). \\
 9 & Validating the algorithm while using it & This study is one route. The death watch is a form of continuous checking. \\
 10 & Cost and availability & Not modeled. \\
 \bottomrule
@@ -347,6 +348,7 @@ The simulation code and a draft of this paper were written with Claude (Anthropi
 \clearpage
 \appendix
 \input{methods_appendix}
+\input{info_appendix}
 \section{Parameters}\label{app:params}
 
 \begin{table}[h]
@@ -390,7 +392,7 @@ Surprise carried to next month & 0.7 & Starting cost $\sigma$ & 0 (0.10) \\
 
 \section{Checks on the model}
 
-An automated suite of 70 tests covers the simulation. The checks that bear most on the conclusions are these.
+An automated suite of 75 tests covers the simulation. The checks that bear most on the conclusions are these.
 
 \begin{itemize}\itemsep2pt
 \item Regimes run on one seed meet identical patients, drugs, and luck, and are given only public settings.

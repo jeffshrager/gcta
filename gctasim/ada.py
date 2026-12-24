@@ -24,6 +24,8 @@ RISK MODEL. Monthly death hazard = exp(a + b*load) + c*toxicity, refitted to the
 from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import minimize
+from scipy.stats import norm
+from scipy.linalg.lapack import dpotrf, dpotri
 
 
 @dataclass
@@ -61,6 +63,8 @@ class AdaSettings:
     toxic_ratio: float = 2.0        # a drug this many times as toxic as standard drugs ...
     toxic_sure: float = 0.95        # ... with this certainty is too toxic
     pool_strength: float = 4.0      # starting guess is worth this many drugs
+    value_info: float = 0.0         # weight on the value of information (1 = future patients count fully)
+    course_months: int = 6          # what one patient's course teaches is reckoned over this many months
 
 
 @dataclass
@@ -82,6 +86,7 @@ class Ranking:
 class Regression:
     """Bayesian linear regression whose columns come in per-drug blocks. Columns
     belong to named groups; those in one group share a spread, learned from all drugs."""
+    fast = False
 
     def __init__(self, shared, priors):
         self.priors = {g: tuple(p) for g, p in priors.items()}      # group -> (mean, sd)
@@ -104,9 +109,26 @@ class Regression:
 
     def solve(self):
         prec = np.array([self.sd[g] for g in self.group], float) ** -2
-        self.cov = np.linalg.inv(self.XX + np.diag(prec))
-        self.cov = (self.cov + self.cov.T) / 2
+        if self.fast:
+            self.cov = self.quick_inverse(prec)
+        else:
+            self.cov = np.linalg.inv(self.XX + np.diag(prec))
+            self.cov = (self.cov + self.cov.T) / 2
         self.mean = self.cov @ (self.Xy + prec * self.m0)
+
+    def quick_inverse(self, prec):
+        """The same matrix, sooner: columns with no data yet are independent of the rest, so only
+        the others need inverting. Off by default because it changes rounding, and rounding settles
+        exact ties between untried drugs, so earlier runs would not reproduce to the letter."""
+        used, cov = np.flatnonzero(np.diag(self.XX) > 0), np.diag(1 / prec)
+        if len(used):
+            A = self.XX[np.ix_(used, used)]
+            A[np.diag_indices(len(used))] += prec[used]
+            half, bad = dpotrf(A, lower=1, clean=1)
+            assert not bad, "precision matrix is not positive definite"
+            C = dpotri(half, lower=1)[0]
+            cov[np.ix_(used, used)] = np.tril(C) + np.tril(C, -1).T
+        return cov
 
     def pool(self, strength):
         """One EM step on each spread; strength[g] is how many columns the starting guess is worth."""
@@ -463,6 +485,8 @@ class ADA:
         return ((options >= 0)[None] & new).sum(2)
 
     def similar_future_patients(self, obs):
+        if not len(obs.ids):
+            return np.zeros(0)
         past = np.array(self.seen_markers[-200:])
         diff = np.abs(obs.markers[:, None, :] - past[None])
         near = np.exp(-np.nansum(diff, 2) / self.a.similarity_scale).mean(1)
@@ -487,6 +511,9 @@ class ADA:
                 unseen = self.hidden_now(obs.ids)[:, None]
             benefit = self._survival(obs, drift, sd, tox, self._starts(obs.ids, options), each[options].prod(1), unseen)
         bonus = lam * info * self.similar_future_patients(obs)[:, None] if lam else 0 * info
+        if self.a.value_info:
+            with self._as_reported():
+                bonus = bonus + self.a.value_info * self.value_of_information(obs, options, benefit)
         score = benefit + bonus
         if current is not None:
             same = (np.sort(options, 1)[None] == np.sort(current, 1)[:, None]).all(2)
@@ -495,6 +522,36 @@ class ADA:
             novel = ~np.isin(options, [-1, *obs.standard]).all(1)
             score = np.where(novel[None] & ~new_drugs_for[:, None], -np.inf, score)
         return Ranking(options, np.argsort(-score, 1, kind="stable"), score, benefit, bonus, drift, sd, tox)
+
+    def own_variance(self, obs, options):
+        """Uncertainty in each option's effect on monthly drift, patients x options."""
+        rows = np.array([self.pt[i] for i in obs.ids], int)
+        S = self.P[rows, 0, 0] + self.a.shock_sd ** 2 + self.pub.load_noise ** 2
+        return S[:, None] * np.expm1(2 * self.predict(obs, options)[3])
+
+    def months_per_drift(self, obs, options, benefit):
+        """Months of life lost (within the horizon) per unit of extra monthly drift, for each patient."""
+        drift, sd, tox, _ = self.predict(obs, options)
+        n = self._starts(obs.ids, options)
+        up, down = [self._survival(obs, drift + e, sd, tox, n, 1.0) for e in (0.02, -0.02)]
+        return np.maximum((down - up).max(1) / 0.04, 1e-6)
+
+    def value_of_information(self, obs, options, benefit):
+        """Months that later, similar patients are expected to gain because this patient's course on an
+        option may change which option looks best (the knowledge gradient). It is zero for a drug
+        already known, and for one that no plausible result would make the choice."""
+        a, r = self.a, self.pub.load_noise ** 2
+        if len(options) < 2 or not len(benefit):
+            return np.zeros_like(benefit)
+        slope = self.months_per_drift(obs, options, benefit)[:, None]
+        own, m = self.own_variance(obs, options), a.course_months
+        noise = a.own_growth_sd ** 2 + a.shock_sd ** 2 / m + 12 * r / m ** 3   # error in one course's slope
+        move = own / np.sqrt(own + noise) * slope                  # sd of the change in estimated benefit
+        top = np.sort(benefit, 1)
+        rival = np.where(benefit == top[:, -1:], top[:, -2:-1], top[:, -1:])
+        z = -np.abs(benefit - rival) / np.maximum(move, 1e-9)
+        gain = move * (z * norm.cdf(z) + norm.pdf(z))
+        return gain * self.similar_future_patients(obs)[:, None]
 
     def switching_cost(self, obs):
         """Guards against thrashing: a new course gets time to show what it does, unless

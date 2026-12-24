@@ -1,0 +1,31 @@
+condition,regime,versus,gain,plus_minus,histories_better,patients
+"1 a month, drugs at start","New choices, value 0.03",Selfish,0.34716048081371886,0.3797963731331164,0.6,mean36
+"1 a month, all comply","New choices, value 0.03",Selfish,0.0029872711908152994,0.49669572504357695,0.525,mean36
+"1 a month, drugs at start",Equipoise 0.25,Selfish,0.48164606991147085,0.29781986618317396,0.7,mean36
+3 a month,"New choices, value 0.03",Selfish,0.18819271392657275,0.12159863732946133,0.7,mean36
+"3 a month, all comply","New choices, value 0.03",Selfish,0.7227421406287562,0.5112560725762416,0.675,mean36
+"1 a month, all comply",Equipoise 0.25,Selfish,0.29793961272707886,0.3977386902494312,0.6,mean36
+"3 a month, all comply",Equipoise 0.25,Selfish,0.44344715141050806,0.4274422424284039,0.525,mean36
+"8 a month, all comply",Equipoise 0.25,Selfish,0.06113974847028789,0.1905180659817395,0.45,mean36
+3 a month,Equipoise 0.25,Selfish,-0.0003889645739237668,0.1696351314786692,0.475,mean36
+"8 a month, all comply","New choices, value 0.03",Selfish,0.35618600048882215,0.1864492048424122,0.75,mean36
+"1 a month, drugs at start","New choices, value 0.03",Selfish,0.3878482309516834,0.4327048018360417,0.625,early
+"1 a month, all comply","New choices, value 0.03",Selfish,0.09774485643580255,0.5025963774604807,0.5,early
+"1 a month, drugs at start",Equipoise 0.25,Selfish,0.4966553754231461,0.3388763418352912,0.65,early
+3 a month,"New choices, value 0.03",Selfish,0.1703709308653223,0.17218584777092666,0.625,early
+"3 a month, all comply","New choices, value 0.03",Selfish,0.7003281639699278,0.4097211343368932,0.725,early
+"1 a month, all comply",Equipoise 0.25,Selfish,0.2278671694545277,0.3368227896523861,0.7,early
+"3 a month, all comply",Equipoise 0.25,Selfish,0.307175076593981,0.37607214889603063,0.625,early
+"8 a month, all comply",Equipoise 0.25,Selfish,0.18016406382570532,0.24105934368038215,0.45,early
+3 a month,Equipoise 0.25,Selfish,0.07194113776353817,0.21204614776260802,0.625,early
+"8 a month, all comply","New choices, value 0.03",Selfish,0.424519153997557,0.2647459266125771,0.775,early
+"1 a month, drugs at start","New choices, value 0.03",Selfish,0.30365666800662355,0.4351227078634427,0.5,late
+"1 a month, all comply","New choices, value 0.03",Selfish,-0.04508518956535146,0.5800981589525497,0.475,late
+"1 a month, drugs at start",Equipoise 0.25,Selfish,0.44229370190856326,0.3508396327350498,0.625,late
+3 a month,"New choices, value 0.03",Selfish,0.19770495470080132,0.17706412906536415,0.625,late
+"3 a month, all comply","New choices, value 0.03",Selfish,0.7543247214934412,0.6984209093370781,0.6,late
+"1 a month, all comply",Equipoise 0.25,Selfish,0.40315087075494327,0.551274933013373,0.525,late
+"3 a month, all comply",Equipoise 0.25,Selfish,0.5779508504622439,0.5603925776256783,0.575,late
+"8 a month, all comply",Equipoise 0.25,Selfish,-0.05597554374918925,0.21280124465152525,0.425,late
+3 a month,Equipoise 0.25,Selfish,-0.07183548332355345,0.19612843897967952,0.475,late
+"8 a month, all comply","New choices, value 0.03",Selfish,0.290102217465953,0.20620449396015506,0.625,late

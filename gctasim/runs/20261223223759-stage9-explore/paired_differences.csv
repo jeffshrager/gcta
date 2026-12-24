@@ -1,0 +1,325 @@
+condition,regime,versus,gain,plus_minus,histories_better,patients
+Default,Random within 0.5,Selfish,-0.4765779216739629,0.18441727215955298,0.0,mean36
+Default,Equipoise 0.25,Selfish,-0.2647124346817103,0.2044912580168273,0.1,mean36
+Default,Equipoise 0.5,Selfish,-0.6733550713792859,0.23700619369827802,0.0,mean36
+Default,Equipoise 1.0,Selfish,-2.228503990835145,0.2904007738660975,0.0,mean36
+Default,Bonus 0.03,Selfish,-0.023431105922995955,0.15566984455066182,0.3,mean36
+Default,Bonus 0.1,Selfish,-0.349389631280722,0.15548789622046572,0.0,mean36
+Default,Value 0.1,Selfish,-0.5547411182949,0.2137370254913582,0.1,mean36
+Default,Value 1,Selfish,-1.692327672880682,0.28783334221030027,0.0,mean36
+Default,Told everything,Selfish,0.968590204242292,0.2541044750966307,1.0,mean36
+Good standard care,Random within 0.5,Selfish,-0.4387382861466488,0.21369864762360372,0.1,mean36
+Good standard care,Equipoise 0.25,Selfish,-0.20215972455308595,0.20239368569517954,0.2,mean36
+Good standard care,Equipoise 0.5,Selfish,-0.763101196882802,0.24520213088269008,0.0,mean36
+Good standard care,Equipoise 1.0,Selfish,-2.615323404320382,0.3444671445821968,0.0,mean36
+Good standard care,Bonus 0.03,Selfish,-0.0016957160447461205,0.17929718343191367,0.5,mean36
+Good standard care,Bonus 0.1,Selfish,-0.5857243993243731,0.2587053720172156,0.1,mean36
+Good standard care,Value 0.1,Selfish,-0.8731130558587445,0.2775809712967196,0.0,mean36
+Good standard care,Value 1,Selfish,-2.3397673769686245,0.36310471097388064,0.0,mean36
+Good standard care,Told everything,Selfish,0.8131525528899285,0.23376551598091413,1.0,mean36
+No claimed targets,Random within 0.5,Selfish,-0.22123892729082256,0.27630944790808376,0.2,mean36
+No claimed targets,Equipoise 0.25,Selfish,0.05076958224100263,0.2677358363056327,0.4,mean36
+No claimed targets,Equipoise 0.5,Selfish,-0.5971884745543683,0.23997663053215942,0.1,mean36
+No claimed targets,Equipoise 1.0,Selfish,-2.0451991714131523,0.3065963799730901,0.0,mean36
+No claimed targets,Bonus 0.03,Selfish,0.267575749983229,0.259667446721445,0.9,mean36
+No claimed targets,Bonus 0.1,Selfish,-0.02385372279926159,0.35103191957181995,0.3,mean36
+No claimed targets,Value 0.1,Selfish,-0.3138729846472529,0.23167847405102895,0.1,mean36
+No claimed targets,Value 1,Selfish,-1.493382252325788,0.270480372004567,0.0,mean36
+No claimed targets,Told everything,Selfish,1.2606459777321866,0.4456506164851194,1.0,mean36
+Patients alike,Random within 0.5,Selfish,-0.8659500089331036,0.37187422944466597,0.0,mean36
+Patients alike,Equipoise 0.25,Selfish,-0.49157220344012664,0.20715240106874708,0.0,mean36
+Patients alike,Equipoise 0.5,Selfish,-1.315289133210098,0.4190782237146263,0.0,mean36
+Patients alike,Equipoise 1.0,Selfish,-3.0519677790048987,0.6126151481258487,0.0,mean36
+Patients alike,Bonus 0.03,Selfish,-1.0560191128642862,0.34909144195292974,0.0,mean36
+Patients alike,Bonus 0.1,Selfish,-2.114601623524841,0.5839182877226983,0.0,mean36
+Patients alike,Value 0.1,Selfish,-1.5025268746082805,0.4022096488396319,0.0,mean36
+Patients alike,Value 1,Selfish,-2.3639579607993975,0.41671658898948977,0.0,mean36
+Patients alike,Told everything,Selfish,0.8158081705013125,0.31430681846749475,0.9,mean36
+Few patients,Random within 0.5,Selfish,-0.3346071401969198,0.29537278085534563,0.3,mean36
+Few patients,Equipoise 0.25,Selfish,0.114972174954511,0.4449516856957085,0.6,mean36
+Few patients,Equipoise 0.5,Selfish,-0.3510441292805416,0.4258953639802998,0.3,mean36
+Few patients,Equipoise 1.0,Selfish,-1.7578246531334571,0.4342545304393299,0.0,mean36
+Few patients,Bonus 0.03,Selfish,0.21800269101039033,0.34793588062422304,0.8,mean36
+Few patients,Bonus 0.1,Selfish,0.19820556217845056,0.4031404263858929,0.5,mean36
+Few patients,Value 0.1,Selfish,0.05512776422190342,0.3300056456099357,0.4,mean36
+Few patients,Value 1,Selfish,-1.2203467783022293,0.3146161132656834,0.0,mean36
+Few patients,Told everything,Selfish,1.7244543047352288,0.4233644489808025,1.0,mean36
+All drugs at start,Random within 0.5,Selfish,-0.270393558848939,0.118378512371808,0.0,mean36
+All drugs at start,Equipoise 0.25,Selfish,-0.1137036281860869,0.17881478981132523,0.2,mean36
+All drugs at start,Equipoise 0.5,Selfish,-0.7002301200716164,0.21797965581351328,0.0,mean36
+All drugs at start,Equipoise 1.0,Selfish,-2.4845133730123186,0.23860622293251887,0.0,mean36
+All drugs at start,Bonus 0.03,Selfish,0.1856367789279627,0.28189163379196835,0.8,mean36
+All drugs at start,Bonus 0.1,Selfish,0.01195757447095005,0.25864236757829423,0.5,mean36
+All drugs at start,Value 0.1,Selfish,-0.30696160388025434,0.2904766148581906,0.2,mean36
+All drugs at start,Value 1,Selfish,-1.0393490162039989,0.22839088956962655,0.0,mean36
+All drugs at start,Told everything,Selfish,1.2536007011424495,0.4042635438424307,1.0,mean36
+Good drugs rare,Random within 0.5,Selfish,-0.2167196416002703,0.3818658656412304,0.1,mean36
+Good drugs rare,Equipoise 0.25,Selfish,0.02585667886481797,0.33615511503646267,0.3,mean36
+Good drugs rare,Equipoise 0.5,Selfish,-0.45329120266046574,0.35379637448809814,0.1,mean36
+Good drugs rare,Equipoise 1.0,Selfish,-1.953746254536633,0.5268896747139061,0.0,mean36
+Good drugs rare,Bonus 0.03,Selfish,0.13606320247048095,0.2981706211467944,0.6,mean36
+Good drugs rare,Bonus 0.1,Selfish,-0.18952585450497814,0.38459383122504187,0.1,mean36
+Good drugs rare,Value 0.1,Selfish,-0.4149779890392672,0.31718064147576935,0.1,mean36
+Good drugs rare,Value 1,Selfish,-1.4314301476135771,0.3654571757085113,0.0,mean36
+Good drugs rare,Told everything,Selfish,0.9262372092924368,0.38716526646243726,1.0,mean36
+Good drugs modest,Random within 0.5,Selfish,-0.26743271983494116,0.21196616977785776,0.1,mean36
+Good drugs modest,Equipoise 0.25,Selfish,-0.13260780339966516,0.18384764902297912,0.2,mean36
+Good drugs modest,Equipoise 0.5,Selfish,-0.6859666640848131,0.20052966774525616,0.0,mean36
+Good drugs modest,Equipoise 1.0,Selfish,-2.2833697526952887,0.2423493851005202,0.0,mean36
+Good drugs modest,Bonus 0.03,Selfish,0.04789949464416576,0.19751869301829414,0.6,mean36
+Good drugs modest,Bonus 0.1,Selfish,-0.1536013369564973,0.2384572685892041,0.3,mean36
+Good drugs modest,Value 0.1,Selfish,-0.4835279954180267,0.25016064957488315,0.2,mean36
+Good drugs modest,Value 1,Selfish,-1.5385276158188224,0.17338421318333763,0.0,mean36
+Good drugs modest,Told everything,Selfish,0.9685278696541257,0.3372448174211937,1.0,mean36
+Good care + no claims,Random within 0.5,Selfish,-0.4523487375377243,0.25081090298882885,0.1,mean36
+Good care + no claims,Equipoise 0.25,Selfish,-0.29003897765821807,0.18992783307228836,0.1,mean36
+Good care + no claims,Equipoise 0.5,Selfish,-0.7192992046098787,0.3075978731118453,0.0,mean36
+Good care + no claims,Equipoise 1.0,Selfish,-2.649584474232569,0.2938920265391722,0.0,mean36
+Good care + no claims,Bonus 0.03,Selfish,0.08940443665956899,0.17381013933110417,0.5,mean36
+Good care + no claims,Bonus 0.1,Selfish,-0.6013887685601326,0.31726352773372835,0.1,mean36
+Good care + no claims,Value 0.1,Selfish,-0.7360160383598153,0.26605461727097557,0.0,mean36
+Good care + no claims,Value 1,Selfish,-2.1964665390022513,0.38816790195694373,0.0,mean36
+Good care + no claims,Told everything,Selfish,0.8805629481516561,0.27059413297718476,1.0,mean36
+Good care + alike,Random within 0.5,Selfish,-0.8366941571225407,0.2774943053448884,0.0,mean36
+Good care + alike,Equipoise 0.25,Selfish,-0.7133669414435208,0.3052400409984498,0.1,mean36
+Good care + alike,Equipoise 0.5,Selfish,-1.512465083811407,0.4088571485967271,0.0,mean36
+Good care + alike,Equipoise 1.0,Selfish,-3.689983599364871,0.3948094164463725,0.0,mean36
+Good care + alike,Bonus 0.03,Selfish,-1.4362174806894736,0.48724477673230787,0.0,mean36
+Good care + alike,Bonus 0.1,Selfish,-2.472442933683739,0.5497252231908921,0.0,mean36
+Good care + alike,Value 0.1,Selfish,-1.754499549827346,0.40033429607071486,0.0,mean36
+Good care + alike,Value 1,Selfish,-2.6094058738028876,0.4105754707998811,0.0,mean36
+Good care + alike,Told everything,Selfish,0.6399976451011383,0.2873375337180299,1.0,mean36
+Good care + no claims + burst,Random within 0.5,Selfish,-0.5122494551574664,0.19797402896158742,0.0,mean36
+Good care + no claims + burst,Equipoise 0.25,Selfish,-0.19984515551478665,0.17349575695568523,0.2,mean36
+Good care + no claims + burst,Equipoise 0.5,Selfish,-0.8239442741769007,0.2477271997294005,0.0,mean36
+Good care + no claims + burst,Equipoise 1.0,Selfish,-2.9999955758681596,0.4380043552392071,0.0,mean36
+Good care + no claims + burst,Bonus 0.03,Selfish,0.12281294992740185,0.2028785870393151,0.6,mean36
+Good care + no claims + burst,Bonus 0.1,Selfish,-0.1741072629189162,0.16956003631844635,0.3,mean36
+Good care + no claims + burst,Value 0.1,Selfish,-0.3941487106553705,0.20507030692201472,0.0,mean36
+Good care + no claims + burst,Value 1,Selfish,-1.3188292252738627,0.2985566724279122,0.0,mean36
+Good care + no claims + burst,Told everything,Selfish,1.154236625284307,0.304911836795266,1.0,mean36
+Good care + no claims + alike,Random within 0.5,Selfish,-1.021970692738654,0.5273124207414427,0.0,mean36
+Good care + no claims + alike,Equipoise 0.25,Selfish,-0.7134762253911816,0.3412677765814961,0.0,mean36
+Good care + no claims + alike,Equipoise 0.5,Selfish,-1.3940802261570702,0.6236095649140087,0.0,mean36
+Good care + no claims + alike,Equipoise 1.0,Selfish,-3.606923036274902,0.5416390295901268,0.0,mean36
+Good care + no claims + alike,Bonus 0.03,Selfish,-1.1945104428851068,0.42538859327255263,0.0,mean36
+Good care + no claims + alike,Bonus 0.1,Selfish,-2.5081305264690954,0.6340757874909823,0.0,mean36
+Good care + no claims + alike,Value 0.1,Selfish,-1.6875015531297186,0.39982916893278353,0.0,mean36
+Good care + no claims + alike,Value 1,Selfish,-2.663627897317469,0.46861891915691395,0.0,mean36
+Good care + no claims + alike,Told everything,Selfish,0.7396888985523902,0.19507955451903572,1.0,mean36
+Default,Random within 0.5,Selfish,-0.3583597425844175,0.19639859513116545,0.1,early
+Default,Equipoise 0.25,Selfish,-0.27212975454918736,0.21250641904459314,0.2,early
+Default,Equipoise 0.5,Selfish,-0.5281892253539178,0.13241316784876223,0.0,early
+Default,Equipoise 1.0,Selfish,-1.7123602650358347,0.2895616048664324,0.0,early
+Default,Bonus 0.03,Selfish,-0.15507455329872855,0.19306636850172817,0.3,early
+Default,Bonus 0.1,Selfish,-0.4499382908242291,0.25136431410876703,0.1,early
+Default,Value 0.1,Selfish,-0.7068647046481991,0.23844748009700728,0.0,early
+Default,Value 1,Selfish,-1.7443526722249423,0.31035517462652595,0.0,early
+Default,Told everything,Selfish,1.1453469009989774,0.47568681182616,1.0,early
+Good standard care,Random within 0.5,Selfish,-0.30035252865644857,0.24108197327302638,0.2,early
+Good standard care,Equipoise 0.25,Selfish,-0.0907012081668821,0.25862423522319833,0.4,early
+Good standard care,Equipoise 0.5,Selfish,-0.5516997091019207,0.30117282033008447,0.1,early
+Good standard care,Equipoise 1.0,Selfish,-2.1488488069390406,0.42768496214732504,0.0,early
+Good standard care,Bonus 0.03,Selfish,-0.017515531225971513,0.24332412234849388,0.3,early
+Good standard care,Bonus 0.1,Selfish,-0.7350125880896403,0.35648974331708144,0.1,early
+Good standard care,Value 0.1,Selfish,-1.1044856099756397,0.4107368001970709,0.0,early
+Good standard care,Value 1,Selfish,-2.5338152002042706,0.5495954940255438,0.0,early
+Good standard care,Told everything,Selfish,1.023935425752125,0.36276104993431885,1.0,early
+No claimed targets,Random within 0.5,Selfish,0.1843829684439358,0.48658561197614253,0.4,early
+No claimed targets,Equipoise 0.25,Selfish,0.3423097370853945,0.5458469967455477,0.5,early
+No claimed targets,Equipoise 0.5,Selfish,-0.1510738238899334,0.38975573373871053,0.3,early
+No claimed targets,Equipoise 1.0,Selfish,-1.2373972845143077,0.4960516457119704,0.0,early
+No claimed targets,Bonus 0.03,Selfish,0.3726548214693507,0.47846019817304114,0.6,early
+No claimed targets,Bonus 0.1,Selfish,0.08463075620018082,0.476348770352036,0.3,early
+No claimed targets,Value 0.1,Selfish,-0.21523752394316986,0.38931308047924684,0.3,early
+No claimed targets,Value 1,Selfish,-1.3115633097318884,0.30045916803488865,0.0,early
+No claimed targets,Told everything,Selfish,1.6982713705313528,0.7407485149473964,1.0,early
+Patients alike,Random within 0.5,Selfish,-0.7561932076820004,0.3985795795164675,0.0,early
+Patients alike,Equipoise 0.25,Selfish,-0.4550067643184981,0.22039776789315324,0.0,early
+Patients alike,Equipoise 0.5,Selfish,-1.1071423905965647,0.3101820520064269,0.0,early
+Patients alike,Equipoise 1.0,Selfish,-2.811658641297079,0.6616710580326326,0.0,early
+Patients alike,Bonus 0.03,Selfish,-1.26507019121355,0.41429338445455055,0.0,early
+Patients alike,Bonus 0.1,Selfish,-2.3107241723836127,0.7180834104578027,0.0,early
+Patients alike,Value 0.1,Selfish,-1.7595478905288264,0.44525107208758175,0.0,early
+Patients alike,Value 1,Selfish,-2.5727911805300474,0.6360628486203722,0.0,early
+Patients alike,Told everything,Selfish,0.8472205209476927,0.29246954334526926,1.0,early
+Few patients,Random within 0.5,Selfish,-0.11378142069411297,0.4623081806622411,0.4,early
+Few patients,Equipoise 0.25,Selfish,0.3738238542799097,0.441050960807126,0.7,early
+Few patients,Equipoise 0.5,Selfish,-0.042396402917260365,0.4815840660780828,0.3,early
+Few patients,Equipoise 1.0,Selfish,-1.0617769443437026,0.4877654811985599,0.1,early
+Few patients,Bonus 0.03,Selfish,0.3069939825060802,0.28583882666371946,0.8,early
+Few patients,Bonus 0.1,Selfish,0.20440328637481303,0.4309471949039803,0.5,early
+Few patients,Value 0.1,Selfish,0.20382638378927814,0.35525286294328334,0.6,early
+Few patients,Value 1,Selfish,-1.0148043790623975,0.4025947667577194,0.0,early
+Few patients,Told everything,Selfish,1.9626143213887572,0.4348091517383656,1.0,early
+All drugs at start,Random within 0.5,Selfish,0.044568785639302534,0.30899424842893736,0.5,early
+All drugs at start,Equipoise 0.25,Selfish,0.1449899789613319,0.32009972176901624,0.6,early
+All drugs at start,Equipoise 0.5,Selfish,-0.3478629660594038,0.47316384172066006,0.3,early
+All drugs at start,Equipoise 1.0,Selfish,-1.9028149571279633,0.565173479865655,0.0,early
+All drugs at start,Bonus 0.03,Selfish,0.3533166593632508,0.4292909640096883,0.7,early
+All drugs at start,Bonus 0.1,Selfish,0.1818323486204239,0.4899560608529407,0.5,early
+All drugs at start,Value 0.1,Selfish,-0.21774903584040217,0.4802278969090363,0.3,early
+All drugs at start,Value 1,Selfish,-1.3824066498624132,0.4351652433395725,0.0,early
+All drugs at start,Told everything,Selfish,1.872623485646469,0.6554183553827916,1.0,early
+Good drugs rare,Random within 0.5,Selfish,-0.02766452592204498,0.6840847956457987,0.1,early
+Good drugs rare,Equipoise 0.25,Selfish,0.13075777065840555,0.5834324561083654,0.3,early
+Good drugs rare,Equipoise 0.5,Selfish,-0.19864221940611504,0.640025179471821,0.1,early
+Good drugs rare,Equipoise 1.0,Selfish,-1.577754611991573,0.724326314521902,0.1,early
+Good drugs rare,Bonus 0.03,Selfish,0.1593379631809718,0.5764235721709099,0.3,early
+Good drugs rare,Bonus 0.1,Selfish,-0.2876260286939628,0.7050838425152602,0.1,early
+Good drugs rare,Value 0.1,Selfish,-0.47012230360502405,0.553404420489075,0.1,early
+Good drugs rare,Value 1,Selfish,-1.426188243828102,0.6401773525125755,0.1,early
+Good drugs rare,Told everything,Selfish,1.13803462626336,0.6770168633390835,1.0,early
+Good drugs modest,Random within 0.5,Selfish,-0.11550609830244003,0.2561129371075023,0.3,early
+Good drugs modest,Equipoise 0.25,Selfish,-0.002123551588364414,0.3700523853149056,0.3,early
+Good drugs modest,Equipoise 0.5,Selfish,-0.4111193695614107,0.37587314733472216,0.2,early
+Good drugs modest,Equipoise 1.0,Selfish,-1.6058369806938857,0.3666894415112649,0.0,early
+Good drugs modest,Bonus 0.03,Selfish,0.07712105073930609,0.24374544421370564,0.7,early
+Good drugs modest,Bonus 0.1,Selfish,-0.18886522921153973,0.3358791882021056,0.3,early
+Good drugs modest,Value 0.1,Selfish,-0.5542302505048179,0.36499695712181385,0.1,early
+Good drugs modest,Value 1,Selfish,-1.480305683457963,0.14965426847649596,0.0,early
+Good drugs modest,Told everything,Selfish,1.1939322831648478,0.4932980247617507,1.0,early
+Good care + no claims,Random within 0.5,Selfish,-0.1960697123877438,0.27496779155185636,0.2,early
+Good care + no claims,Equipoise 0.25,Selfish,-0.15836787538579067,0.27929492757950497,0.3,early
+Good care + no claims,Equipoise 0.5,Selfish,-0.45975481158201814,0.36298143000485894,0.3,early
+Good care + no claims,Equipoise 1.0,Selfish,-2.0050340789507395,0.24253395124798702,0.0,early
+Good care + no claims,Bonus 0.03,Selfish,0.12514030388479364,0.20824973934126356,0.6,early
+Good care + no claims,Bonus 0.1,Selfish,-0.7297526222821944,0.4280741995779272,0.2,early
+Good care + no claims,Value 0.1,Selfish,-0.9489134794534249,0.39777995803460775,0.1,early
+Good care + no claims,Value 1,Selfish,-2.36796488258335,0.5705772073299087,0.0,early
+Good care + no claims,Told everything,Selfish,1.1370521843947334,0.4310968436635256,0.9,early
+Good care + alike,Random within 0.5,Selfish,-0.5883970880621152,0.3232300181459166,0.1,early
+Good care + alike,Equipoise 0.25,Selfish,-0.6134625998383088,0.2993760316397747,0.1,early
+Good care + alike,Equipoise 0.5,Selfish,-1.3293203993233509,0.3853311964196208,0.0,early
+Good care + alike,Equipoise 1.0,Selfish,-3.2652520234953335,0.4003413563244821,0.0,early
+Good care + alike,Bonus 0.03,Selfish,-1.5136658262770974,0.44946179296681277,0.0,early
+Good care + alike,Bonus 0.1,Selfish,-2.609941124275695,0.6348670815745973,0.0,early
+Good care + alike,Value 0.1,Selfish,-1.9100820360852762,0.48936630301895256,0.0,early
+Good care + alike,Value 1,Selfish,-2.696668933654794,0.5278658927304715,0.0,early
+Good care + alike,Told everything,Selfish,0.8266083016703003,0.41071943190049925,0.9,early
+Good care + no claims + burst,Random within 0.5,Selfish,-0.31355840728648265,0.30311140406051,0.3,early
+Good care + no claims + burst,Equipoise 0.25,Selfish,-0.13174054870370497,0.2359984503160891,0.3,early
+Good care + no claims + burst,Equipoise 0.5,Selfish,-0.4738208870939811,0.4031432829729512,0.2,early
+Good care + no claims + burst,Equipoise 1.0,Selfish,-2.295918555652538,0.5474856348941519,0.0,early
+Good care + no claims + burst,Bonus 0.03,Selfish,0.18548494786230343,0.28308327429837044,0.6,early
+Good care + no claims + burst,Bonus 0.1,Selfish,-0.3028994673593083,0.3942297381838158,0.3,early
+Good care + no claims + burst,Value 0.1,Selfish,-0.6540007785556714,0.38430207972843494,0.2,early
+Good care + no claims + burst,Value 1,Selfish,-1.8235471822865061,0.4580404913030688,0.0,early
+Good care + no claims + burst,Told everything,Selfish,1.6317830787642922,0.5228991575195954,1.0,early
+Good care + no claims + alike,Random within 0.5,Selfish,-1.1001620232653244,0.5986352014010126,0.0,early
+Good care + no claims + alike,Equipoise 0.25,Selfish,-0.6471514435816257,0.2243585528350689,0.0,early
+Good care + no claims + alike,Equipoise 0.5,Selfish,-1.3128150031808334,0.4791900306906738,0.0,early
+Good care + no claims + alike,Equipoise 1.0,Selfish,-3.3521911242805364,0.6775063964987187,0.0,early
+Good care + no claims + alike,Bonus 0.03,Selfish,-1.356572049320704,0.4787414017471889,0.0,early
+Good care + no claims + alike,Bonus 0.1,Selfish,-2.760141841483905,0.719453001873791,0.0,early
+Good care + no claims + alike,Value 0.1,Selfish,-2.0614077630323075,0.5714422548716208,0.0,early
+Good care + no claims + alike,Value 1,Selfish,-2.9229396889396884,0.5739045382097506,0.0,early
+Good care + no claims + alike,Told everything,Selfish,0.692228134658273,0.30175246248262866,0.9,early
+Default,Random within 0.5,Selfish,-0.5866816409476859,0.23529574376012283,0.0,late
+Default,Equipoise 0.25,Selfish,-0.2537615735118358,0.30815701272302304,0.2,late
+Default,Equipoise 0.5,Selfish,-0.80719567441664,0.4322121697082378,0.1,late
+Default,Equipoise 1.0,Selfish,-2.7218894419461086,0.4548798872279617,0.0,late
+Default,Bonus 0.03,Selfish,0.1042063750035215,0.22089292048487189,0.6,late
+Default,Bonus 0.1,Selfish,-0.23883511215701958,0.23191668873702576,0.3,late
+Default,Value 0.1,Selfish,-0.39773296409261627,0.39108564905120696,0.1,late
+Default,Value 1,Selfish,-1.6357848842604512,0.42561304003236683,0.0,late
+Default,Told everything,Selfish,0.8078480863997083,0.1807258065639245,1.0,late
+Good standard care,Random within 0.5,Selfish,-0.570675576988835,0.23384461792165429,0.1,late
+Good standard care,Equipoise 0.25,Selfish,-0.31212358889317215,0.21931004591646452,0.1,late
+Good standard care,Equipoise 0.5,Selfish,-0.9658172137602292,0.2954101100640649,0.0,late
+Good standard care,Equipoise 1.0,Selfish,-3.067123583045974,0.3311338811335503,0.0,late
+Good standard care,Bonus 0.03,Selfish,0.015466638020481937,0.1817814580642623,0.4,late
+Good standard care,Bonus 0.1,Selfish,-0.4335368351138733,0.2467412844720797,0.0,late
+Good standard care,Value 0.1,Selfish,-0.6422429136020774,0.19694326424832656,0.0,late
+Good standard care,Value 1,Selfish,-2.145540707865729,0.3156601398729561,0.0,late
+Good standard care,Told everything,Selfish,0.6164308146766707,0.2113645856835739,1.0,late
+No claimed targets,Random within 0.5,Selfish,-0.6125572822566772,0.2115846712964565,0.0,late
+No claimed targets,Equipoise 0.25,Selfish,-0.22786175845793136,0.16987312351746042,0.1,late
+No claimed targets,Equipoise 0.5,Selfish,-1.03018147589645,0.28001336196462484,0.0,late
+No claimed targets,Equipoise 1.0,Selfish,-2.8245740171287443,0.3535605973385833,0.0,late
+No claimed targets,Bonus 0.03,Selfish,0.16796868323602573,0.15778413176348036,0.6,late
+No claimed targets,Bonus 0.1,Selfish,-0.1215084405493915,0.3182144641269667,0.4,late
+No claimed targets,Value 0.1,Selfish,-0.39928061408985904,0.20889226387034163,0.1,late
+No claimed targets,Value 1,Selfish,-1.6651532072839816,0.41088561407814245,0.0,late
+No claimed targets,Told everything,Selfish,0.8452067331550748,0.2982685538618433,1.0,late
+Patients alike,Random within 0.5,Selfish,-0.9800264966605685,0.5219403600180329,0.0,late
+Patients alike,Equipoise 0.25,Selfish,-0.5269165706233145,0.29826170658038986,0.1,late
+Patients alike,Equipoise 0.5,Selfish,-1.5188373737578433,0.6306131848397909,0.1,late
+Patients alike,Equipoise 1.0,Selfish,-3.2787590893553826,0.6734756952934947,0.0,late
+Patients alike,Bonus 0.03,Selfish,-0.8503805648274089,0.38932706731184713,0.1,late
+Patients alike,Bonus 0.1,Selfish,-1.9244842667115916,0.7073131682169389,0.0,late
+Patients alike,Value 0.1,Selfish,-1.2489771607844484,0.5160932993190849,0.1,late
+Patients alike,Value 1,Selfish,-2.16375320484607,0.6091132437299559,0.0,late
+Patients alike,Told everything,Selfish,0.7867907828142731,0.38245087223811997,0.9,late
+Few patients,Random within 0.5,Selfish,-0.5496186895203585,0.38954951764376855,0.2,late
+Few patients,Equipoise 0.25,Selfish,-0.1343961026723754,0.5350772402415965,0.4,late
+Few patients,Equipoise 0.5,Selfish,-0.6505401049749139,0.6465842842841035,0.2,late
+Few patients,Equipoise 1.0,Selfish,-2.4319846197301724,0.6661976166874914,0.0,late
+Few patients,Bonus 0.03,Selfish,0.1323366884049964,0.5115732367241136,0.7,late
+Few patients,Bonus 0.1,Selfish,0.19900619967524769,0.5273456603089536,0.5,late
+Few patients,Value 0.1,Selfish,-0.08126884037746027,0.4937204663319654,0.4,late
+Few patients,Value 1,Selfish,-1.4232449103439175,0.4408777930405873,0.0,late
+Few patients,Told everything,Selfish,1.5021468854923221,0.6113908779198018,1.0,late
+All drugs at start,Random within 0.5,Selfish,-0.582567297070862,0.1670996470918305,0.0,late
+All drugs at start,Equipoise 0.25,Selfish,-0.37337296132307995,0.19355426357102723,0.1,late
+All drugs at start,Equipoise 0.5,Selfish,-1.0615548884123023,0.20979246243715285,0.0,late
+All drugs at start,Equipoise 1.0,Selfish,-3.071285587901902,0.302959513638059,0.0,late
+All drugs at start,Bonus 0.03,Selfish,0.01713725480326893,0.19898907204557728,0.6,late
+All drugs at start,Bonus 0.1,Selfish,-0.16431889341246234,0.12492444458043764,0.3,late
+All drugs at start,Value 0.1,Selfish,-0.40442667682655975,0.186441186851268,0.0,late
+All drugs at start,Value 1,Selfish,-0.708656329755302,0.1270294721595074,0.0,late
+All drugs at start,Told everything,Selfish,0.6363158102854196,0.24597761884582503,1.0,late
+Good drugs rare,Random within 0.5,Selfish,-0.3900926577775733,0.1734680367309742,0.1,late
+Good drugs rare,Equipoise 0.25,Selfish,-0.06932935890728711,0.14599931149321269,0.3,late
+Good drugs rare,Equipoise 0.5,Selfish,-0.690578240794246,0.26049615094437945,0.0,late
+Good drugs rare,Equipoise 1.0,Selfish,-2.306422823724733,0.5186110184595261,0.0,late
+Good drugs rare,Bonus 0.03,Selfish,0.12498832431013226,0.17860572903284935,0.6,late
+Good drugs rare,Bonus 0.1,Selfish,-0.08046451413562679,0.18664759665663896,0.3,late
+Good drugs rare,Value 0.1,Selfish,-0.35390927404283745,0.23157139218582246,0.2,late
+Good drugs rare,Value 1,Selfish,-1.4284658408494504,0.26280515845483476,0.0,late
+Good drugs rare,Told everything,Selfish,0.7305520200066328,0.24396504911258754,1.0,late
+Good drugs modest,Random within 0.5,Selfish,-0.4088182131432948,0.23219359484902,0.1,late
+Good drugs modest,Equipoise 0.25,Selfish,-0.25777248760142835,0.09616339185782344,0.1,late
+Good drugs modest,Equipoise 0.5,Selfish,-0.9446432220080618,0.2857249922006579,0.0,late
+Good drugs modest,Equipoise 1.0,Selfish,-2.9427870521708868,0.27714772155463996,0.0,late
+Good drugs modest,Bonus 0.03,Selfish,0.022959808093330026,0.1841907676964558,0.5,late
+Good drugs modest,Bonus 0.1,Selfish,-0.10795642133657424,0.2842985716378348,0.3,late
+Good drugs modest,Value 0.1,Selfish,-0.4046438925575654,0.32301654923628254,0.2,late
+Good drugs modest,Value 1,Selfish,-1.595107944729014,0.3403149156576966,0.0,late
+Good drugs modest,Told everything,Selfish,0.7582967877291393,0.2892306120258651,1.0,late
+Good care + no claims,Random within 0.5,Selfish,-0.7010824752232729,0.26864805353692345,0.0,late
+Good care + no claims,Equipoise 0.25,Selfish,-0.41849080741857314,0.20844298692360672,0.1,late
+Good care + no claims,Equipoise 0.5,Selfish,-0.9664044274127583,0.37117381759951895,0.0,late
+Good care + no claims,Equipoise 1.0,Selfish,-3.2776694333145016,0.4700594801888054,0.0,late
+Good care + no claims,Bonus 0.03,Selfish,0.05769273267408757,0.22291438328211308,0.6,late
+Good care + no claims,Bonus 0.1,Selfish,-0.47186623026107777,0.37594965111843487,0.3,late
+Good care + no claims,Value 0.1,Selfish,-0.522277631638406,0.24647916348099766,0.0,late
+Good care + no claims,Value 1,Selfish,-2.02317876123008,0.34866941406825225,0.0,late
+Good care + no claims,Told everything,Selfish,0.6349874766793449,0.19979343494410712,1.0,late
+Good care + alike,Random within 0.5,Selfish,-1.08723612356184,0.34030647860256874,0.0,late
+Good care + alike,Equipoise 0.25,Selfish,-0.8117880219093291,0.40145424740310526,0.0,late
+Good care + alike,Equipoise 0.5,Selfish,-1.6953351197842434,0.47488304541211285,0.0,late
+Good care + alike,Equipoise 1.0,Selfish,-4.097750165173651,0.5413755218779592,0.0,late
+Good care + alike,Bonus 0.03,Selfish,-1.3590931164595594,0.5716111237211614,0.0,late
+Good care + alike,Bonus 0.1,Selfish,-2.3435658900040246,0.6896061895365242,0.0,late
+Good care + alike,Value 0.1,Selfish,-1.6071617511144871,0.45280580744661475,0.0,late
+Good care + alike,Value 1,Selfish,-2.5312206003342803,0.612529363305055,0.0,late
+Good care + alike,Told everything,Selfish,0.44779877713975613,0.33785664040156427,0.8,late
+Good care + no claims + burst,Random within 0.5,Selfish,-0.6967708410012594,0.26199143162358696,0.0,late
+Good care + no claims + burst,Equipoise 0.25,Selfish,-0.26205275084418317,0.28360463607662273,0.1,late
+Good care + no claims + burst,Equipoise 0.5,Selfish,-1.1566211878028103,0.2344128006603755,0.0,late
+Good care + no claims + burst,Equipoise 1.0,Selfish,-3.6863940696819015,0.3760714416443531,0.0,late
+Good care + no claims + burst,Bonus 0.03,Selfish,0.06982043913841274,0.25212008739943687,0.5,late
+Good care + no claims + burst,Bonus 0.1,Selfish,-0.04584777281906831,0.19809545386552227,0.3,late
+Good care + no claims + burst,Value 0.1,Selfish,-0.13133711649354324,0.1260782512035319,0.2,late
+Good care + no claims + burst,Value 1,Selfish,-0.8173729409170818,0.25863002274430535,0.0,late
+Good care + no claims + burst,Told everything,Selfish,0.691104904608595,0.25783318955338586,1.0,late
+Good care + no claims + alike,Random within 0.5,Selfish,-0.9482449870450658,0.5310129682377072,0.2,late
+Good care + no claims + alike,Equipoise 0.25,Selfish,-0.7738549381064977,0.5254319417202812,0.1,late
+Good care + no claims + alike,Equipoise 0.5,Selfish,-1.4719497835206874,0.8370204116064872,0.0,late
+Good care + no claims + alike,Equipoise 1.0,Selfish,-3.831283031175258,0.6326038283902666,0.0,late
+Good care + no claims + alike,Bonus 0.03,Selfish,-1.024361186970674,0.5469288778391096,0.1,late
+Good care + no claims + alike,Bonus 0.1,Selfish,-2.257499115074445,0.8607174680723996,0.0,late
+Good care + no claims + alike,Value 0.1,Selfish,-1.3216144337028055,0.4559322038168662,0.0,late
+Good care + no claims + alike,Value 1,Selfish,-2.4127393592413062,0.7159689594975707,0.0,late
+Good care + no claims + alike,Told everything,Selfish,0.7854825829387885,0.2798100102764921,1.0,late

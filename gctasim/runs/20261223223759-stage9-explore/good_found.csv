@@ -1,0 +1,13 @@
+condition,Selfish,Random within 0.5,Equipoise 0.25,Equipoise 0.5,Equipoise 1.0,Bonus 0.03,Bonus 0.1,Value 0.1,Value 1,Told everything
+Default,3.4,3.4,3.6,3.6,3.5,3.6,3.6,3.6,3.5,3.7
+Good standard care,3.4,3.4,3.4,3.3,3.5,3.3,3.5,3.6,3.4,3.7
+No claimed targets,3.4,3.6,3.5,3.6,3.6,3.4,3.6,3.6,3.5,3.7
+Patients alike,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7
+Few patients,2.8,3.4,3.3,3.5,3.6,3.4,3.5,3.5,3.6,3.7
+All drugs at start,4.3,4.7,4.3,4.7,4.7,4.6,4.5,4.5,4.5,4.8
+Good drugs rare,1.6,1.6,1.5,1.5,1.6,1.5,1.6,1.5,1.5,1.6
+Good drugs modest,3.4,3.5,3.3,3.3,3.4,3.4,3.2,3.3,3.3,3.6
+Good care + no claims,3.3,3.2,3.2,3.4,3.3,3.4,3.4,3.4,3.3,3.6
+Good care + alike,3.5,3.7,3.7,3.6,3.6,3.7,3.5,3.5,3.5,3.7
+Good care + no claims + burst,3.5,4.0,4.2,3.9,4.1,3.9,4.1,3.9,4.1,4.8
+Good care + no claims + alike,3.5,3.6,3.6,3.6,3.7,3.4,3.6,3.7,3.5,3.7

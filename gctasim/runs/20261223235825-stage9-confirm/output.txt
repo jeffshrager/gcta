@@ -1,0 +1,81 @@
+
+Mean months lived (of 36)
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply        17.91           18.35                    18.63
+1 a month, all comply        16.84           17.13                    16.84
+8 a month, all comply        18.78           18.84                    19.13
+3 a month                    17.75           17.75                    17.94
+1 a month, drugs at start    16.32           16.80                    16.67
+
+Patients per dud
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply        13.95           19.64                    15.95
+1 a month, all comply         5.31            5.98                     5.58
+8 a month, all comply        37.05           54.43                    56.22
+3 a month                    16.89           21.73                    18.98
+1 a month, drugs at start     5.83            7.37                     6.43
+
+Good drugs proven
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply         2.65            3.25                     3.18
+1 a month, all comply         1.80            2.42                     1.90
+8 a month, all comply         3.10            3.82                     3.90
+3 a month                     3.40            3.42                     3.75
+1 a month, drugs at start     2.12            2.65                     2.45
+
+Patients diagnosed before proof
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply        87.49           79.74                    75.19
+1 a month, all comply        35.79           34.88                    31.71
+8 a month, all comply       183.63          160.29                   123.69
+3 a month                    80.56           74.22                    76.61
+1 a month, drugs at start    65.13           64.73                    62.75
+
+Share of new choices in equipoise
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply          0.0            0.68                      1.0
+1 a month, all comply          0.0            0.63                      1.0
+8 a month, all comply          0.0            0.72                      1.0
+3 a month                      0.0            0.61                      1.0
+1 a month, drugs at start      0.0            0.57                      1.0
+
+Share decided by information
+regime                     Selfish  Equipoise 0.25  New choices, value 0.03
+condition                                                                  
+3 a month, all comply          0.0            0.51                     0.16
+1 a month, all comply          0.0            0.44                     0.09
+8 a month, all comply          0.0            0.56                     0.23
+3 a month                      0.0            0.45                     0.14
+1 a month, drugs at start      0.0            0.40                     0.08
+
+Months gained over Selfish, all patients
+regime                    Equipoise 0.25 New choices, value 0.03
+condition                                                       
+3 a month, all comply          +0.4 ±0.4               +0.7 ±0.5
+1 a month, all comply          +0.3 ±0.4               +0.0 ±0.5
+8 a month, all comply          +0.1 ±0.2               +0.4 ±0.2
+3 a month                      -0.0 ±0.2               +0.2 ±0.1
+1 a month, drugs at start      +0.5 ±0.3               +0.3 ±0.4
+
+Months gained over Selfish, first half
+regime                    Equipoise 0.25 New choices, value 0.03
+condition                                                       
+3 a month, all comply          +0.3 ±0.4               +0.7 ±0.4
+1 a month, all comply          +0.2 ±0.3               +0.1 ±0.5
+8 a month, all comply          +0.2 ±0.2               +0.4 ±0.3
+3 a month                      +0.1 ±0.2               +0.2 ±0.2
+1 a month, drugs at start      +0.5 ±0.3               +0.4 ±0.4
+
+Months gained over Selfish, second half
+regime                    Equipoise 0.25 New choices, value 0.03
+condition                                                       
+3 a month, all comply          +0.6 ±0.6               +0.8 ±0.7
+1 a month, all comply          +0.4 ±0.6               -0.0 ±0.6
+8 a month, all comply          -0.1 ±0.2               +0.3 ±0.2
+3 a month                      -0.1 ±0.2               +0.2 ±0.2
+1 a month, drugs at start      +0.4 ±0.4               +0.3 ±0.4
